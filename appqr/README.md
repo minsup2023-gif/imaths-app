@@ -16,7 +16,7 @@ appqr/
 
 ## Quy tắc một app
 
-**slug**: chữ thường không dấu, số, gạch ngang, 2–40 ký tự, không trùng app có sẵn (xem `index.json`, `IDEAS.md`, và 2 app riêng `radio`, `chai-thu`).
+**slug**: chữ thường không dấu, số, gạch ngang, 2–40 ký tự, không trùng app có sẵn (xem `index.json`, `IDEAS.md`, và các app plugin riêng `radio`, `chai-thu`, `the-nho`, `chia-tien` – không có thư mục ở đây).
 
 **meta.json**
 ```json
