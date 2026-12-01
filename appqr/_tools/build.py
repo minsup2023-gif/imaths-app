@@ -15,6 +15,7 @@ SITE = 'https://nhomtoan.com'
 CATS = {'giai-tri', 'ket-noi', 'hoc-tap', 'tien-ich'}
 SLUG = re.compile(r'^[a-z0-9-]{2,40}$')
 APKT = '/tmp/apkt/apktool.jar'
+UAS = '/tmp/apkt/uber-apk-signer.jar'   # ký bằng apksigner chính thức của Google (v1+v2+v3) + zipalign
 
 
 def apps():
@@ -22,6 +23,10 @@ def apps():
 
 
 def setup():
+    if not os.path.isfile(UAS):
+        os.makedirs('/tmp/apkt', exist_ok=True)
+        subprocess.run(['curl', '-sL', '-m', '180', '-o', UAS, 'https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar'], check=True)
+        print('uber-apk-signer OK')
     if os.path.isfile(APKT):
         print('apktool đã có'); return
     os.makedirs('/tmp/apkt', exist_ok=True)
@@ -81,16 +86,18 @@ def apk(slug):
     setup()
     d = os.path.join(ROOT, slug); m = json.load(open(os.path.join(d, 'meta.json'), encoding='utf-8'))
     sys.path.insert(0, TOOLS); os.environ['APKTOOL'] = APKT
-    import gen, sign
+    import gen
     pkg = 'vn.nhomtoan.' + re.sub(r'[^a-z0-9]', '', slug)
     if pkg[-1].isdigit() or pkg.split('.')[-1][0].isdigit(): pkg = 'vn.nhomtoan.a' + re.sub(r'[^a-z0-9]', '', slug)
     cfg = {'pkg': pkg, 'name': m['name'], 'ver': m['ver'], 'code': int(m.get('code', 1)), 'url': SITE + '/a/' + slug + '/', 'bridge': 'NTApp',
            'icon': os.path.join(d, 'icon.png'), 'bg': m['bg'], 'bar': m['color']}
     unsigned = gen.build(cfg, None)
-    k = tempfile.mkdtemp()
-    sign.make_key(k + '/k.pem', k + '/c.pem', m['name'] + ' nhomtoan')   # khóa dùng một lần: vỏ app chỉ mở trang web, nội dung tự cập nhật
-    sign.main_sign(unsigned, os.path.join(d, 'app.apk'), k + '/k.pem', k + '/c.pem')
-    shutil.rmtree(k)
+    out = tempfile.mkdtemp()
+    r = subprocess.run(['java', '-jar', UAS, '-a', unsigned, '-o', out, '--allowResign'], capture_output=True, text=True)
+    signed = glob.glob(out + '/*-aligned-debugSigned.apk')
+    if r.returncode or not signed:
+        print(r.stdout[-1500:], r.stderr[-1500:]); raise SystemExit('ký APK lỗi')
+    shutil.copy(signed[0], os.path.join(d, 'app.apk')); shutil.rmtree(out)
     print('APK OK:', slug, os.path.getsize(os.path.join(d, 'app.apk')), 'bytes')
 
 
