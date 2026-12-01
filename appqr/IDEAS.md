@@ -12,6 +12,8 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - [tinh-nham] Tính Nhẩm Mỗi Ngày – đề 10 câu tính nhẩm theo ngày (cùng đề cho mọi người cùng cấp), 4 cấp lớp 1→người lớn, chuỗi ngày, gửi kết quả kiểu ô màu – học sinh, phụ huynh, người lớn – 01/12/2026
 - [cham-cong] Sổ Chấm Công – chạm đủ/nửa công/nghỉ mỗi ngày trên lịch tháng, tăng ca theo giờ, tiền ứng, tự tính còn nhận, nhiều người, gửi bảng công – thợ, lao động theo ngày, giúp việc, chủ thuê người – 01/12/2026
 - [mot-dong] Mỗi Ngày Một Dòng – nhật ký 1 câu + biểu cảm mỗi ngày, câu hỏi gợi ý, chuỗi ngày, ngày này năm trước, năm màu cảm xúc, tổng kết năm, sao lưu – học sinh, sinh viên, người trẻ – 01/12/2026
+- [so-tien-mung] Sổ Tiền Mừng – sổ tiền mừng hiếu hỷ hai chiều (mình mừng / họ mừng mình), tra tên thấy lịch sử qua lại, danh sách đám sắp đi kèm gợi ý đáp lễ, tổng năm, sao lưu bằng mã – người đi làm, gia đình, người lớn tuổi – 01/12/2026
+- [so-diem] Sổ Điểm Học Kỳ – nhập điểm TX/GK/CK từng môn, tính ĐTB môn theo TT22, cần thi bao nhiêu để đạt mục tiêu, mức học lực dự kiến và thiếu gì để lên mức, nhiều con, gửi bảng điểm – học sinh THCS/THPT, phụ huynh – 01/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
@@ -20,3 +22,5 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - Nhắc uống nước / đếm bước – trùng quá nhiều app có sẵn trên điện thoại, ít độc đáo
 - Thời khoá biểu / Pomodoro học thi – quá phổ biến, điện thoại và app khác đã có sẵn
 - Sổ ghi nợ khách mua chịu cho tạp hoá – hay nhưng gần Chia Tiền/Chấm Công về tính tiền; để dành lượt sau nếu cần xoay vòng tiểu thương
+- Đố chữ tiếng Việt hằng ngày kiểu Wordle – cơ chế "đề mỗi ngày" trùng Tính Nhẩm, để lượt sau khi kho cần thêm giải trí
+- Hẹn giờ tập ngắt quãng (HIIT/chạy) – đồng hồ điện thoại và nhiều app đã có, ít độc đáo
