@@ -26,6 +26,8 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [hanh-trinh-gia-dinh] Hành Trình Gia Đình – sổ kỷ niệm du lịch gia đình: chuyến đi gồm các địa điểm (ảnh nén lưu IndexedDB, ghi chú, tỉnh, vị trí GPS, thả tim), dòng thời gian theo năm, đếm tỉnh thành/km/ai đi, dấu chân chuyến đi vẽ từ GPS (không bản đồ nền), ngày này năm trước, tổng kết năm, kể lại qua Zalo, sao lưu tệp kèm ảnh – gia đình, cha mẹ – 02/12/2026 (làm riêng theo yêu cầu thầy, không tính vào số lượng tác vụ lên lịch)
 - [di-cho] Sổ Đi Chợ – danh sách đi chợ nhớ giá từng món: chạm món gợi ý (món hay mua), mua xong chạm ghi giá (gõ 45 = 45k), báo đắt/rẻ hơn lần trước, dự tính tiền chợ, "Xong chợ" lưu sổ chi, ngân sách tháng + mức chi tối đa/ngày, biểu đồ 7 ngày, lịch sử giá từng món, gửi danh sách qua Zalo – nội trợ, người đi chợ – 02/12/2026
 - [be-ngoan] Sao Bé Ngoan – bảng sao khen thưởng: bé chạm việc tốt hằng ngày (đánh răng, đọc sách…) sao bay vào hũ, gom sao đổi quà bố mẹ đặt, khoá bố mẹ bằng phép cộng, thưởng sao bất ngờ, chuỗi ngày, tuần này, nhiều bé, chỉ khen không phạt – phụ huynh có con mầm non/tiểu học – 02/12/2026
+- [chot-keo] Chốt Kèo – hẹn nhóm chọn ngày qua link (kho chung): tạo kèo, chạm chọn nhiều ngày trên lịch, chia buổi sáng/trưa/chiều/tối, bình chọn chỗ đi, mỗi người chạm ✅ được/🤔 có thể/❌ bận, tự đánh dấu ngày đông nhất 👑, người tạo chốt kèo và gửi thông báo vào nhóm, gộp khi nhiều người chọn cùng lúc – nhóm bạn, lớp cũ, đồng nghiệp, gia đình (họp lớp, tất niên) – 02/12/2026
+- [pha-tra-sua] Pha Trà Sữa – trò chơi giải đố rót lớp (sắp xếp màu): chạm ly rồi chạm ly khác để rót lớp trên cùng, gom mỗi ly một vị (ly xong đậy nắp cắm ống hút), màn tăng 3→10 vị luôn giải được (có bộ giải kiểm tra), rót lại 5 lần, thêm ly trống 1 lần/màn, đề hôm nay chung cho mọi người + kỷ lục số lần rót, ký hiệu trên lớp cho người khó phân biệt màu – mọi lứa tuổi (giải trí) – 02/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
@@ -39,3 +41,5 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Xếp hình khối rơi kiểu Tetris – tên và lối chơi khối rơi dễ dính bản quyền/thương hiệu; thay bằng xếp khối kéo thả (Lát Gạch Bông)
 - Nhảy cầu kéo dài cây gậy (người que) – lối chơi gắn chặt một game thương mại nổi tiếng, để sau nếu nghĩ được cơ chế khác hẳn
 - Thông tin y tế/nhóm máu/thuốc đang dùng trong Gọi Người Nhà – dính lời khuyên y tế, dữ liệu nhạy cảm; chỉ giữ tên, địa chỉ, ghi chú tự do
+- Sổ heo đất tiết kiệm mua sắm Tết (lượt 02/12 chiều) – hay, giữ chân tốt nhưng lượt này đã có 2 app tiền bạc (Sổ Đi Chợ); để dành lượt sau gần Tết
+- Lịch tưới cây/bón phân ban công – để dành lượt sau cho nhóm người trồng cây, nông dân
