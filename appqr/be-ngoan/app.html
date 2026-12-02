@@ -18,7 +18,7 @@ button,input{font:inherit;color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
 .top b{font-size:20px;color:var(--p);font-weight:800;white-space:nowrap}
 .top .r{display:flex;gap:6px}
-.top a,.top button{font-size:14px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:20px;background:#fff;cursor:pointer;line-height:1.4;white-space:nowrap}
+.top a,.top button{font-size:14px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:11px 11px;border-radius:22px;background:#fff;cursor:pointer;line-height:1.2;white-space:nowrap}
 .kids{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
 .kids::-webkit-scrollbar{display:none}
 .kids button{flex:none;display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:24px;padding:4px 14px 4px 5px;font-size:17px;font-weight:700;cursor:pointer}
@@ -87,7 +87,7 @@ input.tx:focus{border-color:var(--p2)}
 .li .ic{font-size:24px;width:30px;text-align:center}
 .li .n{flex:1;min-width:0;font-weight:600;line-height:1.2}
 .li .n small{display:block;color:var(--mute);font-weight:600}
-.li button{border:0;background:#f1edff;border-radius:12px;width:36px;height:36px;font-size:17px;cursor:pointer;flex:none}
+.li button{border:0;background:#f1edff;border-radius:12px;width:42px;height:42px;font-size:17px;cursor:pointer;flex:none}
 .pick{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
 .pick button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:21px;cursor:pointer;padding:0}
 .pick button.on{border-color:var(--p);background:#e5dbff}
@@ -102,6 +102,17 @@ input.tx:focus{border-color:var(--p2)}
 .pulse{animation:pl .5s}
 @keyframes pl{50%{transform:scale(1.15)}}
 .hist{font-size:15px}
+.hb.wait{background:#fff8e1;border-color:#ffd43b;border-style:dashed}
+.hb.wait .s{color:#e67700;font-size:13px;letter-spacing:0}
+.pend{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff9db;border:2px dashed #fab005;border-radius:20px;padding:8px 10px 8px 14px;margin-top:10px;font-size:16px}
+.timer{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1c7ed6,#4dabf7);color:#fff;border-radius:24px;padding:12px 14px;margin-bottom:10px;box-shadow:0 10px 22px rgba(28,126,214,.25)}
+.timer>div{flex:1;min-width:0}.timer small{display:block;font-size:15px;opacity:.95}.timer b{display:block;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.timer span{font-size:14px;opacity:.95}
+.timer .btn{color:var(--ink);border-color:#fff}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 2px;min-height:48px;border-top:1px dashed var(--line);font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)!important;margin:0!important}
+.chk input{width:28px;height:28px;flex:none;accent-color:var(--p)}
+.chk small{display:block;color:var(--mute);font-weight:600;font-size:13.5px}
+.two{display:flex;gap:8px}.two>div{flex:1;min-width:0}
+
 </style>
 </head>
 <body>
@@ -115,29 +126,34 @@ input.tx:focus{border-color:var(--p2)}
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-var K='bengoan_v1',st={kids:[],cur:null,snd:1};
+var K='bengoan_v1',st={kids:[],cur:null,snd:1,approve:1,timer:null};
 try{var raw=localStorage.getItem(K);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.kids))st=o}}catch(e){}
+if(st.approve==null)st.approve=1;
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){toast('Không lưu được')}}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function dk(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function yday(){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-1);return dk(d.getTime())}
 var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2300)}
 var AVS=['🐻','🐰','🐱','🐶','🦊','🐼','🐯','🦁','🐸','🐵','🦄','🐥','🐬','🦋'];
-var ICS=['🪥','📚','✏️','🧸','🍚','😴','🤝','🧹','🛁','👕','🙇','🥦','🎹','⚽','🌱','🐾','🗑️','📵','🙏','💧'];
-var RICS=['🍦','🎡','📺','🧁','🎨','🎁','🚲','🍕','🧃','🎈','🏊','📖','🎮','🌳'];
-function defHabits(){return [['🪥','Đánh răng sáng tối',1],['📚','Đọc sách',1],['✏️','Làm bài tập',1],['🧸','Dọn đồ chơi',1],['🍚','Ăn hết suất cơm',1],['😴','Ngủ đúng giờ',1],['🤝','Giúp bố mẹ',1],['🙇','Lễ phép chào hỏi',1]].map(function(a){return {id:uid(),ic:a[0],n:a[1],s:a[2]}})}
-function defRewards(){return [['🍦','Một que kem',10],['📺','Thêm 20 phút hoạt hình',15],['🎡','Đi công viên cuối tuần',40],['🎁','Món đồ chơi nhỏ',80]].map(function(a){return {id:uid(),ic:a[0],n:a[1],c:a[2]}})}
-function kid(){var k=null;st.kids.forEach(function(x){if(x.id===st.cur)k=x});if(!k&&st.kids.length){k=st.kids[0];st.cur=k.id}return k}
-function dayStars(k,d){var o=k.log[d],s=0;if(o)for(var h in o)s+=o[h];(k.bonus||[]).forEach(function(b){if(b.d===d)s+=b.s});return s}
-function earned(k){var s=0;for(var d in k.log)for(var h in k.log[d])s+=k.log[d][h];(k.bonus||[]).forEach(function(b){s+=b.s});return s}
-function spent(k){var s=0;(k.red||[]).forEach(function(r){s+=r.c});return s}
+var ICS=['🪥','📚','✏️','🧸','🍚','😴','🤝','🧹','🛁','👕','🙇','🥦','🎹','⚽','🌱','🐾','👟','📵','🙏','💧','🌙','☀️'];
+var RICS=['📺','📱','🍦','🎡','🧁','🎨','🎁','🚲','🍕','🧃','🎈','🏊','📖','🌳'];
+function defHabits(){return [['☀️','Đánh răng buổi sáng',1],['🌙','Đánh răng buổi tối',1],['🍚','Tự xúc cơm, ăn hết suất',1],['😴','Ngủ trưa ngoan',1],['🧸','Cất đồ chơi gọn gàng',1],['📚','Đọc sách, tô màu',1],['🙇','Chào ông bà, bố mẹ',1],['🤝','Giúp bố mẹ việc nhà',1]].map(function(a){return {id:uid(),ic:a[0],n:a[1],s:a[2]}})}
+function defRewards(){return [['📺','20 phút xem hoạt hình',10,20],['🍦','Một que kem',15,0],['🎡','Đi công viên cuối tuần',40,0],['🎁','Món đồ chơi nhỏ',80,0]].map(function(a){return {id:uid(),ic:a[0],n:a[1],c:a[2],m:a[3]}})}
+function kid(){var k=null;st.kids.forEach(function(x){if(x.id===st.cur)k=x});if(!k&&st.kids.length){k=st.kids[0];st.cur=k.id}if(k){k.log=k.log||{};k.pend=k.pend||{};k.bonus=k.bonus||[];k.red=k.red||[];k.rewards=k.rewards||[]}return k}
+function hasH(k,id){return k.habits.some(function(x){return x.id===id})}
+function dayStars(k,d){var o=k.log[d],s=0;if(o)for(var h in o)s+=o[h];k.bonus.forEach(function(b){if(b.d===d&&b.s>0)s+=b.s});return s}
+function pendStars(k){var s=0,n=0;for(var d in k.pend)for(var h in k.pend[d]){s+=k.pend[d][h];n++}return {s:s,n:n}}
+function earned(k){var s=0;for(var d in k.log)for(var h in k.log[d])s+=k.log[d][h];k.bonus.forEach(function(b){s+=b.s});return s}
+function spent(k){var s=0;k.red.forEach(function(r){s+=r.c});return s}
 function bal(k){return earned(k)-spent(k)}
-function streak(k){var n=0,t=new Date();t.setHours(12,0,0,0);if(!dayStars(k,dk(t.getTime())))t.setDate(t.getDate()-1);while(dayStars(k,dk(t.getTime()))>0&&n<3650){n++;t.setDate(t.getDate()-1)}return n}
+function streak(k){var n=0,t=new Date();t.setHours(12,0,0,0);if(dayStars(k,dk(t.getTime()))<=0)t.setDate(t.getDate()-1);while(dayStars(k,dk(t.getTime()))>0&&n<3650){n++;t.setDate(t.getDate()-1)}return n}
 // âm thanh
 var ac=null;function tone(f,d,when,type,vol){if(!st.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(when||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.02)}catch(e){}}
 function ding(){tone(988,.18,0,'triangle');tone(1319,.3,.09,'triangle')}
 function fanfare(){[523,659,784,1047].forEach(function(f,i){tone(f,.25,i*.11,'triangle',.14)})}
+function alarm(){var s=st.snd;st.snd=1;for(var i=0;i<6;i++){tone(880,.18,i*.45,'square',.09);tone(660,.18,i*.45+.2,'square',.09)}st.snd=s;try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate([400,200,400,200,400])}catch(e){}}
 function jarSvg(n,goal){
   var fill=Math.max(0,Math.min(1,goal?n/goal:0)),h=78*fill,y=104-h,st2='';
   var cnt=Math.min(14,Math.round(fill*14));
@@ -147,102 +163,138 @@ function jarSvg(n,goal){
   '<g clip-path="url(#jc)"><rect x="0" y="'+y+'" width="104" height="'+(h+12)+'" fill="#ffd43b"/>'+st2+'</g>'+
   '<rect x="18" y="12" width="68" height="16" rx="6" fill="#ffd8a8" stroke="#fff" stroke-width="3"/><path d="M26 44c-4 6-5 14-5 22" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" fill="none"/></svg>';
 }
-function nextReward(k){var b=bal(k),best=null;(k.rewards||[]).forEach(function(r){if(r.c>b&&(!best||r.c<best.c))best=r});return best}
+function nextReward(k){var b=bal(k),best=null;k.rewards.forEach(function(r){if(r.c>b&&(!best||r.c<best.c))best=r});return best}
+function mmss(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000),m=Math.floor(s/60);s%=60;return m+':'+('0'+s).slice(-2)}
 function render(){
   var k=kid();
   $('sndB').textContent=st.snd?'🔊':'🔇';
   if(!k){renderWelcome();return}
-  var today=dk(),done=k.log[today]||{},b=bal(k),nr=nextReward(k),ds=dayStars(k,today),nd=Object.keys(done).length;
+  var today=dk(),done=k.log[today]||{},pd=k.pend[today]||{},b=bal(k),nr=nextReward(k),ds=dayStars(k,today),ps=pendStars(k);
+  var nd=k.habits.filter(function(x){return done[x.id]||pd[x.id]}).length;
   var h='<div class="kids" id="kids">'+st.kids.map(function(x){return '<button data-id="'+x.id+'" class="'+(x.id===k.id?'on':'')+'"><span class="av">'+x.av+'</span>'+esc(x.name)+'</button>'}).join('')+'<button class="add" id="addKid">+ Thêm bé</button></div>';
-  h+='<div class="hero"><div class="jar" id="jar">'+jarSvg(b,nr?nr.c:Math.max(b,1))+'</div><div class="info"><div class="nm">'+k.av+' '+esc(k.name)+' có</div><div class="cnt" id="cnt">'+b+' <small>sao</small></div><div class="sub">'+(nr?'Còn <b>'+(nr.c-b)+' sao</b> nữa đổi được '+nr.ic+' '+esc(nr.n):((k.rewards||[]).length?'Đủ sao đổi quà rồi! 🎉':'Bố mẹ thêm quà để bé cố gắng nhé'))+'</div></div></div>';
-  h+='<div class="sec">Việc tốt hôm nay <span>'+nd+'/'+k.habits.length+' việc · +'+ds+' ⭐</span></div><div class="grid" id="grid">'+k.habits.map(function(x){return '<div class="hb'+(done[x.id]?' done':'')+'" data-id="'+x.id+'"><div class="ic">'+x.ic+'</div><div class="t">'+esc(x.n)+'</div><div class="s">'+'⭐'.repeat(x.s)+'</div></div>'}).join('')+'</div>';
+  if(st.timer&&st.timer.end>Date.now()-1000){var tk=st.kids.filter(function(x){return x.id===st.timer.kid})[0];h+='<div class="timer" id="tmr"><div><small>'+esc(st.timer.ic||'📺')+' '+esc(tk?tk.name:'Bé')+' đang dùng quà</small><b id="tmrT">'+mmss(st.timer.end-Date.now())+'</b><span>'+esc(st.timer.n)+'</span></div><button class="btn" id="tmrStop">Dừng</button></div>'}
+  h+='<div class="hero"><div class="jar" id="jar">'+jarSvg(b,nr?nr.c:Math.max(b,1))+'</div><div class="info"><div class="nm">'+k.av+' '+esc(k.name)+' có</div><div class="cnt" id="cnt">'+b+' <small>sao</small></div><div class="sub">'+(nr?'Còn <b>'+(nr.c-b)+' sao</b> nữa đổi được '+nr.ic+' '+esc(nr.n):(k.rewards.length?'Đủ sao đổi quà rồi! 🎉':'Bố mẹ thêm quà để bé cố gắng nhé'))+'</div></div></div>';
+  if(ps.n)h+='<div class="pend"><span>⏳ <b>'+ps.s+' sao</b> chờ duyệt</span><button class="btn y" id="apB">Bố mẹ duyệt</button></div>';
+  h+='<div class="sec">Việc tốt hôm nay <span>'+nd+'/'+k.habits.length+' việc · +'+ds+' ⭐'+(ps.n?' (+'+ps.s+' chờ)':'')+'</span></div><div class="grid" id="grid">'+k.habits.map(function(x){var c=done[x.id]?' done':(pd[x.id]?' wait':'');return '<div class="hb'+c+'" data-id="'+x.id+'"><div class="ic">'+x.ic+'</div><div class="t">'+esc(x.n)+'</div><div class="s">'+(pd[x.id]?'⏳ chờ duyệt':'⭐'.repeat(x.s))+'</div></div>'}).join('')+'</div>';
   if(!k.habits.length)h+='<p style="text-align:center;color:var(--mute)">Bấm "Bố mẹ" để thêm việc tốt cho bé.</p>';
-  // tuần
-  var t=new Date();t.setHours(12,0,0,0);var dow=(t.getDay()+6)%7;t.setDate(t.getDate()-dow);var names=['T2','T3','T4','T5','T6','T7','CN'],wk='';
-  for(var i=0;i<7;i++){var d=dk(t.getTime()),s=dayStars(k,d);wk+='<div class="'+(s?'has ':'')+(d===today?'today':'')+'">'+names[i]+'<b>'+(s||'·')+'</b></div>';t.setDate(t.getDate()+1)}
+  var t=new Date();t.setHours(12,0,0,0);var dow=(t.getDay()+6)%7;t.setDate(t.getDate()-dow);var names=['T2','T3','T4','T5','T6','T7','CN'],wk='',wsum=0;
+  for(var i=0;i<7;i++){var d=dk(t.getTime()),s=dayStars(k,d);wsum+=Math.max(0,s);wk+='<div class="'+(s>0?'has ':'')+(d===today?'today':'')+'">'+names[i]+'<b>'+(s||'·')+'</b></div>';t.setDate(t.getDate()+1)}
   var sk=streak(k);
-  h+='<div class="sec">Tuần này</div><div class="week">'+wk+'</div>'+(sk>=2?'<div class="streak">🔥 '+sk+' ngày liên tiếp có sao – giỏi quá!</div>':'');
+  h+='<div class="sec">Tuần này <span>'+wsum+' sao</span></div><div class="week">'+wk+'</div>'+(sk>=2?'<div class="streak">🔥 '+sk+' ngày liên tiếp có sao – giỏi quá!</div>':'');
+  h+='<button class="btn" id="brag" style="width:100%;margin-top:8px">📤 Khoe với ông bà qua Zalo</button>';
   h+='<div class="sec">🎁 Đổi quà <span>bố mẹ mở khoá để đổi</span></div>';
-  (k.rewards||[]).slice().sort(function(a,c){return a.c-c.c}).forEach(function(r){var pct=Math.min(100,b/r.c*100);h+='<div class="rw"><div class="ic">'+r.ic+'</div><div class="mid"><b>'+esc(r.n)+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+(b>=r.c?'Đủ rồi!':'Còn '+(r.c-b)+' sao')+'</span></div><button class="btn '+(b>=r.c?'y':'')+'" data-rw="'+r.id+'"'+(b>=r.c?'':' disabled')+'>'+r.c+' ⭐</button></div>'});
-  if(!(k.rewards||[]).length)h+='<p style="color:var(--mute);margin:0 4px">Chưa có quà. Bấm "Bố mẹ" để thêm.</p>';
+  k.rewards.slice().sort(function(a,c){return a.c-c.c}).forEach(function(r){var pct=Math.min(100,b/r.c*100);h+='<div class="rw"><div class="ic">'+r.ic+'</div><div class="mid"><b>'+esc(r.n)+'</b><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+(b>=r.c?'Đủ rồi!':'Còn '+(r.c-b)+' sao')+(r.m?' · ⏱ hẹn giờ '+r.m+' phút':'')+'</span></div><button class="btn '+(b>=r.c?'y':'')+'" data-rw="'+r.id+'"'+(b>=r.c?'':' disabled')+'>'+r.c+' ⭐</button></div>'});
+  if(!k.rewards.length)h+='<p style="color:var(--mute);margin:0 4px">Chưa có quà. Bấm "Bố mẹ" để thêm.</p>';
   $('main').innerHTML=h;
   $('kids').onclick=function(e){var bt=e.target.closest('button');if(!bt)return;if(bt.id==='addKid'){gate(function(){kidSheet(null)});return}st.cur=bt.dataset.id;save();render()};
   document.querySelectorAll('.hb').forEach(function(el){el.onclick=function(){tapHabit(k,el)}});
-  document.querySelectorAll('[data-rw]').forEach(function(el){el.onclick=function(){var r=(k.rewards||[]).filter(function(x){return x.id===el.dataset.rw})[0];if(r)gate(function(){redeem(k,r)})}});
+  document.querySelectorAll('[data-rw]').forEach(function(el){el.onclick=function(){var r=k.rewards.filter(function(x){return x.id===el.dataset.rw})[0];if(r)gate(function(){redeem(k,r)})}});
+  if($('apB'))$('apB').onclick=function(){gate(function(){approveSheet(k)})};
+  if($('tmrStop'))$('tmrStop').onclick=function(){st.timer=null;save();wake(false);render()};
+  $('brag').onclick=function(){brag(k)};
 }
 function tapHabit(k,el){
   var today=dk(),hb=k.habits.filter(function(x){return x.id===el.dataset.id})[0];if(!hb)return;
-  k.log[today]=k.log[today]||{};
-  if(k.log[today][hb.id]){delete k.log[today][hb.id];if(!Object.keys(k.log[today]).length)delete k.log[today];save();render();toast('Đã bỏ đánh dấu');return}
-  k.log[today][hb.id]=hb.s;save();
+  if(k.log[today]&&k.log[today][hb.id]){toast('Việc này đã được duyệt sao rồi ⭐');return}
+  var tgt=st.approve?'pend':'log';
+  if(k.pend[today]&&k.pend[today][hb.id]){delete k.pend[today][hb.id];if(!Object.keys(k.pend[today]).length)delete k.pend[today];save();render();toast('Đã bỏ chọn');return}
+  k[tgt][today]=k[tgt][today]||{};k[tgt][today][hb.id]=hb.s;save();
   var r=el.getBoundingClientRect(),j=$('jar').getBoundingClientRect();
   ding();
   for(var i=0;i<hb.s;i++)(function(i){var f=document.createElement('div');f.className='fly';f.textContent='⭐';f.style.left=(r.left+r.width/2-17)+'px';f.style.top=(r.top+r.height/2-20)+'px';document.body.appendChild(f);
     setTimeout(function(){f.style.transform='translate('+(j.left+j.width/2-r.left-r.width/2)+'px,'+(j.top+j.height/2-r.top-r.height/2)+'px) scale(.5)';f.style.opacity='.3'},30+i*120);
     setTimeout(function(){f.remove()},850+i*120)})(i);
-  setTimeout(function(){render();var c=$('cnt');if(c)c.classList.add('pulse');
-    var all=k.habits.every(function(x){return k.log[today]&&k.log[today][x.id]});
-    if(all&&k.habits.length>1){confetti();fanfare();toast('Xuất sắc! Làm hết việc tốt hôm nay 🎉')}else toast(praise())},780+hb.s*100);
+  setTimeout(function(){render();
+    var all=k.habits.every(function(x){return (k.log[today]&&k.log[today][x.id])||(k.pend[today]&&k.pend[today][x.id])});
+    if(all&&k.habits.length>1){confetti();fanfare();toast(st.approve?'Làm hết việc tốt rồi! Nhờ bố mẹ duyệt sao nhé 🎉':'Xuất sắc! Làm hết việc tốt hôm nay 🎉')}else toast(st.approve?praise()+' Chờ bố mẹ duyệt nhé':praise())},780+hb.s*100);
 }
-var PR=['Giỏi quá! ⭐','Tuyệt vời!','Bé ngoan lắm!','Thêm một ngôi sao!','Cố lên, sắp đủ quà rồi!','Siêu quá đi!'];
+var PR=['Giỏi quá!','Tuyệt vời!','Bé ngoan lắm!','Siêu quá đi!','Cố lên nào!'];
 function praise(){return PR[Math.floor(Math.random()*PR.length)]}
 function confetti(){var cs=['#fab005','#7048e8','#e64980','#2f9e44','#1c7ed6','#fd7e14'],W=innerWidth;for(var i=0;i<46;i++){(function(){var c=document.createElement('div');c.className='conf';c.style.background=cs[Math.floor(Math.random()*cs.length)];var x=Math.random()*W,y=-20;c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);var vx=(Math.random()-.5)*4,vy=2+Math.random()*3,rot=Math.random()*360,t0=performance.now();function step(t){var dt=(t-t0)/16;var yy=y+vy*dt+0.05*dt*dt,xx=x+vx*dt;c.style.transform='translate('+(xx-x)+'px,'+(yy-y)+'px) rotate('+(rot+dt*8)+'deg)';if(yy<innerHeight+30&&dt<260)requestAnimationFrame(step);else c.remove()}requestAnimationFrame(step)})()}}
 function renderWelcome(){
   var av=AVS[0];
-  $('main').innerHTML='<div class="welcome"><div style="font-size:60px">🌟</div><h2>Chào bố mẹ!</h2><p>Mỗi ngày bé làm việc tốt – chạm để tặng bé một ngôi sao. Gom đủ sao thì đổi quà bố mẹ hứa.</p><input class="tx" id="wName" maxlength="20" placeholder="Tên ở nhà của bé, vd: Bin"><div class="avs" id="wAv">'+AVS.map(function(a,i){return '<button class="'+(i?'':'on')+'">'+a+'</button>'}).join('')+'</div><button class="btn p" id="wGo" style="width:100%;font-size:19px;padding:12px">Bắt đầu ⭐</button></div>';
+  $('main').innerHTML='<div class="welcome"><div style="font-size:60px">🌟</div><h2>Chào bố mẹ!</h2><p>Bé làm việc tốt thì chạm vào – ngôi sao bay vào hũ, bố mẹ duyệt cuối ngày. Gom đủ sao đổi quà, đổi giờ xem hoạt hình có hẹn giờ tự báo hết giờ.</p><input class="tx" id="wName" maxlength="20" placeholder="Tên ở nhà của bé, vd: Bin"><div class="avs" id="wAv">'+AVS.map(function(a,i){return '<button class="'+(i?'':'on')+'">'+a+'</button>'}).join('')+'</div><button class="btn p" id="wGo" style="width:100%;font-size:19px;padding:12px">Bắt đầu ⭐</button></div>';
   $('wAv').onclick=function(e){var b=e.target.closest('button');if(!b)return;av=b.textContent;document.querySelectorAll('#wAv button').forEach(function(x){x.classList.toggle('on',x===b)})};
   $('wGo').onclick=function(){var n=$('wName').value.trim()||'Bé';addKid(n,av);render()};
 }
-function addKid(n,av){var k={id:uid(),name:n.slice(0,20),av:av,habits:defHabits(),rewards:defRewards(),log:{},bonus:[],red:[]};st.kids.push(k);st.cur=k.id;save();return k}
-// khoá bố mẹ
-var unlockUntil=0;
+function addKid(n,av){var k={id:uid(),name:n.slice(0,20),av:av,habits:defHabits(),rewards:defRewards(),log:{},pend:{},bonus:[],red:[]};st.kids.push(k);st.cur=k.id;save();return k}
+// khoá bố mẹ: phép nhân, hết hiệu lực khi đóng bảng
+var unlocked=false;
 function gate(fn){
-  if(Date.now()<unlockUntil){fn();return}
-  var a=12+Math.floor(Math.random()*27),b=11+Math.floor(Math.random()*28);
-  openSheet('<h3>🔒 Dành cho bố mẹ</h3><p class="h">Trả lời phép tính để mở khoá (bé tự đổi quà không được nhé).</p><div class="gate">'+a+' + '+b+' = ?</div><input class="tx" id="gIn" inputmode="numeric" maxlength="3" style="text-align:center;font-size:26px"><div class="row"><button class="btn" id="gNo">Thôi</button><button class="btn p" id="gOk">Mở khoá</button></div>');
+  if(unlocked){fn();return}
+  var a=12+Math.floor(Math.random()*18),b=3+Math.floor(Math.random()*7);
+  openSheet('<h3>🔒 Dành cho bố mẹ</h3><p class="h">Trả lời phép tính để mở khoá.</p><div class="gate">'+a+' × '+b+' = ?</div><input class="tx" id="gIn" inputmode="numeric" maxlength="4" style="text-align:center;font-size:26px"><div class="row"><button class="btn" id="gNo">Thôi</button><button class="btn p" id="gOk">Mở khoá</button></div>');
   var g=$('gIn');setTimeout(function(){try{g.focus()}catch(e){}},200);
-  function ok(){if(parseInt(g.value,10)===a+b){unlockUntil=Date.now()+5*60e3;closeSheet();fn()}else{toast('Chưa đúng rồi');g.value=''}}
+  function ok(){if(parseInt(g.value,10)===a*b){unlocked=true;fn()}else{toast('Chưa đúng rồi');g.value=''}}
   $('gOk').onclick=ok;g.onkeydown=function(e){if(e.key==='Enter')ok()};$('gNo').onclick=closeSheet;
 }
-function redeem(k,r){
-  var b=bal(k);if(b<r.c){toast('Chưa đủ sao');return}
-  openSheet('<h3>'+r.ic+' Đổi quà</h3><p class="h">Đổi <b>'+esc(r.n)+'</b> cho '+esc(k.name)+'? Trừ '+r.c+' sao, còn '+(b-r.c)+' sao.</p><div class="row"><button class="btn" id="rNo">Thôi</button><button class="btn y" id="rOk">Đổi quà 🎁</button></div>');
-  $('rNo').onclick=closeSheet;
-  $('rOk').onclick=function(){k.red=k.red||[];k.red.push({d:dk(),n:r.n,ic:r.ic,c:r.c,t:Date.now()});save();closeSheet();render();confetti();fanfare();toast(k.name+' đã đổi '+r.n+' 🎉')};
+function approveSheet(k){
+  var items=[];for(var d in k.pend)for(var h in k.pend[d]){var hb=k.habits.filter(function(x){return x.id===h})[0];items.push({d:d,h:h,s:k.pend[d][h],n:hb?hb.ic+' '+hb.n:'(việc đã xoá)',ok:!!hb})}
+  items.sort(function(a,b){return a.d<b.d?-1:1});
+  var today=dk();
+  openSheet('<h3>⏳ Duyệt sao cho '+esc(k.name)+'</h3><p class="h">Bỏ dấu ✓ ở việc bé chưa làm thật.</p><div id="apL">'+items.map(function(x,i){return '<label class="chk"><input type="checkbox" data-i="'+i+'"'+(x.ok?' checked':' disabled')+'><span>'+esc(x.n)+'<small>'+(x.d===today?'hôm nay':x.d.split('-').reverse().slice(0,2).join('/'))+' · '+'⭐'.repeat(x.s)+'</small></span></label>'}).join('')+'</div><div class="row"><button class="btn" id="aNo">Để sau</button><button class="btn y" id="aOk">Duyệt ⭐</button></div>');
+  $('aNo').onclick=closeSheet;
+  $('aOk').onclick=function(){var n=0;items.forEach(function(x,i){var c=document.querySelector('#apL input[data-i="'+i+'"]');if(c&&c.checked&&x.ok){k.log[x.d]=k.log[x.d]||{};k.log[x.d][x.h]=x.s;n+=x.s}});k.pend={};save();closeSheet();render();if(n){confetti();fanfare();toast('Đã duyệt '+n+' sao cho '+k.name+' 🎉')}else toast('Không duyệt sao nào')};
 }
+function redeem(k,r){
+  var b=bal(k);if(b<r.c){toast('Chưa đủ sao');closeSheet();return}
+  openSheet('<h3>'+r.ic+' Đổi quà</h3><p class="h">Đổi <b>'+esc(r.n)+'</b> cho '+esc(k.name)+'? Trừ '+r.c+' sao, còn '+(b-r.c)+' sao.'+(r.m?'<br>App sẽ hẹn giờ <b>'+r.m+' phút</b> và kêu khi hết giờ. Để app mở, màn hình sáng; nếu khoá máy, mở lại app sẽ báo ngay.':'')+'</p><div class="row"><button class="btn" id="rNo">Thôi</button><button class="btn y" id="rOk">Đổi quà 🎁</button></div>');
+  $('rNo').onclick=closeSheet;
+  $('rOk').onclick=function(){k.red.push({d:dk(),n:r.n,ic:r.ic,c:r.c,t:Date.now()});if(r.m){st.timer={kid:k.id,n:r.n,ic:r.ic,end:Date.now()+r.m*60000,m:r.m};wake(true)}save();closeSheet();render();confetti();fanfare();toast(k.name+' đã đổi '+r.n+' 🎉');window.scrollTo({top:0,behavior:'smooth'})};
+}
+function brag(k){
+  var t=new Date();t.setHours(12,0,0,0);var dow=(t.getDay()+6)%7;t.setDate(t.getDate()-dow);var s=0,days=0,cnt={};
+  for(var i=0;i<7;i++){var d=dk(t.getTime()),v=dayStars(k,d);if(v>0){s+=v;days++}var o=k.log[d]||{};for(var h in o)cnt[h]=(cnt[h]||0)+1;t.setDate(t.getDate()+1)}
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,3).map(function(h){var hb=k.habits.filter(function(x){return x.id===h})[0];return hb?hb.ic+' '+hb.n+' ('+cnt[h]+' ngày)':null}).filter(Boolean);
+  var msg=k.av+' '+k.name+' tuần này được '+s+' ngôi sao bé ngoan, ngoan '+days+'/7 ngày!'+(top.length?'\n'+top.join('\n'):'')+'\nÔng bà khen cháu một câu nhé ❤️';
+  try{if(window.NTApp&&NTApp.share){NTApp.share(msg);return}}catch(e){}
+  if(navigator.share){navigator.share({text:msg}).catch(function(e){if(!e||e.name!=='AbortError')copy(msg)});return}copy(msg);
+}
+function copy(t){function ok(){toast('Đã chép – dán vào Zalo gửi ông bà')}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Không chép được')}a.remove()}}
 function parentSheet(){
-  var k=kid();if(!k){toast('Thêm bé trước nhé');return}
-  var h='<h3>👨‍👩‍👧 Bố mẹ · '+k.av+' '+esc(k.name)+'</h3><div class="row"><button class="btn y" id="bonB">⭐ Thưởng thêm sao</button><button class="btn" id="kEd">✏️ Tên bé</button></div>';
-  h+='<label>Việc tốt mỗi ngày</label>'+k.habits.map(function(x){return '<div class="li"><span class="ic">'+x.ic+'</span><span class="n">'+esc(x.n)+'<small>'+'⭐'.repeat(x.s)+'</small></span><button data-hu="'+x.id+'">↑</button><button data-hd="'+x.id+'">✕</button></div>'}).join('')+'<button class="btn" id="hAdd" style="width:100%;margin-top:6px">+ Thêm việc tốt</button>';
-  h+='<label>Quà để đổi</label>'+(k.rewards||[]).map(function(x){return '<div class="li"><span class="ic">'+x.ic+'</span><span class="n">'+esc(x.n)+'<small>'+x.c+' sao</small></span><button data-rd="'+x.id+'">✕</button></div>'}).join('')+'<button class="btn" id="rAdd" style="width:100%;margin-top:6px">+ Thêm quà</button>';
-  var hist=[];(k.bonus||[]).forEach(function(b){hist.push({t:b.t||0,txt:'⭐ +'+b.s+' '+b.n})});(k.red||[]).forEach(function(r){hist.push({t:r.t||0,txt:'🎁 −'+r.c+' '+r.n})});hist.sort(function(a,b){return b.t-a.t});
-  h+='<label>Lịch sử thưởng và đổi quà</label><div class="hist">'+(hist.length?hist.slice(0,15).map(function(x){var d=new Date(x.t);return '<div class="li"><span class="n">'+esc(x.txt)+'</span><small style="color:var(--mute)">'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>'}).join(''):'<p class="h">Chưa có.</p>')+'</div>';
+  var k=kid();if(!k){toast('Thêm bé trước nhé');closeSheet();return}
+  var h='<h3>👨‍👩‍👧 Bố mẹ · '+k.av+' '+esc(k.name)+'</h3><div class="row"><button class="btn y" id="bonB">⭐ Thưởng sao</button><button class="btn" id="minB">➖ Trừ sao</button></div><div class="row"><button class="btn" id="fixB">📅 Tích bù hôm qua</button><button class="btn" id="kEd">✏️ Tên bé</button></div>';
+  h+='<label class="chk" style="margin-top:12px"><input type="checkbox" id="apSet"'+(st.approve?' checked':'')+'><span>Bé tự chạm thì chờ bố mẹ duyệt<small>Tắt nếu bố mẹ luôn là người chạm</small></span></label>';
+  h+='<label>Việc tốt mỗi ngày</label>'+k.habits.map(function(x){return '<div class="li"><span class="ic">'+x.ic+'</span><span class="n">'+esc(x.n)+'<small>'+'⭐'.repeat(x.s)+'</small></span><button data-hu="'+x.id+'" aria-label="Lên">↑</button><button data-hd="'+x.id+'" aria-label="Xoá">✕</button></div>'}).join('')+'<button class="btn" id="hAdd" style="width:100%;margin-top:6px">+ Thêm việc tốt</button>';
+  h+='<label>Quà để đổi</label>'+k.rewards.map(function(x){return '<div class="li"><span class="ic">'+x.ic+'</span><span class="n">'+esc(x.n)+'<small>'+x.c+' sao'+(x.m?' · hẹn giờ '+x.m+' phút':'')+'</small></span><button data-rd="'+x.id+'" aria-label="Xoá">✕</button></div>'}).join('')+'<button class="btn" id="rAdd" style="width:100%;margin-top:6px">+ Thêm quà</button>';
+  var hist=[];k.bonus.forEach(function(b){hist.push({t:b.t||0,txt:(b.s>0?'⭐ +'+b.s+' ':'➖ '+b.s+' ')+b.n})});k.red.forEach(function(r){hist.push({t:r.t||0,txt:'🎁 −'+r.c+' '+r.n})});hist.sort(function(a,b){return b.t-a.t});
+  h+='<label>Lịch sử thưởng, trừ, đổi quà</label><div class="hist">'+(hist.length?hist.slice(0,15).map(function(x){var d=new Date(x.t);return '<div class="li"><span class="n">'+esc(x.txt)+'</span><small style="color:var(--mute)">'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>'}).join(''):'<p class="h">Chưa có.</p>')+'</div>';
   h+='<label>Tổng cộng</label><p class="h">Đã kiếm '+earned(k)+' sao · đã đổi '+spent(k)+' sao · còn '+bal(k)+' sao.</p>';
   h+='<div class="row"><button class="btn" id="kDel" style="color:var(--r)">Xoá bé này</button><button class="btn p" id="pClose">Xong</button></div>';
   openSheet(h);
-  $('pClose').onclick=function(){closeSheet();render()};
+  $('pClose').onclick=function(){closeSheet()};
   $('kEd').onclick=function(){kidSheet(k)};
-  $('bonB').onclick=function(){bonusSheet(k)};
+  $('bonB').onclick=function(){bonusSheet(k,1)};
+  $('minB').onclick=function(){bonusSheet(k,-1)};
+  $('fixB').onclick=function(){fixSheet(k)};
+  $('apSet').onchange=function(){st.approve=this.checked?1:0;save()};
   $('hAdd').onclick=function(){habitSheet(k)};
   $('rAdd').onclick=function(){rewardSheet(k)};
-  document.querySelectorAll('[data-hd]').forEach(function(b){b.onclick=function(){k.habits=k.habits.filter(function(x){return x.id!==b.dataset.hd});save();parentSheet()}});
+  document.querySelectorAll('[data-hd]').forEach(function(b){b.onclick=function(){var x=k.habits.filter(function(y){return y.id===b.dataset.hd})[0];if(!x)return;ask('Xoá việc "'+x.n+'"?','Sao đã duyệt trước đây vẫn giữ.','Xoá',function(){k.habits=k.habits.filter(function(y){return y!==x});save();parentSheet()},parentSheet)}});
   document.querySelectorAll('[data-hu]').forEach(function(b){b.onclick=function(){var i=k.habits.findIndex(function(x){return x.id===b.dataset.hu});if(i>0){var t=k.habits[i];k.habits[i]=k.habits[i-1];k.habits[i-1]=t;save();parentSheet()}}});
-  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){k.rewards=k.rewards.filter(function(x){return x.id!==b.dataset.rd});save();parentSheet()}});
-  $('kDel').onclick=function(){openSheet('<h3>Xoá '+esc(k.name)+'?</h3><p class="h">Toàn bộ sao và lịch sử của bé sẽ mất.</p><div class="row"><button class="btn" id="dNo">Thôi</button><button class="btn" id="dOk" style="background:var(--r);border-color:var(--r);color:#fff">Xoá</button></div>');$('dNo').onclick=parentSheet;$('dOk').onclick=function(){st.kids=st.kids.filter(function(x){return x!==k});st.cur=st.kids.length?st.kids[0].id:null;save();closeSheet();render()}};
+  document.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){var x=k.rewards.filter(function(y){return y.id===b.dataset.rd})[0];if(!x)return;ask('Xoá quà "'+x.n+'"?','','Xoá',function(){k.rewards=k.rewards.filter(function(y){return y!==x});save();parentSheet()},parentSheet)}});
+  $('kDel').onclick=function(){ask('Xoá '+k.name+'?','Toàn bộ sao và lịch sử của bé sẽ mất.','Xoá',function(){st.kids=st.kids.filter(function(x){return x!==k});st.cur=st.kids.length?st.kids[0].id:null;save();closeSheet()},parentSheet)};
 }
+function ask(t,s,ok,yes,no){openSheet('<h3>'+esc(t)+'</h3>'+(s?'<p class="h">'+esc(s)+'</p>':'')+'<div class="row"><button class="btn" id="qNo">Thôi</button><button class="btn" id="qOk" style="background:var(--r);border-color:var(--r);color:#fff">'+esc(ok)+'</button></div>');$('qNo').onclick=no;$('qOk').onclick=yes}
+function fixSheet(k){var d=yday(),o=k.log[d]||{};openSheet('<h3>📅 Tích bù hôm qua</h3><p class="h">Hôm qua quên chạm? Đánh dấu việc bé đã làm.</p><div id="fxL">'+k.habits.map(function(x){return '<label class="chk"><input type="checkbox" data-h="'+x.id+'"'+(o[x.id]?' checked':'')+'><span>'+x.ic+' '+esc(x.n)+'<small>'+'⭐'.repeat(x.s)+'</small></span></label>'}).join('')+'</div><div class="row"><button class="btn" id="fNo">Quay lại</button><button class="btn p" id="fOk">Lưu</button></div>');$('fNo').onclick=parentSheet;$('fOk').onclick=function(){var n={};document.querySelectorAll('#fxL input').forEach(function(c){if(c.checked){var x=k.habits.filter(function(y){return y.id===c.dataset.h})[0];if(x)n[x.id]=(o[x.id]||x.s)}});for(var h in o)if(!hasH(k,h))n[h]=o[h];if(Object.keys(n).length)k.log[d]=n;else delete k.log[d];if(k.pend[d])delete k.pend[d];save();toast('Đã lưu hôm qua');parentSheet()}}
 function pickRow(arr,cur,id){return '<div class="pick" id="'+id+'">'+arr.map(function(a){return '<button class="'+(a===cur?'on':'')+'">'+a+'</button>'}).join('')+'</div>'}
 function bindPick(id,cb){$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)});cb(b.textContent)}}
-function starsRow(cur,max){var h='<div class="stars" id="sRow">';for(var i=1;i<=max;i++)h+='<button data-s="'+i+'" class="'+(i===cur?'on':'')+'">'+'⭐'.repeat(i)+'</button>';return h+'</div>'}
+function starsRow(cur,max){var h='<div class="stars" id="sRow">';for(var i=1;i<=max;i++)h+='<button data-s="'+i+'" class="'+(i===cur?'on':'')+'">'+(max>3?i+' ⭐':'⭐'.repeat(i))+'</button>';return h+'</div>'}
 function bindStars(cb){$('sRow').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sRow button').forEach(function(x){x.classList.toggle('on',x===b)});cb(+b.dataset.s)}}
 function habitSheet(k){var ic=ICS[0],s=1;openSheet('<h3>Thêm việc tốt</h3><label>Tên việc</label><input class="tx" id="hN" maxlength="28" placeholder="vd: Tự mặc quần áo"><label>Hình</label>'+pickRow(ICS,ic,'hIc')+'<label>Được mấy sao</label>'+starsRow(1,3)+'<div class="row"><button class="btn" id="hNo">Quay lại</button><button class="btn p" id="hOk">Thêm</button></div>');bindPick('hIc',function(v){ic=v});bindStars(function(v){s=v});$('hNo').onclick=parentSheet;$('hOk').onclick=function(){var n=$('hN').value.trim();if(!n){toast('Nhập tên việc tốt');return}k.habits.push({id:uid(),ic:ic,n:n,s:s});save();parentSheet()}}
-function rewardSheet(k){var ic=RICS[0];openSheet('<h3>Thêm quà</h3><label>Tên quà</label><input class="tx" id="rN" maxlength="28" placeholder="vd: Đi ăn gà rán"><label>Hình</label>'+pickRow(RICS,ic,'rIc')+'<label>Cần bao nhiêu sao</label><input class="tx" id="rC" inputmode="numeric" maxlength="4" placeholder="vd: 30"><div class="row"><button class="btn" id="rNo">Quay lại</button><button class="btn p" id="rOk">Thêm</button></div>');bindPick('rIc',function(v){ic=v});$('rNo').onclick=parentSheet;$('rOk').onclick=function(){var n=$('rN').value.trim(),c=parseInt($('rC').value,10);if(!n){toast('Nhập tên quà');return}if(!(c>=1&&c<=9999)){toast('Số sao từ 1 đến 9999');return}k.rewards=k.rewards||[];k.rewards.push({id:uid(),ic:ic,n:n,c:c});save();parentSheet()}}
-function bonusSheet(k){var s=1;openSheet('<h3>⭐ Thưởng thêm sao</h3><p class="h">Cho việc tốt bất ngờ ngoài danh sách.</p><label>Bé đã làm gì?</label><input class="tx" id="bN" maxlength="40" placeholder="vd: Nhường em đồ chơi"><label>Số sao</label>'+starsRow(1,5)+'<div class="row"><button class="btn" id="bNo">Quay lại</button><button class="btn y" id="bOk">Thưởng</button></div>');bindStars(function(v){s=v});$('bNo').onclick=parentSheet;$('bOk').onclick=function(){var n=$('bN').value.trim()||'Việc tốt bất ngờ';k.bonus=k.bonus||[];k.bonus.push({d:dk(),n:n,s:s,t:Date.now()});save();closeSheet();render();ding();confetti();toast('Đã thưởng '+s+' sao cho '+k.name)}}
-function kidSheet(k){var av=k?k.av:AVS[1];openSheet('<h3>'+(k?'Sửa tên bé':'Thêm bé')+'</h3><label>Tên ở nhà</label><input class="tx" id="kN" maxlength="20" value="'+(k?esc(k.name):'')+'" placeholder="vd: Na"><label>Con vật của bé</label><div class="avs" id="kAv">'+AVS.map(function(a){return '<button class="'+(a===av?'on':'')+'">'+a+'</button>'}).join('')+'</div><div class="row"><button class="btn" id="kNo">Thôi</button><button class="btn p" id="kOk">Lưu</button></div>');$('kAv').onclick=function(e){var b=e.target.closest('button');if(!b)return;av=b.textContent;document.querySelectorAll('#kAv button').forEach(function(x){x.classList.toggle('on',x===b)})};$('kNo').onclick=function(){if(k)parentSheet();else closeSheet()};$('kOk').onclick=function(){var n=$('kN').value.trim();if(!n){toast('Nhập tên bé');return}if(k){k.name=n;k.av=av;save();parentSheet()}else{addKid(n,av);closeSheet()}render()}}
+function rewardSheet(k){var ic=RICS[0];openSheet('<h3>Thêm quà</h3><label>Tên quà</label><input class="tx" id="rN" maxlength="28" placeholder="vd: 30 phút chơi điện thoại"><label>Hình</label>'+pickRow(RICS,ic,'rIc')+'<div class="two"><div><label>Cần bao nhiêu sao</label><input class="tx" id="rC" inputmode="numeric" maxlength="4" placeholder="vd: 10"></div><div><label>Hẹn giờ (phút)</label><input class="tx" id="rM" inputmode="numeric" maxlength="3" placeholder="không"></div></div><p class="h" style="margin-top:6px">Quà là thời gian xem tivi, điện thoại thì ghi số phút – đổi xong app tự đếm ngược và kêu khi hết giờ.</p><div class="row"><button class="btn" id="rNo">Quay lại</button><button class="btn p" id="rOk">Thêm</button></div>');bindPick('rIc',function(v){ic=v});$('rNo').onclick=parentSheet;$('rOk').onclick=function(){var n=$('rN').value.trim(),c=parseInt($('rC').value,10),m=parseInt($('rM').value||'0',10)||0;if(!n){toast('Nhập tên quà');return}if(!(c>=1&&c<=9999)){toast('Số sao từ 1 đến 9999');return}if(m<0||m>240){toast('Hẹn giờ tối đa 240 phút');return}k.rewards.push({id:uid(),ic:ic,n:n,c:c,m:m});save();parentSheet()}}
+function bonusSheet(k,sign){var s=1;openSheet('<h3>'+(sign>0?'⭐ Thưởng thêm sao':'➖ Trừ sao')+'</h3><p class="h">'+(sign>0?'Cho việc tốt bất ngờ ngoài danh sách.':'Dùng nhẹ nhàng, nói rõ cho bé lý do nhé.')+'</p><label>'+(sign>0?'Bé đã làm gì?':'Lý do')+'</label><input class="tx" id="bN" maxlength="40" placeholder="'+(sign>0?'vd: Nhường em đồ chơi':'vd: Nói dối mẹ')+'"><label>Số sao</label>'+starsRow(1,5)+'<div class="row"><button class="btn" id="bNo">Quay lại</button><button class="btn '+(sign>0?'y':'p')+'" id="bOk">'+(sign>0?'Thưởng':'Trừ')+'</button></div>');bindStars(function(v){s=v});$('bNo').onclick=parentSheet;$('bOk').onclick=function(){var n=$('bN').value.trim()||(sign>0?'Việc tốt bất ngờ':'Nhắc nhở');if(sign<0&&s>bal(k)){toast('Bé chỉ còn '+bal(k)+' sao');return}k.bonus.push({d:dk(),n:n,s:s*sign,t:Date.now()});save();closeSheet();if(sign>0){ding();confetti();toast('Đã thưởng '+s+' sao cho '+k.name)}else toast('Đã trừ '+s+' sao')}}
+function kidSheet(k){var av=k?k.av:AVS[1];openSheet('<h3>'+(k?'Sửa tên bé':'Thêm bé')+'</h3><label>Tên ở nhà</label><input class="tx" id="kN" maxlength="20" value="'+(k?esc(k.name):'')+'" placeholder="vd: Na"><label>Con vật của bé</label><div class="avs" id="kAv">'+AVS.map(function(a){return '<button class="'+(a===av?'on':'')+'">'+a+'</button>'}).join('')+'</div><div class="row"><button class="btn" id="kNo">Thôi</button><button class="btn p" id="kOk">Lưu</button></div>');$('kAv').onclick=function(e){var b=e.target.closest('button');if(!b)return;av=b.textContent;document.querySelectorAll('#kAv button').forEach(function(x){x.classList.toggle('on',x===b)})};$('kNo').onclick=function(){if(k)parentSheet();else closeSheet()};$('kOk').onclick=function(){var n=$('kN').value.trim();if(!n){toast('Nhập tên bé');return}if(k){k.name=n;k.av=av;save();parentSheet()}else{addKid(n,av);closeSheet()}}}
 function openSheet(h){$('sheet').innerHTML=h;$('mask').classList.add('on')}
-function closeSheet(){$('mask').classList.remove('on')}
-$('mask').onclick=function(e){if(e.target===$('mask')){closeSheet();render()}};
+function closeSheet(){$('mask').classList.remove('on');unlocked=false;render()}
+$('mask').onclick=function(e){if(e.target===$('mask'))closeSheet()};
 $('parB').onclick=function(){gate(parentSheet)};
 $('sndB').onclick=function(){st.snd=st.snd?0:1;save();render();if(st.snd)ding()};
+var wl=null;function wake(on){try{if(on&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(x){wl=x;x.addEventListener('release',function(){wl=null})}).catch(function(){});else if(!on&&wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&st.timer)wake(true)});
+if(st.timer)wake(true);
+// đồng hồ quà hẹn giờ
+setInterval(function(){if(!st.timer)return;var left=st.timer.end-Date.now(),el=$('tmrT');if(left<=0){var t=st.timer;st.timer=null;save();wake(false);alarm();if($('mask').classList.contains('on')){toast('⏰ Hết giờ '+t.n+'!');render();return}openSheet('<div style="text-align:center"><div style="font-size:64px">⏰</div><h3>Hết giờ rồi!</h3><p class="h">'+esc(t.n)+' đã xong. Cất điện thoại/tắt tivi thôi nào 👍</p><button class="btn p" id="tOk" style="width:100%">Đã hiểu</button></div>');$('tOk').onclick=closeSheet;return}if(el)el.textContent=mmss(left)},1000);
 render();
 })();
 </script>
