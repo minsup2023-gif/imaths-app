@@ -68,6 +68,8 @@ button,input,textarea{font:inherit;color:inherit}
 .m.me .bb{background:var(--p);border-color:var(--p);color:#fff;border-radius:18px 18px 6px 18px}
 .m.me .bb .tm{color:rgba(255,255,255,.75)}
 .m.me .bb .tm .pn{color:#ffe066}
+.m.pend .bb{opacity:.72}
+.m.fail .bb{background:#fff0f0;border-color:#ffa8a8;color:#c92a2a;cursor:pointer}
 .m.hid .bb{background:#f1f3f5;border-style:dashed;color:var(--mute);font-style:italic}
 .m .more{border:0;background:none;color:#adb5bd;font-size:18px;padding:0 2px;align-self:center;flex:none}
 .inp{display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);max-width:480px;width:100%;margin:0 auto;align-items:flex-end}
@@ -227,7 +229,7 @@ var cur=null,D=null,ver=0,view=null,pollT=0,sending=false,pending=[],lastSend=0,
 var vcache={}; // id -> bool (đã kiểm chữ ký)
 function cacheKey(){return 'cache_'+cur.id}
 function openChat(id,fresh){
-  cur=gById(id);if(!cur)return;D=ld(cacheKey(),null);ver=0;view=null;pending=[];
+  cur=gById(id);if(!cur)return;D=ld(cacheKey(),null);ver=0;view=null;pending=pending.filter(function(p){return p.g===id&&p.st!=='send'});polling=false;sending=false;lastAct=Date.now();
   $('chat').classList.add('on');try{history.pushState({c:1},'')}catch(e){}
   drawChat();if(D)rebuild();
   poll(true);
@@ -235,11 +237,21 @@ function openChat(id,fresh){
 }
 function closeChat(){clearTimeout(pollT);cur=null;D=null;$('chat').classList.remove('on');hide();home()}
 window.addEventListener('popstate',function(){if($('mask').classList.contains('on')){hide();try{history.pushState({c:1},'')}catch(e){}return}if(cur)closeChat()});
-function poll(now){clearTimeout(pollT);if(!cur)return;
-  var g=cur;apiGet(g.id).then(function(j){if(cur!==g)return;if(!j||!j.ok){setNet(false);return}setNet(true);
-    if(j.ver!==ver||!view){ver=j.ver;D=merge(j.data,D);sv(cacheKey(),D);rebuild()}})
+// hỏi máy chủ liên tục khi nhóm đang sôi nổi, thưa dần khi vắng – nhanh mà không làm nặng máy chủ
+var polling=false,lastAct=0,lastType=0;
+function pollGap(){
+  if(document.hidden)return POLL*4;
+  var t=Date.now(),lm=view&&view.msgs.length?view.msgs[view.msgs.length-1].t:0,act=Math.max(lastAct,lm);
+  if(t-lastType<30000||t-act<90000)return 600;     // đang trò chuyện: gần như tức thì
+  if(t-act<300000)return 2500;                      // vừa có tin trong 5 phút
+  return POLL;
+}
+function poll(now){clearTimeout(pollT);if(!cur)return;if(polling){if(now)poll.again=true;return}
+  var g=cur;polling=true;apiGet(g.id).then(function(j){if(cur!==g)return;if(!j||!j.ok){setNet(false);return}setNet(true);
+    if(j.ver>ver||!view){ver=j.ver;D=merge(j.data,D);sv(cacheKey(),D);rebuild()}})
   .catch(function(){if(cur===g)setNet(false)})
-  .then(function(){if(cur===g)pollT=setTimeout(poll,document.hidden?POLL*4:POLL)})}
+  .then(function(){polling=false;if(cur!==g)return;if(poll.again){poll.again=false;poll(true);return}clearTimeout(pollT);pollT=setTimeout(poll,net?pollGap():3000)})}
+function poke(){if(!cur||polling)return;var left=pollGap();if(left>600){clearTimeout(pollT);pollT=setTimeout(poll,150)}}
 function setNet(ok){net=ok;var n=$('net');if(n)n.classList.toggle('on',!ok)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&cur)poll(true)});
 // gộp dữ liệu máy chủ với bản đã lưu (giữ những gì đã thấy, chống xoá trộm)
@@ -305,6 +317,8 @@ function drawChat(){
       h+='<div class="m'+(mine?' me':'')+(isH||isLk?' hid':'')+'"><div class="av" style="background:'+(L?'#fff3bf':ww.col+'22')+'">'+(L?'👑':ww.em)+'</div><div class="bb">'+(mine?'':'<div class="who" style="color:'+(L?'#a07800':ww.col)+'">'+(L?'Nhóm trưởng':esc(ww.name))+(isLk?' · đã khoá':'')+'</div>')+'<div class="tx">'+(isH?'(Đã ẩn) ':'')+esc(mask(m.x))+'</div><div class="tm">'+(pinned?'<span class="pn">📌 </span>':'')+tm+'</div></div>'+(mine&&!isL?'':'<button class="more" data-i="'+esc(m.i)+'" aria-label="Tuỳ chọn">⋮</button>')+'</div>';
     });
   }
+  if(view){var shown={};view.msgs.forEach(function(m){shown[m.i]=1});pending=pending.filter(function(p){return !shown[p.m.i]});
+    pending.forEach(function(p){if(p.g!==cur.id)return;var fl=p.st==='fail';h+='<div class="m me '+(fl?'fail':'pend')+'"'+(fl?' data-rs="'+esc(p.m.i)+'"':'')+'><div class="av" style="background:'+(isL?'#fff3bf':w.col+'22')+'">'+(isL?'👑':w.em)+'</div><div class="bb"><div class="tx">'+esc(mask(p.m.x))+'</div><div class="tm">'+(fl?'⚠ Chưa gửi – chạm để gửi lại':'Đang gửi…')+'</div></div></div>'})}
   h+='</div>';
   var lk=view&&view.locked[me.fp]&&!isL;
   if(lk)h+='<div class="locked">🔒 Biệt danh của bạn đã bị nhóm trưởng khoá vì vi phạm nội quy. Bạn vẫn đọc được tin nhưng không gửi được.</div>';
@@ -318,10 +332,12 @@ function drawChat(){
   document.querySelectorAll('.pin').forEach(function(p){p.addEventListener('click',function(e){if(e.target.dataset.un)return;p.classList.toggle('open')})});
   document.querySelectorAll('[data-un]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();doActs([['unpin',b.dataset.un]])})});
   document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){msgSheet(b.dataset.i)})});
+  document.querySelectorAll('[data-rs]').forEach(function(b){b.addEventListener('click',function(){var p=pending.filter(function(q){return q.m.i===b.dataset.rs})[0];if(!p)return;p.st=p.m.s?'wait':'fail';if(!p.m.s){p.m.t=Date.now();var me=cur.me;sign(me.priv,p.m.i+'|'+p.m.t+'|'+p.m.u+'|'+p.m.x).then(function(s){p.m.s=s;vcache[p.m.i]=true;p.st='wait';flush()});return}drawChat();flush()})});
   var ta=$('cT');
   if(ta){ta.value=draft;if(focus)ta.focus();
     function grow(){ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'}grow();
-    ta.addEventListener('input',grow);
+    ta.addEventListener('input',function(){grow();var was=Date.now()-lastType>30000;lastType=Date.now();if(was)poke()});
+    ta.addEventListener('focus',function(){lastType=Date.now();poke()});
     ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();send()}});
     $('cS').addEventListener('click',send)}
 }
@@ -331,28 +347,37 @@ function handled(r){var m=findMsg(r.r);return !m||view.locked[m.u]}
 function push(mut,okMsg){
   var g=cur,tries=0;
   return new Promise(function(res,rej){
+    var base=(cur===g&&D&&ver)?{ok:true,data:D,ver:ver}:null;
     (function attempt(){
-      apiGet(g.id).then(function(j){if(!j||!j.ok)throw new Error('get');
+      (base?Promise.resolve(base):apiGet(g.id)).then(function(j){base=null;if(!j||!j.ok)throw new Error('get');
         var data=merge(j.data,cur===g?D:null);mut(data);
         if(JSON.stringify(data).length>290000){data.m=data.m.slice(-Math.floor(MAXMSG*0.6))}
         return apiPut(g.id,g.key,j.ver,data).then(function(r){
           if(r&&r.ok){if(cur===g){D=data;ver=r.ver;sv(cacheKey(),D);rebuild()}res();return}
-          if(r&&(r.conflict||r._st===409)&&tries++<4){setTimeout(attempt,200+Math.random()*400);return}
+          if(r&&(r.conflict||r._st===409)&&tries++<6){if(r.data&&r.ver){base={ok:true,data:r.data,ver:r.ver};if(cur===g&&r.ver>ver){ver=r.ver;D=merge(r.data,D)}}setTimeout(attempt,30+Math.random()*120);return}
           throw new Error(r&&r._st===403?'key':'put')})})
       .catch(function(e){rej(e)})})()})}
 function send(){
-  var ta=$('cT');if(!ta||sending)return;var x=ta.value.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  var ta=$('cT');if(!ta)return;var x=ta.value.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
   if(!x)return;if(x.length>MAXLEN){toast('Tin quá dài');return}
   if(bad(x)){toast('🚫 Tin có từ ngữ không phù hợp – sửa lại nhé');var s=(cur.strike||0)+1;cur.strike=s;saveGroups();return}
-  if(Date.now()-lastSend<2000){toast('Gửi chậm lại một chút');return}
+  if(Date.now()-lastSend<700){toast('Gửi chậm lại một chút');return}
   if(/(\d[\s.-]?){9,}/.test(x)&&!confirm('Tin có vẻ chứa số điện thoại. Nhóm ẩn danh – bạn chắc muốn gửi?'))return;
-  sending=true;$('cS').disabled=true;lastSend=Date.now();
-  var me=cur.me,m={i:rid(6),t:Date.now(),u:me.fp,x:x};
-  sign(me.priv,m.i+'|'+m.t+'|'+m.u+'|'+m.x).then(function(s){m.s=s;vcache[m.i]=true;
-    return push(function(d){d.u[me.fp]=me.pub;d.m.push(m)})})
-  .then(function(){var t=$('cT');if(t){t.value='';t.style.height='auto'}var b=$('msgs');if(b)b.scrollTop=b.scrollHeight})
-  .catch(function(e){toast(e&&e.message==='key'?'Link nhóm không có quyền gửi – xin link mới từ nhóm trưởng':'Chưa gửi được – kiểm tra mạng rồi thử lại')})
-  .then(function(){sending=false;var b=$('cS');if(b)b.disabled=false})}
+  lastSend=Date.now();lastAct=Date.now();
+  var me=cur.me,g=cur,m={i:rid(6),t:Date.now(),u:me.fp,x:x};
+  ta.value='';ta.style.height='auto';
+  var it={m:m,st:'sign',g:g.id};pending.push(it);drawChat();var b=$('msgs');if(b)b.scrollTop=b.scrollHeight;
+  sign(me.priv,m.i+'|'+m.t+'|'+m.u+'|'+m.x).then(function(s){m.s=s;vcache[m.i]=true;it.st='wait';flush()})
+  .catch(function(){it.st='fail';drawChat()})}
+// gửi các tin đang chờ trong MỘT lần ghi (gõ nhanh nhiều tin vẫn mượt)
+function flush(){
+  if(sending||!cur)return;var g=cur,me=g.me;
+  var batch=pending.filter(function(p){return p.st==='wait'&&p.g===g.id});if(!batch.length)return;
+  sending=true;batch.forEach(function(p){p.st='send'});
+  push(function(d){d.u[me.fp]=me.pub;batch.forEach(function(p){d.m.push(p.m)})})
+  .then(function(){pending=pending.filter(function(p){return batch.indexOf(p)<0});lastAct=Date.now()})
+  .catch(function(e){batch.forEach(function(p){p.st='fail'});toast(e&&e.message==='key'?'Link nhóm không có quyền gửi – xin link mới từ nhóm trưởng':'Chưa gửi được – chạm vào tin đỏ để gửi lại')})
+  .then(function(){sending=false;if(cur===g){drawChat();if(pending.some(function(p){return p.st==='wait'}))flush();else poll(true)}})}
 function doActs(list,silent){
   if(!cur||!cur.lead)return;var L=cur.lead;
   var acts=list.map(function(l){return {i:rid(6),k:l[0],r:l[1],t:Date.now(),x:l[2]||''}});
