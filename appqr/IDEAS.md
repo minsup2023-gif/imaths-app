@@ -16,6 +16,8 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - [so-diem] Sổ Điểm Học Kỳ – nhập điểm TX/GK/CK từng môn, tính ĐTB môn theo TT22, cần thi bao nhiêu để đạt mục tiêu, mức học lực dự kiến và thiếu gì để lên mức, nhiều con, gửi bảng điểm – học sinh THCS/THPT, phụ huynh – 01/12/2026
 - [dao-vang] Thợ Đào Vàng – trò chơi một chạm: móc đung đưa, chạm thả gắp vàng/kim cương/túi bí ẩn, thuốc nổ phá đá nặng, đủ tiền trong 60 giây qua màn, bản đồ thử thách mỗi ngày – mọi lứa tuổi (giải trí) – 02/12/2026
 - [gach-bong] Lát Gạch Bông – xếp khối kéo thả lên sân 8×8, lát kín hàng/cột để dọn, thưởng chuỗi, viên gạch hoa văn gạch bông Việt, chuỗi gạch thử thách mỗi ngày, tự lưu ván – người lớn, dân văn phòng, người lớn tuổi (giải trí) – 02/12/2026
+- [so-ghi-no] Sổ Ghi Nợ – sổ nợ khách quen cho tạp hoá/quán/sạp chợ: gõ 25 = 25k, nút món hàng, trả bớt/trả hết, đếm ngày nợ (trừ theo khoản cũ nhất), soạn tin nhắc nợ, sao lưu mã – tiểu thương, bán hàng online – 02/12/2026
+- [goi-nguoi-nha] Gọi Người Nhà – danh bạ ô to có hình/màu cho ông bà, chạm hỏi lại rồi gọi, nhắc "x ngày chưa gọi", 113/114/115, màn "Tôi cần giúp đỡ" (tên, địa chỉ, số người nhà), cài từ xa bằng link, cài đặt phải giữ tay – người lớn tuổi, con cháu – 02/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
