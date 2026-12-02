@@ -20,6 +20,7 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - [goi-nguoi-nha] Gọi Người Nhà – danh bạ ô to có hình/màu cho ông bà, chạm hỏi lại rồi gọi, nhắc "x ngày chưa gọi", 113/114/115, màn "Tôi cần giúp đỡ" (tên, địa chỉ, số người nhà), cài từ xa bằng link, cài đặt phải giữ tay – người lớn tuổi, con cháu – 02/12/2026
 - [hoc-thuoc-long] Học Thuộc Lòng – dán bài thơ/văn/bảng nhân, 6 mức che dần (đọc, che 1/3, che 2/3, chữ cái đầu, từng dòng, che hết), chạm ô để nhắc, chấm % nhớ, nhắc ôn lại theo mức, chuỗi ngày, nghe đọc – học sinh, sinh viên, người học thuộc kinh/bài – 02/12/2026
 - [so-cuoc-xe] Sổ Cuốc Xe – thu chi trong ngày cho xe ôm/tài xế công nghệ/shipper: 6 nút giá cuốc tự sửa, loại cuốc, chi xăng/ăn/gửi xe/sửa xe, hoàn tác, mục tiêu ngày, bấm giờ chạy ra tiền/giờ, biểu đồ 7 ngày, tổng kết tháng – tài xế, shipper – 02/12/2026
+- [ban-keo] Bắn Kẹo – trò chơi bắn ghép 3 kẹo cùng màu trên lưới tổ ong: kéo ngắm có đường dội tường, thả bắn, cắt rời chùm cho rơi điểm x2, trượt nhiều thì chùm tụt (giới hạn số lần tụt mỗi màn), đổi kẹo kế tiếp, màn tăng màu, thử thách mỗi ngày – mọi lứa tuổi (giải trí) – 02/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
@@ -31,3 +32,5 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - Đố chữ tiếng Việt hằng ngày kiểu Wordle – cơ chế "đề mỗi ngày" trùng Tính Nhẩm, để lượt sau khi kho cần thêm giải trí
 - Hẹn giờ tập ngắt quãng (HIIT/chạy) – đồng hồ điện thoại và nhiều app đã có, ít độc đáo
 - Xếp hình khối rơi kiểu Tetris – tên và lối chơi khối rơi dễ dính bản quyền/thương hiệu; thay bằng xếp khối kéo thả (Lát Gạch Bông)
+- Nhảy cầu kéo dài cây gậy (người que) – lối chơi gắn chặt một game thương mại nổi tiếng, để sau nếu nghĩ được cơ chế khác hẳn
+- Thông tin y tế/nhóm máu/thuốc đang dùng trong Gọi Người Nhà – dính lời khuyên y tế, dữ liệu nhạy cảm; chỉ giữ tên, địa chỉ, ghi chú tự do
