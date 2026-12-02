@@ -2,6 +2,7 @@
 
 Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – đối tượng – ngày`.
 Ý tưởng đã cân nhắc nhưng loại: ghi ở mục cuối kèm lý do. Trước khi làm app mới, đọc hết sổ này.
+App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên lịch: KHÔNG tính vào số lượng của lượt nào, nhưng vẫn phải tránh trùng ý tưởng với chúng.
 
 ## Đã làm
 - [radio] Radio – gửi tặng bài hát, MC đọc lời nhắn như đài phát thanh xưa – mọi lứa tuổi – 30/11/2026 (plugin riêng)
@@ -21,7 +22,7 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - [hoc-thuoc-long] Học Thuộc Lòng – dán bài thơ/văn/bảng nhân, 6 mức che dần (đọc, che 1/3, che 2/3, chữ cái đầu, từng dòng, che hết), chạm ô để nhắc, chấm % nhớ, nhắc ôn lại theo mức, chuỗi ngày, nghe đọc – học sinh, sinh viên, người học thuộc kinh/bài – 02/12/2026
 - [so-cuoc-xe] Sổ Cuốc Xe – thu chi trong ngày cho xe ôm/tài xế công nghệ/shipper: 6 nút giá cuốc tự sửa, loại cuốc, chi xăng/ăn/gửi xe/sửa xe, hoàn tác, mục tiêu ngày, bấm giờ chạy ra tiền/giờ, biểu đồ 7 ngày, tổng kết tháng – tài xế, shipper – 02/12/2026
 - [ban-keo] Bắn Kẹo – trò chơi bắn ghép 3 kẹo cùng màu trên lưới tổ ong: kéo ngắm có đường dội tường, thả bắn, cắt rời chùm cho rơi điểm x2, trượt nhiều thì chùm tụt (giới hạn số lần tụt mỗi màn), đổi kẹo kế tiếp, màn tăng màu, thử thách mỗi ngày – mọi lứa tuổi (giải trí) – 02/12/2026
-- [nhom-an-danh] Nhóm Ẩn Danh – nhóm nhắn tin riêng qua kho chung: mã/link nhóm ngẫu nhiên, ẩn danh hoàn toàn (biệt danh con vật + màu + số từ khoá ECDSA, không giả được), nhóm trưởng ký số để ghim/ẩn tin, khoá/mở khoá biệt danh, lọc từ bậy khi gõ, máy nhóm trưởng tự khoá người nói bậy lọt lưới, nút báo cáo, sao lưu quyền nhóm trưởng – lớp học, đội nhóm, tổ (theo yêu cầu thầy) – 02/12/2026
+- [nhom-an-danh] Nhóm Ẩn Danh – nhóm nhắn tin riêng qua kho chung: mã/link nhóm ngẫu nhiên, ẩn danh hoàn toàn (biệt danh con vật + màu + số từ khoá ECDSA, không giả được), nhóm trưởng ký số để ghim/ẩn tin, khoá/mở khoá biệt danh, lọc từ bậy khi gõ, máy nhóm trưởng tự khoá người nói bậy lọt lưới, nút báo cáo, sao lưu quyền nhóm trưởng – lớp học, đội nhóm, tổ – 02/12/2026 (làm riêng theo yêu cầu thầy, không tính vào số lượng tác vụ lên lịch)
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
