@@ -18,6 +18,8 @@ Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – �
 - [gach-bong] Lát Gạch Bông – xếp khối kéo thả lên sân 8×8, lát kín hàng/cột để dọn, thưởng chuỗi, viên gạch hoa văn gạch bông Việt, chuỗi gạch thử thách mỗi ngày, tự lưu ván – người lớn, dân văn phòng, người lớn tuổi (giải trí) – 02/12/2026
 - [so-ghi-no] Sổ Ghi Nợ – sổ nợ khách quen cho tạp hoá/quán/sạp chợ: gõ 25 = 25k, nút món hàng, trả bớt/trả hết, đếm ngày nợ (trừ theo khoản cũ nhất), soạn tin nhắc nợ, sao lưu mã – tiểu thương, bán hàng online – 02/12/2026
 - [goi-nguoi-nha] Gọi Người Nhà – danh bạ ô to có hình/màu cho ông bà, chạm hỏi lại rồi gọi, nhắc "x ngày chưa gọi", 113/114/115, màn "Tôi cần giúp đỡ" (tên, địa chỉ, số người nhà), cài từ xa bằng link, cài đặt phải giữ tay – người lớn tuổi, con cháu – 02/12/2026
+- [hoc-thuoc-long] Học Thuộc Lòng – dán bài thơ/văn/bảng nhân, 6 mức che dần (đọc, che 1/3, che 2/3, chữ cái đầu, từng dòng, che hết), chạm ô để nhắc, chấm % nhớ, nhắc ôn lại theo mức, chuỗi ngày, nghe đọc – học sinh, sinh viên, người học thuộc kinh/bài – 02/12/2026
+- [so-cuoc-xe] Sổ Cuốc Xe – thu chi trong ngày cho xe ôm/tài xế công nghệ/shipper: 6 nút giá cuốc tự sửa, loại cuốc, chi xăng/ăn/gửi xe/sửa xe, hoàn tác, mục tiêu ngày, bấm giờ chạy ra tiền/giờ, biểu đồ 7 ngày, tổng kết tháng – tài xế, shipper – 02/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
