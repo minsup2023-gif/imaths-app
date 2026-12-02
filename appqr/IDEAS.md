@@ -30,6 +30,7 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [pha-tra-sua] Pha Trà Sữa – trò chơi giải đố rót lớp (sắp xếp màu): chạm ly rồi chạm ly khác để rót, gom mỗi ly một vị (xong đậy nắp, cắm ống hút), 3→8 vị luôn giải được (bộ giải kiểm tra), từ màn 14 chỉ 3 lần rót lại, thêm ly trống 1 lần/màn, lưu dở ván, đề hôm nay chung + kỷ lục + khoe qua Zalo (link mở thẳng đề hôm nay), ký hiệu trên lớp cho người khó phân biệt màu, bố cục tự co để vừa màn 360×640 – mọi lứa tuổi (giải trí) – 02/12/2026 (v1.1)
 - [bang-diem-san] Bảng Điểm Sân – bảng điểm chạm nửa màn hình cho pickleball (luật giao bóng đôi, đọc 3 số, người giao 1/2, ô phải/trái theo chỗ đứng), cầu lông (21, chạm 30, ô giao theo điểm chẵn lẻ), bóng bàn (đổi giao mỗi 2 điểm, 10–10 mỗi điểm); đọc điểm bằng giọng nói, báo đổi sân/nghỉ/hết ván, hoàn tác, giữ màn hình sáng, lịch sử, bảng thành tích + đối đầu theo tên, gửi Zalo – người chơi thể thao phong trào – 02/12/2026
 - [goi-ten] Gọi Tên Lên Bảng – trợ thủ trên lớp: dán danh sách (bỏ số thứ tự, cột Excel), gọi ngẫu nhiên công bằng theo vòng (không gọi lại tới khi hết lớp), đọc tên, ghi đúng +1 / chưa thuộc, đếm giờ suy nghĩ, điểm danh vắng trong ngày, chia nhóm ngẫu nhiên có nhóm trưởng, bảng điểm cộng ngày/tuần/tháng, nhiều lớp, sao lưu bằng mã – giáo viên – 02/12/2026
+- [heo-dat-tet] Heo Đất Tết – ống heo để dành tiền Tết: đặt mục tiêu + hạn (mặc định 3 ngày trước Tết), chạm nút 10k–200k đồng xu bay vào heo (heo đầy dần theo %), tự tính mỗi ngày/tuần cần bỏ bao nhiêu, chuỗi ngày bỏ heo 30 ô + kỷ lục, danh sách khoản chi Tết theo thứ tự ưu tiên (heo đủ cho khoản nào, lì xì gõ 10x50k), rút ra có lý do, đập heo cất kỷ niệm, khoe Zalo – công nhân, người đi làm xa, sinh viên – 02/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
@@ -46,3 +47,5 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Sổ heo đất tiết kiệm mua sắm Tết (lượt 02/12 chiều) – hay, giữ chân tốt nhưng lượt này đã có Sổ Đi Chợ về tiền bạc; để dành lượt sau gần Tết
 - Lịch tưới cây/bón phân ban công – để dành lượt sau cho nhóm người trồng cây, nông dân
 - Chốt Kèo bản đầu chỉ bình chọn ngày – trùng tính năng bình chọn có sẵn của nhóm Zalo; đã thêm điểm danh + số bàn + ngày âm để có lý do dùng
+- Hộp đồ khẩn cấp mùa bão lũ (lượt 02/12 tối) – cần nhưng chỉ dùng theo mùa, ít mở lại; danh sách đồ cần chuẩn bị dễ thành lời khuyên an toàn sai; để dành nếu nghĩ được cách dùng hằng ngày
+- Đổi đơn vị sào/mẫu/công đất + tính diện tích thửa (lượt 02/12 tối) – hữu ích cho nông dân nhưng dùng một lần rồi thôi, sào mỗi miền khác nhau dễ sai; để dành ghép vào app nông nghiệp khác
