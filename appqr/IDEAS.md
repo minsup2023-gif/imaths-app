@@ -43,6 +43,7 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [so-doc-sach] Sổ Đọc Sách – tập thói quen đọc: tối gõ đang đọc tới trang mấy (+1/+5/+10/+20), tự đếm trang hôm nay, chuỗi ngày đọc + kỷ lục, mục tiêu trang/ngày (vòng tròn), ô màu 30 ngày, đoán ngày đọc xong theo tốc độ gần đây và theo mục tiêu, kệ sách (đang đọc/tạm dừng/đã xong, số ngày đọc), mục tiêu số cuốn/năm, chép câu hay (mỗi ngày nhắc lại một câu), khoe đọc xong qua Zalo – học sinh, sinh viên, người đi làm – 03/12/2026
 - [so-chan-nuoi] Sổ Chăn Nuôi – sổ lời lỗ theo lứa nuôi (heo, gà, vịt, bò, dê, cá, thỏ): ba nút to Chi tiền (cám theo bao × giá tự ra tiền, giống, thuốc, điện nước, công) – Bán (số con, ký × giá/ký tự ra tiền, ≈ đ/con, kg/con) – Hao hụt; còn bao nhiêu con, tổng chi/thu, chi mỗi con, tỉ lệ hao, giá hoà vốn cho số con còn lại (đ/con và đ/kg), tiền chi vào đâu, số bao cám; ngày cần nhớ tự đặt (tiêm phòng, tẩy giun…), đóng lứa khi xuất chuồng, lứa cũ, gửi tổng kết Zalo – nông dân chăn nuôi nhỏ – 03/12/2026
 
+- [chong-banh-chung] Chồng Bánh Chưng – trò chơi một chạm canh thời điểm (xếp chồng): bánh chưng trượt qua lại, chạm để thả lên chồng, lệch thì phần thừa bị cắt rơi (bánh hẹp dần), khít (±5) thì giữ nguyên, khít 3 lần liền bánh nở to ra; trời đổi sáng → hoàng hôn → đêm sao + pháo hoa khi chồng cao; màn: chồng đủ 10→30 tầng, bánh hẹp dần và nhanh dần, từ màn 6 tốc độ nhấp nhô, 1–3 sao theo số lần thả khít, chọn lại màn đã qua; thử thách hôm nay chung tốc độ cho mọi người (vô tận tới khi rơi), kỷ lục, chuỗi ngày, khoe Zalo (link mở thẳng thử thách) – mọi lứa tuổi, dịp Tết (giải trí) – 03/12/2026
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
 - Theo dõi vị trí/hoạt động người khác – xâm phạm riêng tư
@@ -64,3 +65,6 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Nhắc hạn giấy tờ xe, bảo hiểm, CCCD (lượt 03/12 sáng) – cần nhưng mỗi năm mở vài lần, giữ chân kém; ghép vào app khác nếu cần
 - Bé ghép vần có giọng đọc (lượt 03/12 sáng) – trình duyệt nhiều máy không có giọng tiếng Việt nên cốt lõi dễ hỏng; thay bằng Bé Tập Tô Chữ (giọng đọc chỉ là phụ)
 - Cữ Bú Của Bé – sổ ghi cữ bú/ngủ/thay tã cho bố mẹ có con sơ sinh (làm và đẩy lượt 03/12 sáng) – thầy bỏ, thay bằng Lịch Ca Làm; không làm lại ý này
+- Sổ tập tạ/gym ghi kg × số lần (lượt 03/12 chiều) – hay cho người tập thể thao nhưng lượt này đã có 3 sổ ghi chép; để dành lượt sau
+- Hứng lì xì rơi (lượt 03/12 chiều) – kéo hứng vật rơi quá đơn giản, khó giữ chân; chọn Chồng Bánh Chưng (canh thời điểm) cho dịp Tết
+- Câu cá ao làng giữ căng dây (lượt 03/12 chiều) – cơ chế mới, để dành lượt game sau
