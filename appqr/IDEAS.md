@@ -2,6 +2,7 @@
 
 Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – đối tượng – ngày`.
 Ý tưởng đã cân nhắc nhưng loại: ghi ở mục cuối kèm lý do. Trước khi làm app mới, đọc hết sổ này.
+Số lượng (thầy đổi 04/12): sáng 4 tiện ích + 1 game, chiều 3 tiện ích + 1 game, tối 1 tiện ích + 3 game khác thể loại.
 App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên lịch: KHÔNG tính vào số lượng của lượt nào, nhưng vẫn phải tránh trùng ý tưởng với chúng.
 
 ## Đã làm
@@ -97,4 +98,3 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Bảng chữ to chạy chữ (lượt 04/12 tối) – điện thoại/app đèn LED đã có, ít lý do mở lại hằng ngày
 - Sổ thú cưng nhắc tẩy giun/tiêm phòng (lượt 04/12 tối) – cơ chế nhắc "x ngày/lần" trùng Vườn Nhà Mình, dễ dính lời khuyên thú y; để dành nếu có cách khác
 - Tính vật tư xây sửa nhà (gạch, sơn, xi măng) (lượt 04/12 tối) – dùng một lần rồi thôi, định mức mỗi nơi khác nhau dễ sai
-- Thầy đổi lượt tối 04/12: từ nay lượt tối làm 1 tiện ích + 3 game khác thể loại (mỗi ngày 8 tiện ích + 5 game)
