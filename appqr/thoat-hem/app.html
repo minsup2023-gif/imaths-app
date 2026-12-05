@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thoát Hẻm Kẹt Xe</title>
+<meta name="theme-color" content="#e67700">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#e67700;--p2:#b35c00;--bg:#fff8e6;--ink:#33280f;--mute:#85704a;--line:#ffe0a3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;height:44px}
+.bar b{font-size:18px;color:var(--p2);white-space:nowrap}
+.bar .r{display:flex;gap:6px}
+.bar button,.bar a{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 10px;font-size:13px;text-decoration:none;color:var(--mute);font-weight:700;white-space:nowrap}
+.hud{max-width:460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:2px 12px 6px;font-weight:800}
+.hud .lv{font-size:18px;color:var(--p2)}
+.hud .mv{font-size:15px;color:var(--mute)}
+.hud .mv b{color:var(--ink);font-size:20px}
+#stage{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 4px 18px rgba(120,80,10,.2)}
+.ctl{max-width:460px;margin:10px auto 0;display:flex;gap:8px;padding:0 12px}
+.ctl button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 4px;font-weight:800;font-size:15.5px;color:var(--p2)}
+.ctl button:disabled{opacity:.4}
+.ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(51,40,15,.55);padding:14px}
+.ov.hide{display:none}
+.box{background:#fff;border-radius:22px;padding:14px 14px;width:100%;max-width:330px;text-align:center;max-height:100%;overflow:auto}
+.box h1{margin:0;font-size:26px;color:var(--p2);line-height:1.2}
+.box h2{margin:0 0 4px;font-size:23px}
+.box p{margin:6px 0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.box .big{display:block;width:100%;border:0;border-radius:16px;background:var(--p);color:#fff;font-size:20px;font-weight:800;padding:13px;margin-top:10px;box-shadow:0 4px 0 var(--p2)}
+.box .big.g{background:#2f9e44;box-shadow:0 4px 0 #237032}
+.box .sm{display:block;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;font-size:15.5px;font-weight:700;padding:11px;margin-top:8px}
+.lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px;max-height:190px;overflow:auto}
+.lvs button{border:1.5px solid var(--line);background:#fffaf0;border-radius:12px;padding:6px 0;font-weight:800;font-size:16px;line-height:1.1}
+.lvs button small{display:block;font-size:10px;color:#f59f00;letter-spacing:-1px;min-height:11px}
+.lvs button:disabled{opacity:.35}
+.stars{font-size:32px;letter-spacing:4px;color:#f59f00;margin:2px 0}
+.stars i{font-style:normal;color:#e9ecef}
+.ad-slot{max-width:460px;margin:12px auto 0;padding:0 10px}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding:6px 10px 20px}
+</style>
+</head>
+<body>
+<div class="bar"><b>🚗 Thoát Hẻm</b><div class="r"><button id="snd">🔊</button><button id="menuB">☰ Màn</button><a href="{{HUB}}">← App</a></div></div>
+<div class="hud"><span class="lv" id="hLv">Màn 1</span><span class="mv">Bước <b id="hMv">0</b> · ít nhất <span id="hBest">0</span></span></div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div class="ov hide" id="ov"><div class="box" id="box"></div></div>
+</div>
+<div class="ctl"><button id="undoB">↶ Lùi</button><button id="restB">↺ Làm lại</button><button id="hintB">💡 Gợi ý</button></div>
+<div class="ad-slot"><!--AQ_AD--></div>
+<div class="foot">Kéo xe tới lui theo chiều thân xe. Dọn đường cho xe đỏ chạy ra lối RA bên phải.</div>
+<script>
+(function(){
+var LV=[[2,"1223133002101250025412330252"],[2,"1220020013420221135013331240"],[2,"1221123402320301135113401243"],[2,"1220022212130204120112541252"],[3,"1220125302220200020313010241"],[3,"1221133313501204025112541240"],[3,"1221133103010231124002411352"],[3,"1222123003101343025202011214"],[3,"1222021212540251133312040301"],[4,"1221025202310242021412320210"],[4,"1221034202330202023103131202"],[4,"1221131102010241025112331302"],[4,"1220023113521232020302411302"],[5,"1221124403301252134113330210"],[5,"1222123403021343035012110241"],[5,"1220133302410220125102231203"],[5,"1220035112041202125412410222"],[6,"1221025202541303135212140220"],[6,"1220022112320242020012520330"],[6,"1223021403511254134312521202"],[6,"1222025012320252135002341244"],[7,"1222023303501202124412541211"],[7,"1220124213300231125202410320"],[7,"1222120302331254121112440350"],[7,"1220023412540222120202310350"],[8,"1220125212340233125402310350"],[8,"1221124202430213121402300232"],[8,"1220033012320203135113410241"],[8,"1223035112131244022202331301"],[9,"1221022302301343020012110232"],[9,"1220033212341301035012120200"],[9,"1221022403321231024103511244"],[9,"1221025212110332034102231244"],[10,"1223024313310351022413530310"],[10,"1221125303411331124302240201"],[10,"12220342125402340323025202140211"],[10,"12210224031302510340133202001254"],[11,"12210241133212110224035113531244"],[11,"12210340022313520332130002021244"],[11,"122212011233035112441254032302341203"],[12,"12200252021403411232135212301203"],[12,"12210204120202100231034202340240"],[12,"122112121244130003500332135302230201"],[12,"122012531333025413030222134212010200"],[13,"1221133002320230021403521243"],[13,"1220034202221242120302031300"],[13,"12200224131112440222021302410251"],[13,"122113530224133113431204025103410230"],[14,"12220233124402230310035112300341"],[14,"12200341133103511243022402210214"],[14,"12200342023103210251020312421200"],[15,"12210200123112530331034102510214"],[15,"1220030302100321025413521203025202331241"],[15,"1221024102430210121212500251025302320234"],[15,"1220021002330243020312410350125112030321"],[16,"1220025002210210024212030333022302520231"],[16,"1221030202340340124402131250133202510224"],[16,"1221020102520250034002340210023212541202"],[17,"12220340130002120230025302231243"],[17,"122103520331022412430204021412021353"],[17,"1220025302100223022102510342023202341213"],[17,"1222024102140351023002341233120412311254"],[18,"1220022102230214035202301230023212430204"],[18,"1220032002431351130302411241025102330203"],[18,"12200352124202041200022203421230131002501252"],[19,"1222124412131232021103510242021312510234"],[19,"1221131112511332023413000213035012441203"],[19,"1220020002530222120402511351134003321202"],[20,"12200222034013101252023102041230123313001242"],[20,"12210220033002140302124302401200025312520251"],[20,"122212320341131002300204125403510312022412011204"],[20,"122112001352024302531313124202201240023202021250"],[21,"1222031013510341023312121230020412440351"],[21,"12211330025202010232022403411243023002041204"],[21,"12211200020112021250035102321353133012400224"],[22,"1222130112430212024002520223125312120242"],[22,"12210201123012530214130303530231123212000220"],[22,"12200223024003531202024212301352022102101250"],[23,"1222020202201350034012340223121003330254"],[23,"12220341123012520230030012431250120402230251"],[23,"12200231125403211251123302530204023412410251"],[23,"1222121312441204021312320301125113010351121102420234"],[24,"122202000230025202230311121412010342124002541352"],[24,"122012340254121403310213024412420203135112040222"],[24,"1221120113301243023203520242125002300224125312111204"],[24,"1222020003411232021102300224025203021250125312041243"],[24,"1220125202511213124002001242123412030244023212010221"],[25,"12210224021313030351124302201232034112500231"],[25,"1222124412010213034102340211022412121232020312500351"],[26,"1220131002311244022202501251020412420241123002521202"],[27,"1220022202040351120102341233024113111241125413031251"],[27,"12200200125112341201022112030203025102131242023202441213"],[28,"122103430213121412320253022002311303020112511242"],[28,"122003531250124312141300023002030213022212330224"],[29,"12201252025212021340024402541250120402311214123302000222"],[30,"122012410210123103201233135002530234020302501203"],[30,"1221020112110244022312331252025012400253130003301250"],[30,"1222120312441232025002340220021203020242025212501210"],[35,"12220300025302301230125302231243025112510204021102411204"],[39,"12201311020002341244123002500252023202400223125412020242"]];
+var DAILY=[[13,"12200331135313011243021402241214120402530200"],[13,"12201341131312321203035212540221130012301351"],[14,"12200313032012521232134202540252121402031303"],[13,"122012130232025302340303025103220210"],[13,"1220125102401253133203030231025002211244021012021242"],[13,"1220025402101231131312020203024212040244020002210252"],[13,"1220125012430213120303310224020302211201025412341253"],[13,"1222123202201210024202020234031212511303125402521244"],[13,"1220120012410320135203511332120412101230124412131250"],[13,"1220125402221242030312120251021013511244021302410232"],[13,"1221020212030352123102001340024412120242021013501214"],[13,"1221022402341202133112140300021002031204024412500242"],[13,"1221024302520231021402540201023303031231024113030220"],[13,"1221022012031231121402520242023302540244125212410231"],[13,"1220120202240222123403501200021312101253131202030233"],[13,"1222024402200211121302531303023402510203021312320242"],[13,"1221124102501211034112531300124413300201125102041203"],[13,"1220120212140242025213410204133003311210125312041251"],[13,"1220124012341213120403211252134213011210125002510254"],[13,"1220120102411340123412510331025412111243120312531230"],[13,"1220022212501242123312010244025202501230120312400200"],[13,"1220120102030331022202520242125012520244120412140200"],[13,"1220025412530222033102000203031312140252021012021204"],[13,"1221021402201303121312100242035112310203023412540232"],[14,"1220120112521241130303311254121412430200022102531231"],[14,"1220125402000350121102141203124212011230022202431213"],[14,"1222020402340251031012511204120202230242123002441213"],[14,"1221020302010210123112330220024413030231024102530251"],[14,"1220025302031202032102430213120402311251021012420200"],[14,"1223023002220243025402241250030103121253025212041211"],[14,"1220123002340200123302411350121203511241124413010222"],[14,"1222023402200323024102120351125412330202121012501203"],[14,"1220125112321202024212101204123013531243035102041200"],[14,"1222125002231204021202330244022003020230024212521210"],[14,"1220024312421313125202040321025212540200120102141203"],[14,"1221020402131234120212320231020102540210124313511204"],[14,"1220021302420254022112530303131312041251123212010252"],[14,"1220020002321251025402221234021002131242020412131303"],[14,"1220022212040253021012541252124213120203023202430251"],[14,"1220021312541202123402410350020013510232121213420222"],[14,"1220124302211232130212530204020002240254021302311234"],[15,"1223121212300351124412540214120212420222123312040300"],[15,"1221123202241230121102300254124303410251020112041253"],[15,"1222121012420254022002440252020202420312125012041252"],[15,"1220123312120200125403510214120402041230124412420222"],[15,"1222020412141204032312300252023012010342021102540200"],[15,"1220121402101212120412300204023212520254134112020252"],[15,"1221121202340252020302320323125002430300120302410210"],[15,"1220123412101251034002231200025112431253022102321202"],[15,"1223124202141230121202221254035212100240120102501252"],[16,"1220121212301214025312410233020402430222021012521203"],[16,"1221023102130302025013501343120202101253022302401233"],[16,"1222123112031340131202520342030002111254033312010250"],[16,"1221022012510234025102420210121302531203020002320204"],[16,"1220022112040242133012430253125002510232120102241254"],[16,"1221023202101343131202421230035112520204020112540223"],[16,"1220020302501352024213311244022102140230124202001201"],[17,"1223125202220250123012421200020103521212021402401254"],[17,"1222022412130233020312441353020112000350123102110220"],[17,"1222125112431333120412110230020412530223031202540241"],[18,"1221120102521212123202031210124302240341125002500213"],[18,"1222121412521241020002441201035202300242123112500211"],[18,"1222022402300253121402031243024212311201030002111250"],[18,"1220124402410250121002040252023412510213125402211232"],[18,"1221020412530230124203420202021302320251025302201251"],[19,"1220021402430231124203501211120302220241123002001254"],[19,"1220121302321351124212020213020302441234032102541200"],[19,"1221121212430203125002530341123212031210025112010224"],[19,"1221121112511301020012321244024002130250025202420234"],[19,"1222021202031211035112540230134302011332125012040224"],[20,"1220123002040222023312411312025202441252120202100242"],[20,"1220022202000350120112520231031312030243125412421211"],[20,"1220020402411230124102101254121203330243120202220252"],[20,"1221021302340223124402201251123302020250120002520241"],[21,"1221023202010234135002201230025212001244121302420250"],[21,"1220021012331202023403210250125102041241125402520240"],[21,"1222123012510252022302421253025402040230121412010211"],[21,"1220023402230240025002100221120212540303035202320242"],[21,"1220020302221241024302410352121212530250130202100232"],[22,"1222025012130220133102030242020012031244023402140252"],[22,"1223025202010211130102030233022112441250123102501252"],[22,"1223021412540322120202431310024002040202120003330352"],[13,"1222120213110203031202521244020102340250125102421254"],[13,"1220025313131251022212040203124112020210023302431253"],[13,"1222120303120241123413530303125112440350124212110201"],[13,"1222024303020241022012030251121013500253023402121232"],[13,"1221023403411201020203131210121212030252123202041254"],[13,"1222020303331211034013010212020002140224125403520250"],[14,"1223020313531244123102240351120112031213121002330221"],[14,"1221020413431234021302411353035002021232120312511211"],[14,"1222124113510353123012320242130302040251031012430220"],[15,"1220124413521250120212330251124202131211020002220231"],[15,"1223024003500312130112341353125103011211123212421244"],[16,"1222021403401211124402330202021202230252020012011253"],[17,"1221123113121254025312430210023202031202020102510224"],[17,"1222124113011204124402340351024113501254123312311212"],[20,"1222120003121203123213420220121003520242125112530202"],[20,"1220121213420214130212300352135202220204024202001214"],[20,"1220024013311202125402030234021002530242022112410251"],[13,"122013001241134312031230125412511332025202310204"],[13,"122013511214033013411233025412010200020302220252"],[13,"122113510242033202501254121102011302124402231200"],[13,"122003131232121313431203135303501211022402420200"],[13,"122013511214022103031342120202100352123212541204"],[13,"122013131201124202001203023212520214022102430253"],[13,"122103521231021402041342023212121203125203411254"],[13,"122103230251021402041301121002531204034212540333"],[13,"122103401252124203020313125412321244025112111234"],[13,"122003400204121212411230124412020351023212531251"],[14,"122213531201022402030201035012310233021112441212"],[14,"122103510232022013530242123113411203121312511244"],[15,"122003311252130102541242022212141234124012110244"],[15,"122103411230121113421253035112030201020412320214"],[15,"122313500201124402220234024012021200025002521230"],[16,"122213010234124403120303025202500341125113111254"],[16,"122113311243124002240352125013531204121402311201"],[16,"122103420202025302241253120212040210133112140200"],[17,"122213010234030003120224124403511250024112541212"],[17,"122213530220022412001244020312340211123102330350"],[18,"122313531242130112121230024002220350020412510211"],[21,"122113521200033012300201024212431214022302200254"],[13,"122203121312120202421244022402511250021002020200"],[13,"122113431302020402100241035002231254123413510201"],[13,"122113020301032302101250035013430241123412541212"],[13,"122013131341120212530222021012040253020002431350"],[15,"122003401351121212430203023212410251130112341210"],[17,"122113411332023103030244025002100300025212521203"],[13,"1223120212441212123302341251032203510212"],[13,"1221024202320234121112301213025103231244"],[13,"1220024202001250125202210223120202320240"],[13,"1221124412010214034112420203120313311253"],[13,"1221020012541330120402141214123303300253"],[13,"1222123112030242024403021252031002200233"],[13,"1223125312300233124402400222035113010211"],[13,"1221020002400204023112020250033312340210"],[13,"1220022212140233124103031212024302100253"],[13,"1220121302421201022112440250033202230252"],[13,"1221020302130340121102231233124302510201"],[13,"1220023102100233030302000240022212020242"],[13,"1221121002410302035112120233022412501244"],[14,"1221025202231311124402131233023402501251"],[14,"1220123102421250022102031243021002401202"],[14,"1220121302241253020003420251133112011203"],[14,"1222022012311204025202420310023313511244"],[14,"1220124302501241023013001333125002220203"],[14,"1222021212431250123202201200022402421213"],[14,"1221124302030251022402410200021403310254"],[14,"1220121202430200035212500224021002220241"],[14,"1220020002540331125212340313032212141301"],[16,"1220123112141251125412031341035202430320"],[16,"1220024312510231032102410251020312420213"],[16,"1220123102430210022102310252024012020233"],[16,"1220022202000252121202431230022402410232"],[13,"1223023313000222121003021244121203500240"],[13,"1221125403411250120113310224035112431211"],[13,"1222023403120202025212011250124402240341"],[13,"1220125103330231021003420200022212020240"],[13,"1221121003400202032303521253020412001202"],[13,"1220121313020250032102441234125212401242"],[13,"1221124303400352020202231210020412531200"],[13,"1223020403510221120402021244031002331231"],[14,"1221120303511331034112431253021002030224"],[14,"1220025113301343022402401202123302000221"],[14,"1220022103520342022402321202021002500240"],[14,"1220120113430232022202511213121112410303"],[14,"1220023413030351123102031233125003201213"],[15,"1222121103401300135102231244123302010203"],[16,"1220022213520340020003321244120113110351"],[13,"122103420252125312400224133102311214"],[14,"122013401234121203320222120202000240"],[14,"122003420352023012420213023202210203"],[13,"12231250120103430230022412140252120402220312020102541211"],[13,"12201234125002321202135213420321020302000213025412131204"],[13,"12210252123112431250131312411202020012040302125202100242"],[13,"12201241023102000350024112341252021012540203022112321343"],[13,"12211244120003130350133303031211125412021213125202230201"],[13,"12221201121012031244020402021332025202500241121202341251"],[13,"12201214120212041342025202000222025412330213125112531212"],[13,"12210214021002030244133102420352120402311214030002241202"],[13,"12231231120412020243031012510254125302521212134112140301"]];
+var W=420,H=420,CS=56,OX=42,OY=42,DPR=Math.min(2,window.devicePixelRatio||1);
+var stage=document.getElementById('stage'),cv=document.getElementById('cv'),cx=cv.getContext('2d'),ov=document.getElementById('ov'),box=document.getElementById('box');
+function fit(){var w=Math.min(window.innerWidth-20,440),ah=window.innerHeight-200;if(w>ah)w=Math.max(300,ah);stage.style.width=w+'px';stage.style.height=w+'px';cv.width=Math.round(w*DPR);cv.height=Math.round(w*DPR)}
+window.addEventListener('resize',fit);fit();
+var K='thk_data',D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+D.lv=D.lv||1;D.st=D.st||{};D.mute=!!D.mute;D.daily=D.daily||{};D.streak=D.streak||0;D.lastDay=D.lastDay||'';D.hints=D.hints||0;
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function pad(n){return(n<10?'0':'')+n}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function yday(){var d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+// âm thanh
+var AC=null;function tone(f,d,type,v,delay,f2){if(D.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function sSlide(){tone(180,.09,'triangle',.07,0,120)}
+function sBump(){tone(90,.07,'square',.04)}
+function sHorn(){tone(440,.16,'square',.05);tone(554,.16,'square',.04,.0)}
+function sWin(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,'triangle',.1,i*.1)})}
+var sndB=document.getElementById('snd');function upd(){sndB.textContent=D.mute?'🔇':'🔊'}upd();sndB.onclick=function(){D.mute=!D.mute;save();upd();sSlide()};
+// ===== logic =====
+function parse(s){var V=[],P=[];for(var i=0;i<s.length;i+=4){V.push({h:+s[i],len:+s[i+1],f:+s[i+2]});P.push(+s[i+3])}return{V:V,P:P}}
+function cells(v,p){var a=[];for(var k=0;k<v.len;k++)a.push(v.h?[v.f,p+k]:[p+k,v.f]);return a}
+function grid(V,P,skip){var g=new Uint8Array(36);for(var i=0;i<V.length;i++){if(i===skip)continue;cells(V[i],P[i]).forEach(function(c){g[c[0]*6+c[1]]=1})}return g}
+function range(i){var v=G.V[i],p=G.P[i],g=grid(G.V,G.P,i),lo=p,hi=p;
+  while(lo-1>=0){var c=v.h?[v.f,lo-1]:[lo-1,v.f];if(g[c[0]*6+c[1]])break;lo--}
+  while(hi+v.len<6){var c2=v.h?[v.f,hi+v.len]:[hi+v.len,v.f];if(g[c2[0]*6+c2[1]])break;hi++}
+  return[lo,hi]}
+function moves(V,pos){var out=[],g=grid(V,pos,-1);for(var i=0;i<V.length;i++){var v=V[i],p=pos[i],k;
+  for(k=0;k<v.len;k++){var a=v.h?v.f:p+k,b=v.h?p+k:v.f;g[a*6+b]=0}
+  for(var d=-1;d<=1;d+=2){var q=p+d;while(q>=0&&q+v.len<=6){var cell=d<0?q:q+v.len-1,r2=v.h?v.f:cell,c2=v.h?cell:v.f;if(g[r2*6+c2])break;out.push([i,q]);q+=d}}
+  for(k=0;k<v.len;k++){var a2=v.h?v.f:p+k,b2=v.h?p+k:v.f;g[a2*6+b2]=1}}return out}
+function solve(V,pos){var key=function(p){return String.fromCharCode.apply(null,p)};var k0=key(pos),prev={},q=[pos.slice()],head=0;prev[k0]=0;
+  while(head<q.length){var s=q[head++];if(s[0]===4){var path=[],kk=key(s);while(prev[kk]){path.unshift(prev[kk].m);kk=prev[kk].k}return path}
+    if(q.length>250000)return null;var ms=moves(V,s),ks=key(s);for(var j=0;j<ms.length;j++){var t=s.slice();t[ms[j][0]]=ms[j][1];var kt=key(t);if(!(kt in prev)){prev[kt]={k:ks,m:ms[j]};q.push(t)}}}
+  return null}
+// ===== ván =====
+var G=null,COLORS=['#1c7ed6','#2f9e44','#7048e8','#f59f00','#0c8599','#d6336c','#495057','#74b816','#ae3ec9','#e8590c','#1098ad','#5c7cfa','#fab005'];
+function start(mode,lv){var s,best;if(mode==='daily'){var i=hash('thk'+today())%DAILY.length;s=DAILY[i][1];best=DAILY[i][0]}else{lv=Math.min(lv,LV.length);s=LV[lv-1][1];best=LV[lv-1][0]}
+  var o=parse(s);G={mode:mode,lv:lv,V:o.V,P:o.P,P0:o.P.slice(),best:best,mv:0,hist:[],drag:null,anim:{},hint:null,used:false,won:false,exit:0,t0:Date.now(),pops:[]};
+  G.V.forEach(function(v,i){v.col=i===0?'#e03131':COLORS[(i*7+(lv||3))%COLORS.length];v.kind=v.len===3?((i+(lv||1))%2?'tai':'bagac'):'car'});
+  G.dp=G.P.slice();ov.classList.add('hide');hud()}
+function hud(){document.getElementById('hLv').textContent=G.mode==='daily'?'🗓️ Hẻm hôm nay':'Màn '+G.lv;document.getElementById('hMv').textContent=G.mv;document.getElementById('hBest').textContent=G.best;
+  document.getElementById('undoB').disabled=!G.hist.length||G.won;document.getElementById('hintB').disabled=G.won}
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function at(x,y){var c=Math.floor((x-OX)/CS),r=Math.floor((y-OY)/CS);for(var i=0;i<G.V.length;i++){var v=G.V[i],p=G.P[i];if(v.h?(r===v.f&&c>=p&&c<p+v.len):(c===v.f&&r>=p&&r<p+v.len))return i}
+  // chạm hơi trượt ra ngoài: tìm xe gần nhất trong 18px
+  var bi=-1,bd=18;for(var j=0;j<G.V.length;j++){var v2=G.V[j],p2=G.P[j],x0=OX+(v2.h?p2:v2.f)*CS,y0=OY+(v2.h?v2.f:p2)*CS,w=(v2.h?v2.len:1)*CS,h=(v2.h?1:v2.len)*CS;var dx=Math.max(x0-x,0,x-(x0+w)),dy=Math.max(y0-y,0,y-(y0+h)),d=Math.hypot(dx,dy);if(d<bd){bd=d;bi=j}}return bi}
+stage.addEventListener('pointerdown',function(e){if(!G||G.won||!ov.classList.contains('hide'))return;var p=pos(e),i=at(p.x,p.y);if(i<0)return;var r=range(i);
+  G.drag={i:i,sx:p.x,sy:p.y,p0:G.P[i],lo:r[0],hi:r[1],cur:G.P[i]};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointermove',function(e){if(!G||!G.drag)return;var p=pos(e),d=G.drag,v=G.V[d.i],delta=(v.h?p.x-d.sx:p.y-d.sy)/CS,np=d.p0+delta;
+  var cl=Math.max(d.lo,Math.min(d.hi,np));if(cl!==np&&Math.abs(cl-d.cur)>.02&&(cl===d.lo||cl===d.hi)&&!d.bumped){d.bumped=1;sBump()}if(cl>d.lo&&cl<d.hi)d.bumped=0;
+  d.cur=cl;G.dp[d.i]=cl;
+  // xe đỏ chạm lối ra
+  if(d.i===0&&d.hi===4&&cl>=3.6){d.cur=4}});
+function drop(){if(!G||!G.drag)return;var d=G.drag;G.drag=null;var np=Math.round(d.cur);np=Math.max(d.lo,Math.min(d.hi,np));
+  if(np!==d.p0){G.hist.push([d.i,d.p0]);G.P[d.i]=np;G.mv++;sSlide();G.hint=null;if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}}
+  G.anim[d.i]={from:G.dp[d.i],to:np,t:0};hud();if(G.P[0]===4)win()}
+stage.addEventListener('pointerup',drop);stage.addEventListener('pointercancel',drop);
+function win(){G.won=true;G.exit=0.001;sHorn();hud()}
+function finish(){var h,stars=G.used?1:G.mv<=G.best?3:G.mv<=Math.ceil(G.best*1.5)+2?2:1;
+  if(G.mode==='daily'){var d=today(),sec=Math.round((Date.now()-G.t0)/1000),prev=D.daily[d],nb=!prev||G.mv<prev.mv||(G.mv===prev.mv&&sec<prev.s);if(nb)D.daily[d]={mv:G.mv,s:sec};
+    if(D.lastDay!==d){D.streak=D.lastDay===yday()?D.streak+1:1;D.lastDay=d}var ks=Object.keys(D.daily).sort();while(ks.length>10)delete D.daily[ks.shift()];save();sWin();
+    h='<h2>Thoát hẻm hôm nay! 🎉</h2><div class="stars">'+'★★★'.slice(0,stars)+'<i>'+'★★★'.slice(0,3-stars)+'</i></div><p style="font-size:20px;font-weight:800;color:#33280f">'+G.mv+' bước · '+Math.floor(sec/60)+' phút '+(sec%60)+' giây</p><p>Ít nhất làm được: '+G.best+' bước'+(nb?' · Kỷ lục hôm nay của bạn!':' · Kỷ lục của bạn: '+prev.mv+' bước')+' · 🔥 '+D.streak+' ngày liền</p><button class="big g" id="sh">📤 Khoe kết quả</button><button class="sm" id="re">Chơi lại</button><button class="sm" id="mn">Về menu</button>';
+    box.innerHTML=h;ov.classList.remove('hide');document.getElementById('re').onclick=function(){start('daily',0)};
+    document.getElementById('sh').onclick=function(){var t='🚗 Thoát Hẻm Kẹt Xe – hẻm hôm nay '+d.split('-').reverse().join('/')+': '+D.daily[d].mv+' bước (ít nhất '+G.best+')'+(G.used?' 💡':'')+'. Bạn thoát nhanh hơn không? {{SELF}}';if(window.NTApp&&NTApp.share)NTApp.share(t);else if(navigator.share)navigator.share({text:t}).catch(function(){});else{try{navigator.clipboard.writeText(t)}catch(e){}alert('Đã chép kết quả, dán vào Zalo nhé!')}}}
+  else{var lv=G.lv;D.st[lv]=Math.max(D.st[lv]||0,stars);if(lv>=D.lv)D.lv=Math.min(LV.length,lv+1);save();sWin();
+    h='<h2>Thoát hẻm rồi! 🎉</h2><div class="stars">'+'★★★'.slice(0,stars)+'<i>'+'★★★'.slice(0,3-stars)+'</i></div><p>Màn '+lv+' · '+G.mv+' bước (ít nhất '+G.best+')'+(G.used?' · có dùng gợi ý':'')+'</p>'+(stars<3&&!G.used?'<p>Làm đúng '+G.best+' bước để được 3 sao.</p>':'')+(lv<LV.length?'<button class="big g" id="nx">Màn tiếp ›</button>':'<p><b>Bạn đã qua hết '+LV.length+' màn!</b></p>')+'<button class="sm" id="re">Chơi lại màn này</button><button class="sm" id="mn">Về menu</button>';
+    box.innerHTML=h;ov.classList.remove('hide');if(lv<LV.length)document.getElementById('nx').onclick=function(){start('lv',lv+1)};document.getElementById('re').onclick=function(){start('lv',lv)}}
+  document.getElementById('mn').onclick=menu}
+document.getElementById('undoB').onclick=function(){if(!G||!G.hist.length||G.won)return;var h=G.hist.pop();G.anim[h[0]]={from:G.P[h[0]],to:h[1],t:0};G.P[h[0]]=h[1];G.mv=Math.max(0,G.mv-1);G.hint=null;sSlide();hud()};
+document.getElementById('restB').onclick=function(){if(!G)return;if(G.won)return;G.P=G.P0.slice();G.dp=G.P.slice();G.hist=[];G.mv=0;G.hint=null;G.anim={};sSlide();hud()};
+document.getElementById('hintB').onclick=function(){if(!G||G.won)return;var path=solve(G.V,G.P);if(!path||!path.length)return;G.used=true;D.hints++;save();G.hint={i:path[0][0],to:path[0][1],t:0,left:path.length};
+  G.pops.push({x:W/2,y:24,t:'Còn ít nhất '+path.length+' bước',l:1.8})};
+function menu(){var d=today(),dd=D.daily[d];var h='<h1>🚗 Thoát Hẻm<br>Kẹt Xe</h1><p>Hẻm kẹt cứng! Kéo các xe tới lui để mở đường cho <b style="color:#e03131">xe đỏ</b> chạy ra lối RA.</p><button class="big" id="go">'+(D.lv>1?'Chơi tiếp màn '+D.lv:'Bắt đầu chơi')+'</button><button class="big g" id="dy">🗓️ Hẻm hôm nay'+(dd?' ✓ '+dd.mv+' bước':'')+'</button><div class="lvs">';
+  for(var i=1;i<=LV.length;i++){var s=D.st[i]||0;h+='<button data-l="'+i+'"'+(i>D.lv?' disabled':'')+'>'+i+'<small>'+'★★★'.slice(0,s)+'</small></button>'}
+  var tot=0;for(var k in D.st)tot+=D.st[k];h+='</div><p>⭐ '+tot+'/'+(LV.length*3)+' sao'+(D.streak?' · 🔥 '+D.streak+' ngày liền':'')+'</p>'+(G&&!G.won?'<button class="sm" id="bk">Quay lại ván đang chơi</button>':'');box.innerHTML=h;ov.classList.remove('hide');
+  document.getElementById('go').onclick=function(){start('lv',D.lv)};document.getElementById('dy').onclick=function(){start('daily',0)};
+  var bk=document.getElementById('bk');if(bk)bk.onclick=function(){ov.classList.add('hide')};
+  box.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){start('lv',+b.dataset.l)}});
+  var cur=box.querySelector('[data-l="'+D.lv+'"]');if(cur)cur.scrollIntoView({block:'nearest'})}
+document.getElementById('menuB').onclick=menu;
+// ===== vẽ =====
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function shade(c,a){var n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,r+a));g=Math.max(0,Math.min(255,g+a));b=Math.max(0,Math.min(255,b+a));return'rgb('+r+','+g+','+b+')'}
+function drawBg(){cx.fillStyle='#c9a27a';cx.fillRect(0,0,W,H);
+  // mái nhà hai bên hẻm
+  var roofs=['#d9480f','#c2410c','#a8501e','#e8590c'];
+  for(var i=0;i<8;i++){cx.fillStyle=roofs[i%4];cx.fillRect(i*52.5,0,52.5,OY-4);cx.fillRect(i*52.5,OY+6*CS+4,52.5,H-(OY+6*CS+4));
+    cx.strokeStyle='rgba(0,0,0,.15)';cx.lineWidth=1;for(var y=4;y<OY-4;y+=7){cx.beginPath();cx.moveTo(i*52.5,y);cx.lineTo(i*52.5+52.5,y);cx.stroke()}
+    for(var y2=OY+6*CS+8;y2<H;y2+=7){cx.beginPath();cx.moveTo(i*52.5,y2);cx.lineTo(i*52.5+52.5,y2);cx.stroke()}}
+  for(var j=0;j<8;j++){cx.fillStyle=roofs[(j+1)%4];cx.fillRect(0,j*52.5,OX-4,52.5);cx.fillRect(OX+6*CS+4,j*52.5,W-(OX+6*CS+4),52.5)}
+  // mặt đường
+  cx.fillStyle='#5c5f66';rr(OX-4,OY-4,6*CS+8,6*CS+8,10);cx.fill();
+  cx.fillStyle='#676b73';for(var r=0;r<6;r++)for(var c=0;c<6;c++){rr(OX+c*CS+3,OY+r*CS+3,CS-6,CS-6,8);cx.fill()}
+  // lối ra
+  var ey=OY+2*CS;cx.fillStyle='#5c5f66';cx.fillRect(OX+6*CS,ey+2,W-OX-6*CS,CS-4);
+  cx.fillStyle='#ffd43b';cx.font='800 15px "Be Vietnam Pro",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.save();cx.translate(OX+6*CS+21,ey+CS/2);cx.fillText('RA',0,-9);
+  cx.beginPath();cx.moveTo(-9,6);cx.lineTo(7,6);cx.lineTo(7,1);cx.lineTo(14,9);cx.lineTo(7,17);cx.lineTo(7,12);cx.lineTo(-9,12);cx.closePath();cx.fill();cx.restore();
+  // vạch sơn hàng ra
+  cx.strokeStyle='rgba(255,212,59,.35)';cx.setLineDash([8,8]);cx.lineWidth=2;cx.beginPath();cx.moveTo(OX,ey+CS/2);cx.lineTo(OX+6*CS,ey+CS/2);cx.stroke();cx.setLineDash([])}
+function drawVeh(i,px,py){var v=G.V[i],L=v.len*CS,x=OX+(v.h?px:v.f)*CS,y=OY+(v.h?v.f:py)*CS;cx.save();
+  if(v.h){cx.translate(x,y)}else{cx.translate(x+CS,y);cx.rotate(Math.PI/2)} // trục dọc: đầu xe hướng xuống
+  var m=5,w=L-2*m,h=CS-2*m,col=v.col;cx.translate(m,m);
+  cx.fillStyle='rgba(0,0,0,.25)';rr(2,4,w,h,10);cx.fill();
+  if(v.kind==='car'){cx.fillStyle=col;rr(0,0,w,h,12);cx.fill();
+    cx.fillStyle=shade(col,-40);rr(w*.28,5,w*.42,h-10,7);cx.fill();
+    cx.fillStyle='#a5d8ff';rr(w*.66,7,w*.12,h-14,4);cx.fill();rr(w*.2,8,w*.08,h-16,3);cx.fill();
+    cx.fillStyle='#fff3bf';rr(w-5,4,4,8,2);cx.fill();rr(w-5,h-12,4,8,2);cx.fill();
+    if(i===0){cx.fillStyle='#ffd43b';cx.font='800 18px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('★',w*.49,h/2+1)}}
+  else if(v.kind==='tai'){cx.fillStyle=shade(col,-20);rr(w*.74,0,w*.26,h,10);cx.fill();cx.fillStyle='#a5d8ff';rr(w*.88,6,w*.07,h-12,3);cx.fill();
+    cx.fillStyle='#f1f3f5';rr(0,0,w*.72,h,6);cx.fill();cx.strokeStyle='#ced4da';cx.lineWidth=2;for(var k=1;k<5;k++){cx.beginPath();cx.moveTo(w*.72*k/5,4);cx.lineTo(w*.72*k/5,h-4);cx.stroke()}
+    cx.fillStyle=col;cx.fillRect(0,h/2-5,w*.72,10)}
+  else{cx.fillStyle=col;rr(w*.78,4,w*.22,h-8,10);cx.fill();cx.fillStyle='#343a40';cx.beginPath();cx.arc(w*.9,h/2,6,0,7);cx.fill();
+    cx.fillStyle='#8d6e4b';rr(0,0,w*.76,h,5);cx.fill();cx.strokeStyle='#6b4f32';cx.lineWidth=3;rr(3,3,w*.76-6,h-6,4);cx.stroke();
+    // hàng trên ba gác: bao, thùng
+    cx.fillStyle='#e9d8a6';rr(10,8,w*.22,h-16,6);cx.fill();cx.fillStyle='#4dabf7';rr(w*.3,10,w*.18,h-20,4);cx.fill();cx.fillStyle='#ffa94d';rr(w*.52,8,w*.18,h-16,4);cx.fill()}
+  cx.restore()}
+var last=0;
+function frame(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(G){for(var k in G.anim){var a=G.anim[k];a.t+=dt*9;var e=Math.min(1,a.t);G.dp[k]=a.from+(a.to-a.from)*(1-Math.pow(1-e,3));if(e>=1)delete G.anim[k]}
+    if(G.won&&G.exit>0){G.exit+=dt;G.dp[0]=4+G.exit*G.exit*14;if(G.exit>.8&&!G.done){G.done=1;finish()}}
+    for(var j=G.pops.length-1;j>=0;j--){G.pops[j].l-=dt;if(G.pops[j].l<=0)G.pops.splice(j,1)}}
+  cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);drawBg();
+  if(G){for(var i=G.V.length-1;i>=0;i--){var p=G.dp[i];drawVeh(i,G.V[i].h?p:0,G.V[i].h?0:p)}
+    if(G.hint){var hv=G.V[G.hint.i];G.hint.t+=dt;var a2=.5+.5*Math.sin(G.hint.t*6);var tp=G.hint.to,cp=G.P[G.hint.i];
+      var x0=OX+(hv.h?tp:hv.f)*CS,y0=OY+(hv.h?hv.f:tp)*CS,ww=(hv.h?hv.len:1)*CS,hh=(hv.h?1:hv.len)*CS;cx.strokeStyle='rgba(255,212,59,'+(.5+a2*.5)+')';cx.lineWidth=4;cx.setLineDash([7,6]);rr(x0+3,y0+3,ww-6,hh-6,10);cx.stroke();cx.setLineDash([]);
+      var cxp=OX+(hv.h?cp+hv.len/2:hv.f+.5)*CS,cyp=OY+(hv.h?hv.f+.5:cp+hv.len/2)*CS,tx=x0+ww/2,ty=y0+hh/2;cx.strokeStyle='#ffd43b';cx.lineWidth=5;cx.beginPath();cx.moveTo(cxp,cyp);cx.lineTo(tx,ty);cx.stroke();cx.fillStyle='#ffd43b';cx.beginPath();cx.arc(tx,ty,7,0,7);cx.fill()}
+    G.pops.forEach(function(p){cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle='rgba(51,40,15,.8)';cx.font='800 15px "Be Vietnam Pro",sans-serif';var tw=cx.measureText(p.t).width+20;rr(p.x-tw/2,p.y-13,tw,26,13);cx.fill();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(p.t,p.x,p.y+1);cx.globalAlpha=1})}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+start('lv',D.lv);menu();
+window.__thk={get G(){return G},solve:solve,start:start};
+})();
+</script>
+</body>
+</html>
