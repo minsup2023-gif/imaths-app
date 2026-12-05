@@ -37,6 +37,7 @@ appqr/
   - `POST {{API}}doc/<id>` body `{"key":"…","ver":N,"data":{...}}` → `{ok,ver}` hoặc 409 `{conflict:true,data,ver}` (gộp rồi gửi lại)
   - Dữ liệu ≤ 300 KB/tài liệu. Link chia sẻ dạng `{{SELF}}#…` đặt id/key trong dấu `#`.
 - Cầu nối Android (chỉ có khi chạy trong APK, luôn kiểm tra `window.NTApp` trước): `NTApp.speakLang(text,'vi-VN'|'en-US')`, `NTApp.speak(text)`, `NTApp.hasVi()`, `NTApp.isSpeaking()`, `NTApp.stop()`, `NTApp.share(text)`, `NTApp.openUrl(url)`. Trên trình duyệt dùng `speechSynthesis`, `navigator.share`, clipboard.
+- **Game (cat giai-tri) BẮT BUỘC có phòng chơi cùng bạn bè** (thầy chốt 05/12): `python3 _tools/aqroom.py <slug>` chèn khối dùng chung, rồi gọi `AQRoom.init({app,title,color,unit,lower,fmt,start(seed),menu})` trước lệnh mở menu; nút menu có chữ "Chơi cùng bạn bè" → `AQRoom.open()`; ván phòng dùng nội dung sinh từ `AQRoom.seed()` (giống nhau cho mọi người), không ghi kỷ lục/thử thách ngày; hết ván gọi `AQRoom.report(diem)`; thoát giữa ván gọi `AQRoom.cancel()`. Kiểm bằng `python3 _tools/test_room.py <slug> [--patch x.json] [--play "js"]` → phải ĐẠT. Mẫu: cau-ca-ao-lang.
 - Nút/link "← Thêm app" về `{{HUB}}` là tùy chọn, nên có ở góc nhỏ.
 
 **An toàn – KHÔNG làm** (website công khai, có trẻ em dùng, Nghị định 147/2024 về mạng xã hội):
