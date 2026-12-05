@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bấm Giờ Tính Tiền</title>
+<meta name="theme-color" content="#0b7a5c">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0b7a5c;--p2:#12a37a;--bg:#ecf8f3;--ink:#12302a;--mute:#5d7770;--line:#d3e9e1;--r:#e03131;--o:#e8590c;--y:#f59f00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:10px 12px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.top b{font-size:20px;color:var(--p);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:6px 11px;border-radius:20px;background:#fff;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px;margin-bottom:10px}
+.tabs button{border:0;background:none;border-radius:14px;padding:11px 2px;font-size:15px;font-weight:700;color:var(--mute);min-height:44px}
+.tabs button.on{background:var(--p);color:#fff}
+.strip{display:flex;gap:6px;margin-bottom:10px}
+.strip div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 9px;min-width:0}
+.strip small{display:block;font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap}
+.strip b{font-size:16px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.cell{position:relative;border:0;border-radius:22px;padding:12px 10px 11px;text-align:left;min-height:138px;display:flex;flex-direction:column;gap:2px;overflow:hidden;min-width:0}
+.cell .r1{display:flex;align-items:center;gap:6px;min-width:0}
+.cell .r1 span{font-size:22px}
+.cell .r1 b{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.cell.idle{background:#fff;border:2px dashed #b9dccf;color:var(--ink)}
+.cell.idle .go{margin-top:auto;font-size:19px;font-weight:800;color:var(--p)}
+.cell.idle small{font-size:13px;color:var(--mute);font-weight:600}
+.cell.run{color:#fff;box-shadow:0 6px 16px rgba(18,48,42,.18)}
+.cell .clk{font-size:31px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px;letter-spacing:-.5px}
+.cell .fee{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.cell .sub{font-size:13px;font-weight:600;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .bd{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.25);border-radius:10px;padding:1px 7px;font-size:13px;font-weight:800}
+.c0{background:linear-gradient(150deg,#0b7a5c,#20b486)}
+.c1{background:linear-gradient(150deg,#1864ab,#3b8fe0)}
+.c2{background:linear-gradient(150deg,#d9480f,#f59f00)}
+.c3{background:linear-gradient(150deg,#a61e4d,#e64980)}
+.cp{background:linear-gradient(150deg,#5c6b73,#8a9aa3)}
+.cell.due{animation:pl 1s infinite;outline:4px solid #ffe066}
+.cell.edit{outline:3px solid var(--y)}
+@keyframes pl{50%{outline-color:#e03131}}
+.addc{border:2px dashed var(--p2);background:#f6fffb;border-radius:22px;min-height:138px;font-weight:800;color:var(--p);font-size:17px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.card h3,.sheet h3{margin:0 0 8px;font-size:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 12px;font-weight:700;font-size:16px;background:var(--p);color:#fff;flex:1;min-height:48px;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line)}
+.btn.warn{background:#fff4e6;color:#c2410c;border:1.5px solid #ffd8a8}
+.btn.red{background:#fff;color:var(--r);border:1.5px solid #ffc9c9}
+.btn.big{font-size:21px;padding:16px;min-height:62px;background:linear-gradient(150deg,#0b7a5c,#12a37a);box-shadow:0 6px 16px rgba(11,122,92,.3)}
+.btn.sm{flex:0 0 auto;font-size:14px;min-height:44px;padding:8px 12px}
+.undo{display:flex;align-items:center;gap:8px;background:#fff9db;border:1.5px solid #ffe066;border-radius:16px;padding:8px 10px;margin-bottom:10px;font-size:14px}
+.undo span{flex:1;min-width:0}
+.undo button{border:0;background:var(--o);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px;white-space:nowrap}
+.intro .chips button{font-size:15px}
+.mask{position:fixed;inset:0;background:rgba(18,48,42,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.mask.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;animation:up .2s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.shd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.shd span{font-size:30px}.shd b{font-size:21px;word-break:break-word}.shd small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.shd .x{margin-left:auto;border:0;background:#f1f5f4;border-radius:50%;width:44px;height:44px;font-size:20px;flex:0 0 44px}
+.big3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.big3 div{background:#f2faf7;border-radius:16px;padding:8px 10px}
+.big3 small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.big3 b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.big3 .wide{grid-column:1/3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.big3 .wide b{font-size:24px;margin-right:auto}
+.adj{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-width:48px;min-height:44px;font-weight:700;font-size:14px}
+.fl{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 5px}
+.fi{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px;font-size:18px;background:#fbfffd}
+.fi:focus{outline:0;border-color:var(--p2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:#f2faf7;border-radius:14px;padding:9px 12px;font-size:15px;font-weight:700;min-height:44px;min-width:46px}
+.chips button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.items button{position:relative;border:1.5px solid var(--line);background:#fbfffd;border-radius:14px;padding:8px 4px;min-height:64px;font-size:13px;font-weight:700;line-height:1.2;word-break:break-word}
+.items button i{display:block;font-style:normal;font-size:22px}
+.items button em{display:block;font-style:normal;color:var(--mute);font-weight:600;font-size:12px}
+.items button q{position:absolute;top:-6px;right:-4px;background:var(--o);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;font-size:13px;font-weight:800}
+.items button q:before,.items button q:after{content:''}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .tx{flex:1;min-width:0;word-break:break-word}
+.row .tx small{display:block;color:var(--mute);font-size:13px}
+.row .am{font-weight:800;white-space:nowrap}
+.row .ic{font-size:22px;width:30px;text-align:center}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-width:44px;min-height:44px;font-weight:800;font-size:18px}
+.bill{background:#fffef5;border:1.5px dashed #e9d8a6;border-radius:16px;padding:10px 12px;font-size:15px}
+.bill .ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.bill .ln span:first-child{color:var(--mute);min-width:0;word-break:break-word}
+.bill .ln span:last-child{font-weight:700;text-align:right;white-space:nowrap}
+.bill hr{border:0;border-top:1px dashed #e9d8a6;margin:6px 0}
+.bill .tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
+.bill .tot b{font-size:34px;color:var(--p);font-weight:800;white-space:nowrap}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0}
+.stat small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.stat b{font-size:19px;word-break:break-word}
+.stat .hero{grid-column:1/3;background:linear-gradient(150deg,#0b7a5c,#12a37a);color:#fff;border:0}
+.stat .hero small{color:#d3f9ea}.stat .hero b{font-size:36px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.chart i{display:block;width:100%;background:#9fdcc6;border-radius:8px 8px 3px 3px;min-height:3px}
+.chart .td i{background:var(--p)}
+.chart em{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.chart span{font-size:12px;font-weight:700;margin-top:3px}
+.day{font-weight:800;color:var(--mute);font-size:14px;margin:10px 0 2px}
+.alarm{position:fixed;inset:0;background:rgba(201,42,42,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:50;padding:20px}
+.alarm.on{display:flex}
+.alarm .e{font-size:76px}.alarm b{font-size:34px;word-break:break-word}.alarm p{font-size:20px;margin:6px 0 20px}
+.alarm button{border:0;border-radius:16px;padding:14px 22px;font-size:19px;font-weight:800;margin:5px;min-width:150px;min-height:54px}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:#12302a;color:#fff;padding:8px 10px 8px 16px;border-radius:16px;font-size:15px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:94%;display:flex;align-items:center;gap:10px;width:max-content}
+.toast.on{opacity:1}.toast.act{pointer-events:auto}
+.toast button{border:0;background:#ffd43b;color:#12302a;border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px;white-space:nowrap}
+.toast button:empty{display:none}
+.sw{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px;font-weight:600}
+.sw input{width:26px;height:26px;accent-color:var(--p)}
+.ad-slot{margin:6px 0 4px;text-align:center}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding:6px 0 22px}
+.hide{display:none!important}
+.empty{color:var(--mute);text-align:center;padding:10px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>⏱️ Bấm Giờ Tính Tiền</b><a href="{{HUB}}">← Thêm app</a></div>
+  <div class="tabs" id="tabs"><button data-t="ban" class="on">Bàn</button><button data-t="so">Sổ thu</button><button data-t="set">Cài đặt</button></div>
+  <section id="t-ban"></section>
+  <section id="t-so" class="hide"></section>
+  <section id="t-set" class="hide"></section>
+  <div class="ad-slot"><!--AQ_AD--></div>
+  <div class="foot">Mọi số liệu lưu trên máy của bạn, không gửi đi đâu.</div>
+</div>
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="alarm" id="alarm"><div class="e">⏰</div><b id="alT"></b><p id="alP"></p><div><button id="alOk" style="background:#fff;color:#c92a2a">Đã biết</button><button id="alMore" style="background:#ffd43b;color:#12302a">+30 phút</button></div></div>
+<div class="toast" id="toast"><span id="tMsg"></span><button id="tBtn"></button></div>
+<script>
+(function(){
+'use strict';
+var K='bam-gio-tinh-tien_data',$=function(i){return document.getElementById(i)};
+var TYPES=[['bida','🎱','Bida','Bàn',60000],['kara','🎤','Karaoke','Phòng',150000],['san','🏸','Sân','Sân',100000],['xe','🚲','Xe','Xe',30000],['game','🎮','Máy chơi game','Máy',20000],['khac','⭐','Khác','Bàn',50000]],TM={};
+TYPES.forEach(function(t){TM[t[0]]=t});
+var ROUNDS=[['min','Theo phút'],['15','Tròn 15 phút'],['30','Tròn 30 phút'],['h1','Tối thiểu 1 giờ'],['hour','Tròn lên từng giờ']],RM={};
+ROUNDS.forEach(function(r){RM[r[0]]=r[1]});
+var EMO=['💧','🥤','☕','🧃','🍜','🍿','🍦','🍉','🧻','🎾','🏸','🍪','🍞','⭐'];
+var seq=0;function uid(){return Date.now().toString(36)+(seq++).toString(36)+Math.random().toString(36).slice(2,5)}
+function defState(){var t=[];for(var i=1;i<=6;i++)t.push({id:uid(),name:'Bàn '+i,type:'bida',price:60000,round:'min'});
+  return{v:1,tables:t,run:{},items:[{id:uid(),ic:'💧',n:'Nước suối',p:10000},{id:uid(),ic:'🥤',n:'Nước ngọt',p:15000},{id:uid(),ic:'☕',n:'Cà phê',p:20000},{id:uid(),ic:'🍜',n:'Mì tô',p:25000},{id:uid(),ic:'🍿',n:'Bánh snack',p:10000},{id:uid(),ic:'🧻',n:'Khăn lạnh',p:3000}],
+    log:[],shop:'',cut:0,sound:1,wake:0,intro:1,undo:null}}
+function load(){try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.v===1&&Array.isArray(s.tables)&&s.tables.length){var d=defState();for(var k in d)if(s[k]===undefined)s[k]=d[k];if(!s.run||typeof s.run!=='object')s.run={};if(!Array.isArray(s.log))s.log=[];if(!Array.isArray(s.items))s.items=[];return s}}catch(e){}return defState()}
+var st=load(),tab='ban',editMode=false,cur=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){if(st.log.length>300){st.log.length=300;try{localStorage.setItem(K,JSON.stringify(st));return}catch(e2){}}toast('Bộ nhớ máy đầy, chưa lưu được')}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dots(n){n=Math.round(n||0);return(n<0?'−':'')+Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function money(n){return dots(n)+' đ'}
+function short(n){if(n>=1e6)return(Math.round(n/1e5)/10).toString().replace('.',',')+'tr';if(n>=1000)return Math.round(n/1000)+'k';return n?String(n):''}
+// gõ 60 = 60.000 đ; 7,5 = 7.500 đ; 1.200.000 giữ nguyên
+function parseMoney(v){v=String(v==null?'':v).toLowerCase().replace(/\s|đ|vnd/g,'');if(!v)return NaN;var mul=1;if(/k$/.test(v)){mul=1e3;v=v.slice(0,-1)}else if(/(tr|m)$/.test(v)){mul=1e6;v=v.replace(/(tr|m)$/,'')}
+  if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');if(!/^\d*\.?\d+$/.test(v))return NaN;var n=parseFloat(v);if(!isFinite(n)||n<0)return NaN;if(mul===1&&n<1000)mul=1000;return Math.round(n*mul)}
+function parseNum(v){v=String(v==null?'':v).trim().replace(',','.');if(!/^\d*\.?\d+$/.test(v))return NaN;return parseFloat(v)}
+function pad(n){return(n<10?'0':'')+n}
+function hm(ts){var d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function dm(ts){var d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)}
+function clock(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return h+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)}
+function durTxt(m){m=Math.max(0,Math.round(m));var h=Math.floor(m/60);return h?(h+' giờ'+(m%60?' '+(m%60)+' phút':'')):m+' phút'}
+function dayKey(ts){var d=new Date(ts-(st.cut||0)*3600000);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function tb(id){for(var i=0;i<st.tables.length;i++)if(st.tables[i].id===id)return st.tables[i];return null}
+function ty(t){return TM[t&&t.type]||TM.khac}
+
+// ===== tính tiền (dựa trên thời điểm, không đếm bằng setInterval) =====
+function pausedMs(s,now){return(s.paused||0)+(s.pauseAt?Math.max(0,now-s.pauseAt):0)}
+function act(s,now){return Math.max(0,now-s.start-pausedMs(s,now))}
+function billMins(m,r){if(m<=0)return 0;if(r==='15')return Math.ceil(m/15)*15;if(r==='30')return Math.ceil(m/30)*30;if(r==='h1')return Math.max(60,m);if(r==='hour')return Math.ceil(m/60)*60;return m}
+function itemsSum(s){var t=0;(s.items||[]).forEach(function(i){t+=i.p*i.q});return t}
+function timeFee(s,now){var m=Math.floor(act(s,now)/60000),bm=billMins(m,s.r);return{m:m,bm:bm,fee:Math.round(bm*(s.p||0)/60)}}
+function bill(tid,s,end,o){var t=tb(tid)||{name:'?',type:'khac'},f=timeFee(s,end),its=(s.items||[]).filter(function(i){return i.q>0}).map(function(i){return{ic:i.ic,n:i.n,p:i.p,q:i.q}}),itf=itemsSum(s),sub=f.fee+itf;
+  var pct=o.pct||0,dp=Math.round(sub*pct/100),da=Math.min(Math.max(0,o.amt||0),sub-dp),after=sub-dp-da,rd=o.rd?after%o.rd:0;
+  return{tid:tid,tname:t.name,type:t.type,start:s.start,end:end,pause:Math.round(pausedMs(s,end)/60000),m:f.m,bm:f.bm,p:s.p,r:s.r,tf:f.fee,items:its,itf:itf,sub:sub,pct:pct,dp:dp,da:da,rd:rd,total:after-rd,from:s.from||''}}
+
+function toast(t,btn,fn){var e=$('toast');$('tMsg').textContent=t;$('tBtn').textContent=btn||'';e.classList.toggle('act',!!btn);e.classList.add('on');toast.fn=fn||null;clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on','act');toast.fn=null},btn?8000:2400)}
+$('tBtn').addEventListener('click',function(){var f=toast.fn;$('toast').classList.remove('on','act');toast.fn=null;if(f)f()});
+function sheet(h,keep){var sh=$('sheet'),sc=sh.scrollTop;if($('toast').classList.contains('act')){$('toast').classList.remove('on','act');toast.fn=null}sh.innerHTML=h;$('mask').classList.add('on');sh.scrollTop=keep?sc:0}
+function shut(){$('mask').classList.remove('on');cur=null;render()}
+$('mask').addEventListener('click',function(e){if(e.target===$('mask'))shut()});
+function share(t){if(window.NTApp&&NTApp.share){NTApp.share(t);return}if(navigator.share){navigator.share({text:t}).catch(function(){});return}try{navigator.clipboard.writeText(t).then(function(){toast('Đã chép hoá đơn, dán vào Zalo nhé')},function(){prompt('Chép hoá đơn:',t)})}catch(e){prompt('Chép hoá đơn:',t)}}
+
+// ===== âm thanh, rung, màn hình sáng =====
+var AC=null;function ac(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
+document.addEventListener('pointerdown',function(){ac()},{passive:true});
+function beep(n){if(!st.sound)return;var A=ac();if(!A)return;try{for(var i=0;i<n;i++){var o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*.32;o.type='square';o.frequency.value=i%2?660:990;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.27);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+.3)}}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var wl=null;
+function wakeOn(){if(!st.wake||wl||document.hidden)return;try{if(navigator.wakeLock&&navigator.wakeLock.request)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
+function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
+
+// ===== màn Bàn =====
+function colorCls(s,now){if(s.pauseAt)return'cp';var m=act(s,now)/60000;return m<30?'c0':m<60?'c1':m<120?'c2':'c3'}
+function alarmLeft(s,now){return s.alarm?s.alarm*60000-act(s,now):null}
+function subTxt(s,now){var a=['Vào '+hm(s.start)],l=alarmLeft(s,now);if(s.pauseAt)a[0]='⏸ Tạm dừng';if(l!==null)a.push(l>0?'⏰ '+Math.ceil(l/60000)+'′':'⏰ HẾT GIỜ');return a.join(' · ')}
+function runTotal(now){var t=0,n=0;for(var id in st.run){var s=st.run[id];if(!tb(id))continue;n++;t+=timeFee(s,now).fee+itemsSum(s)}return{t:t,n:n}}
+function todaySum(){var k=dayKey(Date.now()),t=0,n=0;st.log.forEach(function(e){if(dayKey(e.end)===k){t+=e.total;n++}});return{t:t,n:n}}
+function rBan(){var now=Date.now(),h='';
+  if(st.intro)h+='<div class="card intro"><h3>👋 Quán bạn cho thuê gì?</h3><div class="hint" style="margin:0 0 8px">Chạm một loại để đặt tên và giá mẫu cho cả quán (sửa lại sau ở Cài đặt). Hoặc dùng luôn 6 bàn có sẵn.</div><div class="chips">'+TYPES.map(function(t){return'<button data-qt="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('')+'</div><div class="btns" style="margin-top:8px"><button class="btn ghost sm" data-a="nointro">Dùng luôn, ẩn khung này</button></div></div>';
+  var u=st.undo;if(u&&now-u.at<10*60000&&!st.run[u.tid]&&tb(u.tid))h+='<div class="undo"><span>Lỡ '+(u.logId?'tính tiền':'huỷ')+' <b>'+esc(tb(u.tid).name)+'</b>?</span><button data-a="undo">↶ Hoàn tác</button></div>';
+  var rt=runTotal(now),td=todaySum();
+  h+='<div class="strip"><div><small>Đang chạy</small><b data-sum="n">'+rt.n+'/'+st.tables.length+'</b></div><div><small>Tạm tính</small><b data-sum="t">'+money(rt.t)+'</b></div><div><small>Hôm nay thu</small><b>'+money(td.t)+'</b></div></div>';
+  if(editMode)h+='<div class="undo" style="background:#fff4e6;border-color:#ffd8a8"><span>✎ Chạm vào bàn để sửa tên, loại, giá.</span><button data-a="edit">Xong</button></div>';
+  h+='<div class="grid">';
+  st.tables.forEach(function(t){var s=st.run[t.id],y=ty(t);
+    if(!s){h+='<button class="cell idle'+(editMode?' edit':'')+'" data-cell="'+t.id+'"><div class="r1"><span>'+y[1]+'</span><b>'+esc(t.name)+'</b></div><span class="go">'+(editMode?'✎ Sửa':'▶ Bắt đầu')+'</span><small>'+money(t.price)+'/giờ</small><small>'+RM[t.round]+'</small></button>';return}
+    var l=alarmLeft(s,now),n=(s.items||[]).reduce(function(a,i){return a+i.q},0);
+    h+='<button class="cell run '+colorCls(s,now)+(l!==null&&l<=0?' due':'')+(editMode?' edit':'')+'" data-cell="'+t.id+'"><div class="r1"><span>'+y[1]+'</span><b>'+esc(t.name)+'</b></div>'+(n?'<span class="bd">🍹'+n+'</span>':'')+'<div class="clk" data-clk="'+t.id+'">'+clock(act(s,now))+'</div><div class="fee" data-fee="'+t.id+'">'+money(timeFee(s,now).fee+itemsSum(s))+'</div><div class="sub" data-sub="'+t.id+'">'+subTxt(s,now)+'</div></button>'});
+  if(editMode)h+='<button class="addc" data-a="addt">＋ Thêm bàn</button>';
+  h+='</div>';
+  if(!editMode)h+='<div class="bar"><button class="btn ghost" data-a="edit">✎ Sửa / thêm bàn</button><button class="btn ghost" data-a="items">🍹 Món kèm</button></div>';
+  if(!st.log.length&&!Object.keys(st.run).length)h+='<div class="card"><h3>Dùng thế nào?</h3><div style="font-size:15px;line-height:1.6">1. Khách vào, <b>chạm ô bàn</b> là bắt đầu tính giờ.<br>2. Chạm lại ô đang chạy để thêm món, tạm dừng, hẹn giờ, đổi bàn.<br>3. Khách về, bấm <b>Tính tiền</b> → gửi hoá đơn → <b>Đã thu</b>.<br>Tắt app hay tải lại trang, giờ vẫn chạy đúng.</div></div>';
+  $('t-ban').innerHTML=h}
+function tickCells(){var now=Date.now();for(var id in st.run){var s=st.run[id],c=document.querySelector('[data-cell="'+id+'"]');if(!c)continue;
+  var a=c.querySelector('[data-clk]');if(a)a.textContent=clock(act(s,now));a=c.querySelector('[data-fee]');if(a)a.textContent=money(timeFee(s,now).fee+itemsSum(s));a=c.querySelector('[data-sub]');if(a)a.textContent=subTxt(s,now);
+  var l=alarmLeft(s,now);c.className='cell run '+colorCls(s,now)+(l!==null&&l<=0?' due':'')+(editMode?' edit':'')}
+  var rt=runTotal(now),e=document.querySelector('[data-sum="t"]');if(e)e.textContent=money(rt.t)}
+
+function start(id){var t=tb(id);if(!t||st.run[id])return;var now=Date.now();st.run[id]={start:now,paused:0,pauseAt:0,p:t.price,r:t.round,items:[],alarm:0,w5:0,w0:0};st.intro=0;save();render();
+  toast('▶ '+t.name+' bắt đầu lúc '+hm(now),'Huỷ',function(){if(st.run[id]&&st.run[id].start===now){delete st.run[id];save();render()}})}
+
+// ===== bảng chi tiết bàn đang chạy =====
+function sRun(id,keep){var t=tb(id),s=st.run[id];if(!t||!s){shut();return}cur={v:'run',id:id};var now=Date.now(),y=ty(t),l=alarmLeft(s,now);
+  var h='<div class="shd"><span>'+y[1]+'</span><div><b>'+esc(t.name)+'</b><small>'+money(s.p)+'/giờ · '+RM[s.r]+(s.from?' · từ '+esc(s.from):'')+'</small></div><button class="x" data-x="close" aria-label="Đóng">✕</button></div>';
+  h+='<div class="big3"><div><small>Giờ vào</small><b>'+hm(s.start)+'</b></div><div><small>'+(s.pauseAt?'⏸ Đang tạm dừng':'Đã chơi')+'</small><b data-sclk>'+clock(act(s,now))+'</b></div>';
+  h+='<div class="wide"><small style="width:100%">Tạm tính (giờ + món)</small><b data-sfee>'+money(timeFee(s,now).fee+itemsSum(s))+'</b></div>';
+  h+='<div class="wide"><small style="width:100%">Quên bấm? Chỉnh giờ vào</small><button class="adj" data-adj="-10">−10′</button><button class="adj" data-adj="-5">−5′</button><button class="adj" data-adj="-1">−1′</button><button class="adj" data-adj="1">+1′</button><button class="adj" data-adj="5">+5′</button></div></div>';
+  h+='<div class="btns">'+(s.pauseAt?'<button class="btn warn" data-x="resume">▶ Chơi tiếp</button>':'<button class="btn ghost" data-x="pause">⏸ Tạm dừng</button>')+'<button class="btn ghost" data-x="alarm">⏰ '+(l===null?'Hẹn giờ':l>0?'Còn '+durTxt(Math.ceil(l/60000)):'Hết giờ')+'</button><button class="btn ghost" data-x="move">⇄ Đổi bàn</button></div>';
+  if(s.pauseAt)h+='<div class="hint">Tạm dừng từ '+hm(s.pauseAt)+' – thời gian này không tính tiền.</div>';
+  h+='<label class="fl">Món kèm – chạm để thêm 1</label><div class="items">'+st.items.map(function(it){var q=0;(s.items||[]).forEach(function(x){if(x.id===it.id)q=x.q});return'<button data-it="'+it.id+'"><i>'+esc(it.ic)+'</i>'+esc(it.n)+'<em>'+money(it.p)+'</em>'+(q?'<q>'+q+'</q>':'')+'</button>'}).join('')+'</div>';
+  if(!st.items.length)h+='<div class="hint">Chưa có món nào. Thêm ở Cài đặt → Món kèm.</div>';
+  var its=(s.items||[]).filter(function(i){return i.q>0});
+  if(its.length){h+='<div class="card" style="margin:10px 0 0;padding:6px 12px">';its.forEach(function(i){h+='<div class="row"><div class="ic">'+esc(i.ic)+'</div><div class="tx">'+esc(i.n)+' × '+i.q+'<small>'+money(i.p)+' mỗi phần</small></div><div class="am">'+money(i.p*i.q)+'</div><button class="mini" data-dec="'+esc(i.id)+'" aria-label="Bớt 1">−</button></div>'});h+='</div>'}
+  h+='<button class="btn big" data-x="pay" style="width:100%;margin-top:14px">💵 Tính tiền</button>';
+  h+='<div class="btns" style="margin-top:8px"><button class="btn ghost" data-x="tedit">✎ Sửa giá bàn</button><button class="btn red" data-x="cancel">Huỷ lượt</button></div>';
+  sheet(h,keep)}
+function addItem(s,it,d){s.items=s.items||[];var x=null;s.items.forEach(function(i){if(i.id===it.id)x=i});if(!x){if(d<0)return;x={id:it.id,ic:it.ic,n:it.n,p:it.p,q:0};s.items.push(x)}x.q=Math.max(0,x.q+d);if(!x.q)s.items=s.items.filter(function(i){return i!==x})}
+
+function sAlarm(id){var t=tb(id),s=st.run[id];if(!s)return;cur={v:'alarm',id:id};var now=Date.now(),am=Math.floor(act(s,now)/60000);
+  var h='<div class="shd"><span>⏰</span><div><b>Hẹn giờ – '+esc(t.name)+'</b><small>Đã chơi '+durTxt(am)+'. Báo khi còn 5 phút và khi hết.</small></div><button class="x" data-x="back" aria-label="Quay lại">✕</button></div>';
+  h+='<label class="fl">Khách đặt chơi tổng cộng</label><div class="chips">'+[30,45,60,90,120,180].map(function(m){return'<button data-am="'+m+'" class="'+(s.alarm===m?'on':'')+'">'+durTxt(m)+'</button>'}).join('')+'</div>';
+  h+='<label class="fl">Hoặc gõ số phút</label><div class="btns"><input class="fi" id="amIn" inputmode="decimal" placeholder="vd 75" style="flex:1;width:auto"><button class="btn sm" data-x="amset">Đặt</button></div>';
+  h+='<label class="fl">Hoặc thêm từ bây giờ</label><div class="chips">'+[15,30,60].map(function(m){return'<button data-amp="'+m+'">+'+durTxt(m)+'</button>'}).join('')+'</div>';
+  if(s.alarm)h+='<div class="hint">Đang hẹn '+durTxt(s.alarm)+'.</div><div class="btns" style="margin-top:10px"><button class="btn red" data-x="amoff">Tắt hẹn giờ</button></div>';
+  h+='<div class="btns" style="margin-top:10px"><button class="btn ghost" data-x="back">← Quay lại</button></div>';sheet(h)}
+function setAlarm(id,m){var s=st.run[id];if(!s)return;m=Math.round(m);if(!(m>0)||m>24*60){toast('Số phút từ 1 đến 1440');return}s.alarm=m;var l=alarmLeft(s,Date.now());s.w5=l<=5*60000?1:0;s.w0=l<=0?1:0;save();toast('⏰ Đã hẹn '+durTxt(m)+' cho '+tb(id).name);sRun(id)}
+
+function sMove(id,to){var t=tb(id),s=st.run[id];if(!s)return;cur={v:'move',id:id};var free=st.tables.filter(function(x){return!st.run[x.id]});
+  var h='<div class="shd"><span>⇄</span><div><b>Đổi '+esc(t.name)+' sang…</b><small>Giữ nguyên giờ chơi và món đã gọi.</small></div><button class="x" data-x="back" aria-label="Quay lại">✕</button></div>';
+  if(!free.length)h+='<div class="empty">Không còn bàn trống.</div>';
+  else if(!to)h+='<div class="grid">'+free.map(function(x){return'<button class="cell idle" data-mv="'+x.id+'" style="min-height:90px"><div class="r1"><span>'+ty(x)[1]+'</span><b>'+esc(x.name)+'</b></div><small>'+money(x.price)+'/giờ · '+RM[x.round]+'</small></button>'}).join('')+'</div>';
+  else{var n=tb(to);h+='<div class="card"><b>'+esc(n.name)+'</b> có giá khác. Tính cả lượt theo giá nào?</div><div class="btns" style="flex-direction:column"><button class="btn" data-mvk="new" data-to="'+to+'">Giá bàn mới: '+money(n.price)+'/giờ · '+RM[n.round]+'</button><button class="btn ghost" data-mvk="old" data-to="'+to+'">Giữ giá cũ: '+money(s.p)+'/giờ · '+RM[s.r]+'</button></div>'}
+  h+='<div class="btns" style="margin-top:10px"><button class="btn ghost" data-x="back">← Quay lại</button></div>';sheet(h)}
+function doMove(id,to,mode){var s=st.run[id],n=tb(to);if(!s||!n||st.run[to])return;if(mode==='new'){s.p=n.price;s.r=n.round}s.from=tb(id).name;st.run[to]=s;delete st.run[id];save();toast('⇄ Đã chuyển sang '+n.name);sRun(to)}
+
+// ===== hoá đơn =====
+function billLines(b){var h='<div class="ln"><span>Giờ vào</span><span>'+hm(b.start)+' · '+dm(b.start)+'</span></div><div class="ln"><span>Giờ ra</span><span>'+hm(b.end)+(dm(b.end)!==dm(b.start)?' · '+dm(b.end):'')+'</span></div>';
+  if(b.pause)h+='<div class="ln"><span>Tạm dừng (không tính)</span><span>'+durTxt(b.pause)+'</span></div>';
+  h+='<div class="ln"><span>Thời gian chơi</span><span>'+durTxt(b.m)+(b.m>=60?' ('+b.m+' phút)':'')+'</span></div>';
+  if(b.bm!==b.m)h+='<div class="ln"><span>Tính tiền ('+RM[b.r]+')</span><span>'+b.bm+' phút</span></div>';
+  h+='<div class="ln"><span>Tiền giờ · '+money(b.p)+'/giờ</span><span>'+money(b.tf)+'</span></div>';
+  b.items.forEach(function(i){h+='<div class="ln"><span>'+esc(i.ic)+' '+esc(i.n)+' × '+i.q+'</span><span>'+money(i.p*i.q)+'</span></div>'});
+  return h}
+function totLines(b){var h='<hr><div class="ln"><span>Cộng</span><span>'+money(b.sub)+'</span></div>';if(b.dp)h+='<div class="ln"><span>Giảm '+b.pct+'%</span><span>−'+money(b.dp)+'</span></div>';if(b.da)h+='<div class="ln"><span>Giảm thêm</span><span>−'+money(b.da)+'</span></div>';if(b.rd)h+='<div class="ln"><span>Bớt tiền lẻ</span><span>−'+money(b.rd)+'</span></div>';
+  return h+'<div class="tot"><span style="font-weight:800">TỔNG</span><b>'+money(b.total)+'</b></div>'}
+function billText(b){var L=['🧾 HOÁ ĐƠN'+(st.shop?' – '+st.shop:''),b.tname+' ('+ty(b)[2]+')'+(b.from?' (chuyển từ '+b.from+')':''),'Vào '+hm(b.start)+' '+dm(b.start)+' – Ra '+hm(b.end)+(dm(b.end)!==dm(b.start)?' '+dm(b.end):''),'Chơi '+durTxt(b.m)+(b.pause?' (tạm dừng '+durTxt(b.pause)+' không tính)':'')];
+  L.push('Tiền giờ: '+b.bm+' phút × '+money(b.p)+'/giờ'+(b.bm!==b.m?' ('+RM[b.r]+')':'')+' = '+money(b.tf));
+  b.items.forEach(function(i){L.push(i.n+' × '+i.q+': '+money(i.p*i.q))});
+  if(b.dp||b.da||b.rd)L.push('Cộng: '+money(b.sub));if(b.dp)L.push('Giảm '+b.pct+'%: −'+money(b.dp));if(b.da)L.push('Giảm thêm: −'+money(b.da));if(b.rd)L.push('Bớt lẻ: −'+money(b.rd));
+  L.push('TỔNG: '+money(b.total));L.push('Cảm ơn bạn, hẹn gặp lại!');return L.join('\n')}
+function sBill(id,keep){var t=tb(id),s=st.run[id];if(!s){shut();return}if(!cur||cur.v!=='bill'||cur.id!==id)cur={v:'bill',id:id,end:Date.now(),pct:0,amt:0,rd:0};var b=bill(id,s,cur.end,cur);
+  var h='<div class="shd"><span>🧾</span><div><b>Tính tiền – '+esc(t.name)+'</b><small>'+money(s.p)+'/giờ · '+RM[s.r]+'</small></div><button class="x" data-x="back" aria-label="Quay lại">✕</button></div>';
+  h+='<div class="bill">'+billLines(b)+'<div id="bTot">'+totLines(b)+'</div></div>';
+  h+='<label class="fl">Giảm giá</label><div class="chips" id="bPct">'+[0,5,10,20].map(function(p){return'<button data-pct="'+p+'" class="'+(cur.pct===p?'on':'')+'">'+(p?p+'%':'Không')+'</button>'}).join('')+'</div>';
+  h+='<input class="fi" id="bAmt" inputmode="decimal" placeholder="Giảm thêm (gõ 10 = 10.000 đ)" style="margin-top:6px" value="'+(cur.amt?dots(cur.amt):'')+'">';
+  h+='<label class="fl">Làm tròn tiền</label><div class="chips" id="bRd">'+[[0,'Không'],[1000,'Bớt lẻ 1.000'],[5000,'Bớt lẻ 5.000'],[10000,'Bớt lẻ 10.000']].map(function(r){return'<button data-rd="'+r[0]+'" class="'+(cur.rd===r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div>';
+  h+='<button class="btn big" data-x="paid" style="width:100%;margin-top:14px">✅ Đã thu <span id="bBig">'+money(b.total)+'</span></button>';
+  h+='<div class="btns" style="margin-top:8px"><button class="btn ghost" data-x="bshare">📤 Gửi hoá đơn</button><button class="btn ghost" data-x="bnow">↻ Giờ ra = bây giờ</button></div>';
+  h+='<div class="btns" style="margin-top:8px"><button class="btn ghost" data-x="back">← Quay lại, khách chơi tiếp</button></div>';sheet(h,keep)}
+function billNow(){var s=st.run[cur.id];return bill(cur.id,s,cur.end,cur)}
+function updBill(){var b=billNow();$('bTot').innerHTML=totLines(b);$('bBig').textContent=money(b.total)}
+function paid(){var id=cur.id,s=st.run[id];if(!s)return;var b=billNow();b.id=uid();st.log.unshift(b);if(st.log.length>3000)st.log.length=3000;delete st.run[id];st.undo={at:Date.now(),tid:id,sess:s,logId:b.id};save();
+  $('mask').classList.remove('on');cur=null;tab='ban';render();toast('✅ Đã thu '+money(b.total)+' – '+b.tname,'↶ Hoàn tác',undo)}
+function undo(){var u=st.undo;if(!u)return;if(st.run[u.tid]){toast('Bàn này đang có khách khác, không hoàn tác được');return}if(!tb(u.tid)){toast('Bàn đã bị xoá');return}
+  st.run[u.tid]=u.sess;if(u.logId)st.log=st.log.filter(function(e){return e.id!==u.logId});st.undo=null;save();render();toast('↶ Đã mở lại '+tb(u.tid).name+', giờ vẫn chạy tiếp')}
+
+// ===== sửa bàn & món =====
+function sTable(id){var t=id?tb(id):null;var last=st.tables[st.tables.length-1]||{type:'bida',price:60000,round:'min'};
+  var F=t?{name:t.name,type:t.type,price:t.price,round:t.round}:{name:TM[last.type][3]+' '+(st.tables.length+1),type:last.type,price:last.price,round:last.round};cur={v:'tedit',id:id,F:F,back:cur&&cur.v==='run'?cur.id:null};
+  var h='<div class="shd"><span>'+ty(F)[1]+'</span><div><b>'+(t?'Sửa bàn':'Thêm bàn')+'</b><small>'+(t&&st.run[id]?'Đang chạy – giá mới áp dụng cho cả lượt này':'Tên, loại, giá theo giờ')+'</small></div><button class="x" data-x="tback" aria-label="Đóng">✕</button></div>';
+  h+='<label class="fl">Tên</label><input class="fi" id="tName" maxlength="24" value="'+esc(F.name)+'">';
+  h+='<label class="fl">Loại</label><div class="chips" id="tType">'+TYPES.map(function(y){return'<button data-ty="'+y[0]+'" class="'+(F.type===y[0]?'on':'')+'">'+y[1]+' '+y[2]+'</button>'}).join('')+'</div>';
+  h+='<label class="fl">Giá mỗi giờ</label><input class="fi" id="tPrice" inputmode="decimal" value="'+dots(F.price)+'" style="font-size:24px;font-weight:800"><div class="hint">Gõ 60 = 60.000 đ/giờ · 7,5 = 7.500 đ · 0 = miễn phí</div>';
+  h+='<label class="fl">Cách tính giờ</label><div class="chips" id="tRound">'+ROUNDS.map(function(r){return'<button data-rn="'+r[0]+'" class="'+(F.round===r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="hint">Ví dụ chơi 1 giờ 23 phút: theo phút = 83 phút; tròn 15 phút = 90 phút; tròn 30 phút = 90 phút; tròn lên từng giờ = 2 giờ.</div>';
+  h+='<div class="btns" style="margin-top:14px"><button class="btn" data-x="tsave">Lưu</button><button class="btn ghost" data-x="tback">Đóng</button></div>';
+  if(t)h+='<div class="btns" style="margin-top:8px"><button class="btn ghost" data-x="tall">Dùng giá này cho mọi bàn cùng loại</button></div><div class="btns" style="margin-top:8px"><button class="btn red" data-x="tdel">Xoá bàn này</button></div>';
+  sheet(h)}
+function readTable(){var F=cur.F,n=$('tName').value.trim().slice(0,24),p=parseMoney($('tPrice').value);if(!n){toast('Nhập tên bàn');return null}if(isNaN(p)){toast('Giá chưa đúng – gõ 60 nghĩa là 60.000 đ');return null}if(p>50000000){toast('Giá quá lớn (tối đa 50 triệu/giờ)');return null}F.name=n;F.price=p;return F}
+function tableBack(){var b=cur&&cur.back;if(b&&st.run[b])sRun(b);else shut()}
+function sItem(id){var it=null;st.items.forEach(function(x){if(x.id===id)it=x});var F=it?{ic:it.ic,n:it.n,p:it.p}:{ic:'💧',n:'',p:10000};cur={v:'iedit',id:id,F:F,from:cur&&cur.v};
+  var h='<div class="shd"><span>'+esc(F.ic)+'</span><div><b>'+(it?'Sửa món':'Thêm món')+'</b><small>Nút món hiện khi khách đang chơi</small></div><button class="x" data-x="iback" aria-label="Đóng">✕</button></div>';
+  h+='<label class="fl">Biểu tượng</label><div class="chips" id="iIc">'+EMO.map(function(e){return'<button data-ic="'+e+'" class="'+(F.ic===e?'on':'')+'">'+e+'</button>'}).join('')+'</div>';
+  h+='<label class="fl">Tên món</label><input class="fi" id="iName" maxlength="24" placeholder="vd Trà đá, Bánh mì" value="'+esc(F.n)+'">';
+  h+='<label class="fl">Giá</label><input class="fi" id="iPrice" inputmode="decimal" value="'+dots(F.p)+'"><div class="hint">Gõ 15 = 15.000 đ</div>';
+  h+='<div class="btns" style="margin-top:14px"><button class="btn" data-x="isave">Lưu</button><button class="btn ghost" data-x="iback">Đóng</button></div>'+(it?'<div class="btns" style="margin-top:8px"><button class="btn red" data-x="idel">Xoá món</button></div>':'');sheet(h)}
+function sItems(){cur={v:'items'};var h='<div class="shd"><span>🍹</span><div><b>Món kèm</b><small>Nước, mì, khăn… chạm +1 khi khách gọi</small></div><button class="x" data-x="close" aria-label="Đóng">✕</button></div>';
+  h+=itemRows()+'<div class="btns" style="margin-top:10px"><button class="btn" data-x="iadd">＋ Thêm món</button><button class="btn ghost" data-x="close">Xong</button></div>';sheet(h)}
+function itemRows(){if(!st.items.length)return'<div class="empty">Chưa có món nào.</div>';return st.items.map(function(i){return'<div class="row"><div class="ic">'+esc(i.ic)+'</div><div class="tx">'+esc(i.n)+'</div><div class="am">'+money(i.p)+'</div><button class="mini" data-ied="'+i.id+'" aria-label="Sửa">✎</button></div>'}).join('')}
+
+// ===== Sổ =====
+function rSo(){var now=Date.now(),k=dayKey(now),td=st.log.filter(function(e){return dayKey(e.end)===k}),tf=0,itf=0,tot=0,by={};
+  td.forEach(function(e){tot+=e.total;tf+=e.tf;itf+=e.itf;var b=by[e.tname]||(by[e.tname]={n:0,m:0,t:0});b.n++;b.m+=e.m;b.t+=e.total});
+  var top=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n||by[b].m-by[a].m})[0];
+  var h='<div class="stat"><div class="hero"><small>Doanh thu hôm nay · '+dm(now-(st.cut||0)*3600000)+'</small><b>'+money(tot)+'</b></div><div><small>Tiền giờ</small><b>'+money(tf)+'</b></div><div><small>Tiền món</small><b>'+money(itf)+'</b></div><div><small>Số lượt</small><b>'+td.length+' lượt</b></div><div><small>Bàn chạy nhiều nhất</small><b>'+(top?esc(top)+'<span style="font-size:13px;color:var(--mute)"> · '+by[top].n+' lượt, '+durTxt(by[top].m)+'</span>':'—')+'</b></div></div>';
+  if(tf+itf-tot>0)h+='<div class="hint" style="margin:-4px 0 10px">Đã giảm giá / bớt lẻ cho khách: '+money(tf+itf-tot)+'</div>';
+  var days=[],mx=0,DN=['CN','T2','T3','T4','T5','T6','T7'];for(var i=6;i>=0;i--){var d=new Date(now-(st.cut||0)*3600000);d.setHours(12,0,0,0);d.setDate(d.getDate()-i);var kk=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());days.push({k:kk,l:i?DN[d.getDay()]:'Nay',t:0})}
+  st.log.forEach(function(e){var kk=dayKey(e.end);days.forEach(function(d){if(d.k===kk)d.t+=e.total})});days.forEach(function(d){if(d.t>mx)mx=d.t});
+  var w=days.reduce(function(a,d){return a+d.t},0);
+  h+='<div class="card"><h3>📊 7 ngày qua · '+money(w)+'</h3><div class="chart">'+days.map(function(d,i){return'<div class="'+(i===6?'td':'')+'"><em>'+short(d.t)+'</em><i style="height:'+(mx?Math.max(2,Math.round(d.t/mx*100)):2)+'%"></i><span>'+d.l+'</span></div>'}).join('')+'</div></div>';
+  h+='<div class="card"><h3>🕘 Lịch sử lượt</h3>';if(!st.log.length)h+='<div class="empty">Chưa có lượt nào. Tính tiền xong sẽ hiện ở đây.</div>';
+  var lastK='';st.log.slice(0,150).forEach(function(e){var kk=dayKey(e.end);if(kk!==lastK){lastK=kk;h+='<div class="day">'+(kk===k?'Hôm nay':kk.split('-').reverse().slice(0,2).join('/'))+'</div>'}
+    h+='<div class="row" data-log="'+e.id+'" style="cursor:pointer"><div class="ic">'+ty(e)[1]+'</div><div class="tx">'+esc(e.tname)+'<small>'+hm(e.start)+'–'+hm(e.end)+' · '+durTxt(e.m)+(e.items.length?' · 🍹'+e.items.reduce(function(a,i){return a+i.q},0):'')+'</small></div><div class="am">'+money(e.total)+'</div></div>'});
+  h+='</div>';$('t-so').innerHTML=h}
+function sLog(id){var e=null;st.log.forEach(function(x){if(x.id===id)e=x});if(!e)return;cur={v:'log',id:id};
+  sheet('<div class="shd"><span>🧾</span><div><b>'+esc(e.tname)+'</b><small>Đã thu '+dm(e.end)+' lúc '+hm(e.end)+'</small></div><button class="x" data-x="close" aria-label="Đóng">✕</button></div><div class="bill">'+billLines(e)+totLines(e)+'</div><div class="btns" style="margin-top:12px"><button class="btn" data-x="lshare">📤 Gửi lại hoá đơn</button><button class="btn ghost" data-x="close">Đóng</button></div><div class="btns" style="margin-top:8px"><button class="btn red" data-x="ldel">Xoá lượt này khỏi sổ</button></div>')}
+
+// ===== Cài đặt =====
+function rSet(){var h='<div class="card"><h3>🏠 Tên quán (in trên hoá đơn)</h3><input class="fi" id="sShop" maxlength="40" placeholder="vd Bida Anh Tuấn" value="'+esc(st.shop)+'"></div>';
+  h+='<div class="card"><h3>🎱 Bàn & giá</h3>'+st.tables.map(function(t){return'<div class="row"><div class="ic">'+ty(t)[1]+'</div><div class="tx">'+esc(t.name)+'<small>'+money(t.price)+'/giờ · '+RM[t.round]+(st.run[t.id]?' · đang chạy':'')+'</small></div><button class="mini" data-ted="'+t.id+'" aria-label="Sửa">✎</button></div>'}).join('')+'<div class="btns" style="margin-top:8px"><button class="btn" data-a="addt">＋ Thêm bàn</button></div>';
+  h+='<label class="fl">Đặt nhanh cả quán theo loại</label><div class="chips">'+TYPES.map(function(t){return'<button data-qt="'+t[0]+'">'+t[1]+' '+t[2]+'</button>'}).join('')+'</div></div>';
+  h+='<div class="card"><h3>🍹 Món kèm</h3>'+itemRows()+'<div class="btns" style="margin-top:8px"><button class="btn" data-a="iadd">＋ Thêm món</button></div></div>';
+  h+='<div class="card"><h3>⚙️ Tuỳ chọn</h3><label class="sw"><input type="checkbox" id="sSound" '+(st.sound?'checked':'')+'> 🔔 Chuông + rung khi hết giờ hẹn</label><div class="btns" style="margin:0 0 6px"><button class="btn ghost sm" data-a="testb">Thử chuông</button></div>';
+  h+='<label class="sw"><input type="checkbox" id="sWake" '+(st.wake?'checked':'')+'> ☀️ Giữ màn hình luôn sáng</label><div class="hint">Tiện khi đặt máy ở quầy. Tốn pin hơn một chút.</div>';
+  h+='<label class="fl">Sổ tính sang ngày mới lúc</label><div class="chips" id="sCut">'+[0,2,4,6].map(function(c){return'<button data-cut="'+c+'" class="'+((st.cut||0)===c?'on':'')+'">'+c+' giờ sáng</button>'}).join('')+'</div><div class="hint">Quán mở khuya: chọn 4 giờ thì lượt lúc 1 giờ sáng vẫn tính vào hôm trước.</div></div>';
+  h+='<div class="card"><h3>🗑️ Dữ liệu</h3><div class="btns"><button class="btn red" data-a="clrlog">Xoá sổ thu</button><button class="btn red" data-a="reset">Xoá hết, làm lại</button></div></div>';
+  $('t-set').innerHTML=h;
+  $('sShop').addEventListener('change',function(){st.shop=this.value.trim().slice(0,40);save();toast('Đã lưu tên quán')});
+  $('sSound').addEventListener('change',function(){st.sound=this.checked?1:0;save()});
+  $('sWake').addEventListener('change',function(){st.wake=this.checked?1:0;save();if(st.wake){wakeOn();toast(navigator.wakeLock?'Màn hình sẽ luôn sáng khi mở app':'Máy này chưa hỗ trợ giữ màn hình sáng')}else wakeOff()})}
+function quickType(k){var y=TM[k];if(!y)return;var i=0;st.tables.forEach(function(t){i++;if(st.run[t.id])return;t.type=k;t.name=y[3]+' '+i;t.price=y[4]});st.intro=0;save();render();toast(y[1]+' Đã đặt '+y[2]+' – nhớ sửa giá cho đúng quán bạn')}
+
+function render(){$('tabs').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});['ban','so','set'].forEach(function(t){$('t-'+t).classList.toggle('hide',t!==tab)});if(tab==='ban')rBan();else if(tab==='so')rSo();else rSet()}
+
+// ===== sự kiện ngoài bảng =====
+document.addEventListener('click',function(e){var el=e.target.closest('[data-t],[data-a],[data-cell],[data-qt],[data-ted],[data-ied],[data-log],[data-cut]');if(!el||el.closest('#sheet')||el.closest('#toast'))return;var d=el.dataset;
+  if(d.t){tab=d.t;editMode=false;render();window.scrollTo(0,0);return}
+  if(d.cell){if(editMode)sTable(d.cell);else if(st.run[d.cell])sRun(d.cell);else start(d.cell);return}
+  if(d.qt){var n=st.tables.filter(function(t){return!st.run[t.id]}).length;if(tab==='set'&&!confirm('Đổi tên, loại và giá của '+n+' bàn trống theo mẫu '+TM[d.qt][2]+'?'))return;quickType(d.qt);return}
+  if(d.ted){sTable(d.ted);return}
+  if(d.ied){sItem(d.ied);return}
+  if(d.log){sLog(d.log);return}
+  if(d.cut!==undefined){st.cut=+d.cut;save();render();return}
+  var a=d.a;
+  if(a==='nointro'){st.intro=0;save();render()}
+  else if(a==='undo')undo();
+  else if(a==='edit'){editMode=!editMode;render()}
+  else if(a==='addt')sTable(null);
+  else if(a==='items')sItems();
+  else if(a==='iadd')sItem(null);
+  else if(a==='testb'){beep(4);buzz([300,150,300])}
+  else if(a==='clrlog'){if(confirm('Xoá toàn bộ sổ thu và lịch sử lượt? Không lấy lại được.')){st.log=[];st.undo=null;save();render();toast('Đã xoá sổ thu')}}
+  else if(a==='reset'){if(confirm('Xoá hết bàn, món, sổ thu và các lượt đang chạy?')){st=defState();editMode=false;save();tab='ban';render()}}});
+
+// ===== sự kiện trong bảng =====
+$('sheet').addEventListener('click',function(e){var el=e.target.closest('button');if(!el||!cur)return;var d=el.dataset,id=cur.id,s=cur.id?st.run[cur.id]:null,now=Date.now();
+  if(d.x==='close'){shut();return}
+  if(cur.v==='run'&&s){
+    if(d.it){var it=null;st.items.forEach(function(x){if(x.id===d.it)it=x});if(it){addItem(s,it,1);save();sRun(id,true);toast('+1 '+it.n)}return}
+    if(d.dec){addItem(s,{id:d.dec},-1);save();sRun(id,true);return}
+    if(d.adj){var ns=s.start+(+d.adj)*60000;if(ns>now){toast('Giờ vào không thể sau bây giờ');return}s.start=ns;save();sRun(id,true);return}
+    if(d.x==='pause'){s.pauseAt=now;save();sRun(id,true);toast('⏸ Đã tạm dừng '+tb(id).name);return}
+    if(d.x==='resume'){s.paused=(s.paused||0)+Math.max(0,now-s.pauseAt);s.pauseAt=0;save();sRun(id,true);toast('▶ Chơi tiếp');return}
+    if(d.x==='alarm'){sAlarm(id);return}
+    if(d.x==='move'){sMove(id);return}
+    if(d.x==='pay'){cur=null;sBill(id);return}
+    if(d.x==='tedit'){sTable(id);return}
+    if(d.x==='cancel'){if(confirm('Huỷ lượt của '+tb(id).name+'? Lượt này không vào sổ.')){st.undo={at:now,tid:id,sess:s,logId:null};delete st.run[id];save();shut();toast('Đã huỷ lượt '+tb(id).name,'↶ Hoàn tác',undo)}return}
+    return}
+  if(cur.v==='alarm'&&s){
+    if(d.x==='back'){sRun(id);return}
+    if(d.am){setAlarm(id,+d.am);return}
+    if(d.amp){setAlarm(id,Math.ceil(act(s,now)/60000)+(+d.amp));return}
+    if(d.x==='amset'){var m=parseNum($('amIn').value);if(isNaN(m)){toast('Gõ số phút, vd 75');return}setAlarm(id,m);return}
+    if(d.x==='amoff'){s.alarm=0;s.w5=s.w0=0;save();toast('Đã tắt hẹn giờ');sRun(id);return}
+    return}
+  if(cur.v==='move'&&s){
+    if(d.x==='back'){sRun(id);return}
+    if(d.mv){var n=tb(d.mv);if(n.price===s.p&&n.round===s.r)doMove(id,d.mv,'old');else sMove(id,d.mv);return}
+    if(d.mvk){doMove(id,d.to,d.mvk);return}
+    return}
+  if(cur.v==='bill'&&s){
+    if(d.x==='back'){sRun(id);return}
+    if(d.pct!==undefined){cur.pct=+d.pct;sBill(id,true);return}
+    if(d.rd!==undefined){cur.rd=+d.rd;sBill(id,true);return}
+    if(d.x==='bnow'){cur.end=Date.now();sBill(id,true);return}
+    if(d.x==='bshare'){share(billText(billNow()));return}
+    if(d.x==='paid'){paid();return}
+    return}
+  if(cur.v==='tedit'){var F=cur.F;
+    if(d.ty){F.type=d.ty;var pv=$('tName').value.trim(),y=TM[d.ty];if(!cur.id&&/^(Bàn|Phòng|Sân|Xe|Máy) \d+$/.test(pv))$('tName').value=y[3]+' '+pv.split(' ')[1];$('tType').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===el)});return}
+    if(d.rn){F.round=d.rn;$('tRound').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===el)});return}
+    if(d.x==='tback'){tableBack();return}
+    if(d.x==='tsave'||d.x==='tall'){if(!readTable())return;var t=cur.id?tb(cur.id):null;
+      if(t){t.name=F.name;t.type=F.type;t.price=F.price;t.round=F.round;if(st.run[t.id]){st.run[t.id].p=F.price;st.run[t.id].r=F.round}}
+      else{t={id:uid(),name:F.name,type:F.type,price:F.price,round:F.round};st.tables.push(t)}
+      var cnt=0;if(d.x==='tall')st.tables.forEach(function(x){if(x.type===t.type&&x!==t){x.price=t.price;x.round=t.round;cnt++;if(st.run[x.id]){st.run[x.id].p=t.price;st.run[x.id].r=t.round}}});
+      save();toast(d.x==='tall'?'Đã áp dụng cho '+(cnt+1)+' bàn':'Đã lưu '+t.name);tableBack();return}
+    if(d.x==='tdel'){var t2=tb(cur.id);if(st.run[cur.id]){toast('Bàn đang có khách, tính tiền trước đã');return}if(st.tables.length<=1){toast('Cần giữ ít nhất 1 bàn');return}if(confirm('Xoá '+t2.name+'?')){st.tables=st.tables.filter(function(x){return x.id!==cur.id});save();shut();toast('Đã xoá '+t2.name)}return}
+    return}
+  if(cur.v==='items'){if(d.x==='iadd'){sItem(null);return}if(d.ied){sItem(d.ied);return}return}
+  if(cur.v==='iedit'){var G=cur.F,back=function(){if(cur.from==='items')sItems();else shut()};
+    if(d.ic){G.ic=d.ic;$('iIc').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===el)});return}
+    if(d.x==='iback'){back();return}
+    if(d.x==='isave'){var nm=$('iName').value.trim().slice(0,24),pr=parseMoney($('iPrice').value);if(!nm){toast('Nhập tên món');return}if(isNaN(pr)||pr>50000000){toast('Giá chưa đúng – gõ 15 nghĩa là 15.000 đ');return}
+      var ex=null;st.items.forEach(function(x){if(x.id===cur.id)ex=x});if(ex){ex.ic=G.ic;ex.n=nm;ex.p=pr}else st.items.push({id:uid(),ic:G.ic,n:nm,p:pr});save();toast('Đã lưu món '+nm);back();return}
+    if(d.x==='idel'){if(confirm('Xoá món này?')){st.items=st.items.filter(function(x){return x.id!==cur.id});save();back()}return}
+    return}
+  if(cur.v==='log'){var lg=null;st.log.forEach(function(x){if(x.id===cur.id)lg=x});if(!lg)return;
+    if(d.x==='lshare'){share(billText(lg));return}
+    if(d.x==='ldel'){if(confirm('Xoá lượt '+lg.tname+' ('+money(lg.total)+') khỏi sổ?')){st.log=st.log.filter(function(x){return x!==lg});if(st.undo&&st.undo.logId===lg.id)st.undo=null;save();shut();toast('Đã xoá khỏi sổ')}return}}
+  if(!s&&(cur.v==='run'||cur.v==='bill'||cur.v==='alarm'||cur.v==='move'))shut()});
+$('sheet').addEventListener('input',function(e){if(e.target.id==='bAmt'&&cur&&cur.v==='bill'){var v=e.target.value.trim(),a=v?parseMoney(v):0;cur.amt=isNaN(a)?0:a;updBill()}});
+
+// ===== báo hẹn giờ =====
+var alId=null;
+function ring(id,end){var t=tb(id);if(!t)return;alId=id;$('alT').textContent=t.name+(end?' đã hết giờ!':' còn 5 phút');$('alP').textContent=end?'Khách đặt '+durTxt(st.run[id].alarm)+' – đã đủ giờ.':'Nhắc khách sắp hết giờ đã đặt.';$('alarm').classList.add('on');beep(end?8:4);buzz(end?[500,200,500,200,500]:[300,150,300])}
+$('alOk').addEventListener('click',function(){$('alarm').classList.remove('on');render()});
+$('alMore').addEventListener('click',function(){var s=st.run[alId];if(s&&s.alarm){s.alarm=Math.max(s.alarm,Math.ceil(act(s,Date.now())/60000))+30;s.w5=s.w0=0;save();toast('⏰ Đã thêm 30 phút')}$('alarm').classList.remove('on');render();if(cur&&cur.v==='run'&&cur.id===alId)sRun(alId,true)});
+function checkAlarms(){var now=Date.now();for(var id in st.run){var s=st.run[id];if(!s.alarm||!tb(id))continue;var l=alarmLeft(s,now);
+  if(l<=0&&!s.w0){s.w0=1;s.w5=1;save();ring(id,true);return}
+  if(l<=5*60000&&l>0&&!s.w5){s.w5=1;save();ring(id,false);return}}}
+
+function tick(){if(document.hidden)return;var now=Date.now();if(tab==='ban')tickCells();
+  if(cur&&cur.v==='run'&&st.run[cur.id]){var s=st.run[cur.id],a=document.querySelector('[data-sclk]'),b=document.querySelector('[data-sfee]');if(a)a.textContent=clock(act(s,now));if(b)b.textContent=money(timeFee(s,now).fee+itemsSum(s))}
+  checkAlarms();
+  if(st.undo&&now-st.undo.at>=10*60000){st.undo=null;save();if(tab==='ban')rBan()}}
+setInterval(tick,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){wakeOn();if(!cur)render();tick()}});
+window.__bg={st:function(){return st},bill:bill,billMins:billMins,parse:parseMoney,text:billText};
+render();wakeOn();tick();
+})();
+</script>
+</body>
+</html>
