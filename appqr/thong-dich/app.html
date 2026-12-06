@@ -72,6 +72,7 @@ select{max-width:52vw;font-weight:600}
     <button class="ic" id="flip" title="Lật nửa trên (ngồi đối diện / đứng cạnh nhau)">🔄</button>
     <button class="ic on" id="auto" title="Tự luân phiên: đọc xong tự nghe người kia">🔁</button>
     <span class="t" id="status">Chạm nút xanh để nói tiếng Việt</span>
+    <button class="ic" id="testSpk" title="Thử loa">🔈</button>
     <button class="ic" id="histBtn" title="Lịch sử">🕘</button>
   </div>
 
@@ -174,20 +175,63 @@ select{max-width:52vw;font-weight:600}
     var p = lang.toLowerCase(), base = p.split('-')[0];
     return voices.find(function (v) { return v.lang.toLowerCase().replace('_', '-') === p; }) || voices.find(function (v) { return v.lang.toLowerCase().indexOf(base) === 0; }) || null;
   }
-  function speak(text, lang) {
+  var keep = []; // giữ tham chiếu để Chrome không thu hồi câu đang đọc (lỗi mất tiếng)
+  var unlocked = false;
+  function unlock() { // chạm lần đầu: mở khoá âm thanh trên điện thoại
+    if (unlocked) return; unlocked = true;
+    try { if (synth) { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch (e) {}
+    try { var a = new Audio(); a.muted = true; a.play().catch(function () {}); } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlock, { capture: true });
+  function chunks(t) { var out = [], s = String(t); while (s.length > 180) { var i = s.lastIndexOf(' ', 180); if (i < 60) i = 180; out.push(s.slice(0, i)); s = s.slice(i).trim(); } if (s) out.push(s); return out; }
+  function speakAudio(text, lang) { // dự phòng: phát bằng tệp âm thanh, chạy qua loa ngoài
+    var parts = chunks(text), tl = lang.split('-')[0] === 'zh' ? (lang === 'zh-TW' ? 'zh-TW' : 'zh-CN') : lang.split('-')[0];
+    return parts.reduce(function (p, q) { return p.then(function () { return new Promise(function (ok) {
+      var a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(q));
+      a.volume = 1; a.onended = ok; a.onerror = ok; setTimeout(ok, 2500 + q.length * 160);
+      a.play().catch(ok);
+    }); }); }, Promise.resolve());
+  }
+  function speakApp(text, lang) { // trong app Android: dùng giọng đọc của máy qua cầu nối
     return new Promise(function (ok) {
-      if (!synth || !text) return ok();
-      try { synth.cancel(); } catch (e) {}
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = lang; var v = voiceFor(lang); if (v) u.voice = v;
-      u.rate = 0.95; u.volume = 1;
-      var done = false; var fin = function () { if (!done) { done = true; ok(); } };
-      u.onend = fin; u.onerror = fin;
-      setTimeout(fin, 1500 + text.length * 140);
-      try { synth.speak(u); } catch (e) { fin(); }
-      if (!v && voices.length) toast('Máy chưa có giọng đọc ' + lang + ' – vào Cài đặt > Chuyển văn bản thành giọng nói để tải thêm', 3500);
+      try { window.NTApp.speakLang(text, lang); } catch (e) { return ok(); }
+      var t0 = Date.now(), started = false;
+      var iv = setInterval(function () { var sp = false; try { sp = window.NTApp.isSpeaking(); } catch (e) {} if (sp) started = true; if ((started && !sp) || Date.now() - t0 > 3000 + text.length * 160 || (!started && Date.now() - t0 > 2500)) { clearInterval(iv); ok(); } }, 250);
     });
   }
+  function speakSynth(text, lang) { // trình duyệt: Web Speech; trả false nếu không phát được
+    return new Promise(function (ok) {
+      if (!synth) return ok(false);
+      if (!voices.length) loadVoices();
+      try { synth.cancel(); } catch (e) {}
+      setTimeout(function () {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = lang; var v = voiceFor(lang); if (v) u.voice = v;
+        u.rate = 0.95; u.volume = 1; u.pitch = 1;
+        keep.push(u); if (keep.length > 5) keep.shift();
+        var started = false, done = false;
+        var fin = function (r) { if (!done) { done = true; clearInterval(ka); ok(r); } };
+        u.onstart = function () { started = true; };
+        u.onend = function () { fin(true); };
+        u.onerror = function (e) { fin(started && e.error === 'interrupted'); };
+        // Chrome hay "ngủ" giữa chừng: đánh thức định kỳ
+        var ka = setInterval(function () { try { if (synth.paused) synth.resume(); } catch (e) {} }, 4000);
+        try { synth.speak(u); synth.resume(); } catch (e) { return fin(false); }
+        setTimeout(function () { if (!started && !synth.speaking) fin(false); }, 1600);
+        setTimeout(function () { fin(true); }, 4000 + text.length * 160);
+      }, 120);
+    });
+  }
+  function speak(text, lang) {
+    if (!text) return Promise.resolve();
+    if (window.NTApp && window.NTApp.speakLang) return speakApp(text, lang);
+    var hasVoice = !!voiceFor(lang);
+    if (synth && (hasVoice || !voices.length)) {
+      return speakSynth(text, lang).then(function (ok) { if (!ok) return speakAudio(text, lang); });
+    }
+    return speakAudio(text, lang);
+  }
+  $('testSpk') && ($('testSpk').onclick = function () { speak('Xin chào, loa đang hoạt động tốt.', VI).then(function () { return speak('Hello, the speaker works.', 'en-US'); }); });
 
   // ----- nghe -----
   function listen(side) {
