@@ -7,7 +7,7 @@ import sys,os,json,re,random,string,argparse
 ap=argparse.ArgumentParser();ap.add_argument('slug');ap.add_argument('--patch');ap.add_argument('--finish');ap.add_argument('--wait',type=float,default=40);ap.add_argument('--play',help='js chạy lặp mỗi 150ms khi đang chơi (bot)')
 a=ap.parse_args();slug=a.slug
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));d=os.path.join(ROOT,slug)
-h=open(os.path.join(d,'app.html'),encoding='utf-8').read();S='https://nhomtoan.com'
+h=open(os.path.join(d,'app.html'),encoding='utf-8').read();S='https://1cham.net'
 if a.patch:
     for o,n in json.load(open(a.patch,encoding='utf-8')):
         assert o in h,'patch không khớp: '+o[:80];h=h.replace(o,n)
@@ -40,7 +40,7 @@ def chk(c,t):
 with sync_playwright() as p:
     br=p.chromium.launch();errs=[]
     def mk():
-        c=br.new_context(viewport={'width':390,'height':844});c.route('**/*',lambda r:handle(r) if ('nhomtoan.com' in r.request.url) else (r.fulfill(status=200,body='') if 'fonts.g' in r.request.url else r.continue_()))
+        c=br.new_context(viewport={'width':390,'height':844});c.route('**/*',lambda r:handle(r) if ('1cham.net' in r.request.url) else (r.fulfill(status=200,body='') if 'fonts.g' in r.request.url else r.continue_()))
         pg=c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda dl:dl.accept());return pg
     A=mk();A.goto(URL);A.wait_for_timeout(900)
     chk(A.evaluate("typeof AQRoom")=='object','có AQRoom')

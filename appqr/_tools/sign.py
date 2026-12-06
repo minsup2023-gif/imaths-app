@@ -9,7 +9,7 @@ from cryptography.x509.oid import NameOID
 
 def make_key(kp, cp, cn):
     k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    n = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn), x509.NameAttribute(NameOID.ORGANIZATION_NAME, 'nhomtoan.com'), x509.NameAttribute(NameOID.COUNTRY_NAME, 'VN')])
+    n = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn), x509.NameAttribute(NameOID.ORGANIZATION_NAME, '1Cham.net'), x509.NameAttribute(NameOID.COUNTRY_NAME, 'VN')])
     now = datetime.datetime(2026, 11, 30)
     c = (x509.CertificateBuilder().subject_name(n).issuer_name(n).public_key(k.public_key()).serial_number(x509.random_serial_number())
          .not_valid_before(now).not_valid_after(now + datetime.timedelta(days=365 * 40)).sign(k, hashes.SHA256()))
@@ -42,12 +42,12 @@ def write_aligned(entries, out):
 
 def v1_entries(entries, key, cert):
     files = [(n, d) for n, d, c in entries if not n.startswith('META-INF/')]
-    mf = 'Manifest-Version: 1.0\r\nCreated-By: nhomtoan.com\r\n\r\n'
+    mf = 'Manifest-Version: 1.0\r\nCreated-By: 1Cham.net\r\n\r\n'
     sections = []
     for n, d in files:
         s = f'Name: {n}\r\nSHA-256-Digest: {base64.b64encode(hashlib.sha256(d).digest()).decode()}\r\n\r\n'
         sections.append((n, s)); mf += s
-    sf = 'Signature-Version: 1.0\r\nCreated-By: nhomtoan.com\r\nX-Android-APK-Signed: 2\r\n'
+    sf = 'Signature-Version: 1.0\r\nCreated-By: 1Cham.net\r\nX-Android-APK-Signed: 2\r\n'
     sf += f'SHA-256-Digest-Manifest: {base64.b64encode(hashlib.sha256(mf.encode()).digest()).decode()}\r\n\r\n'
     for n, s in sections:
         sf += f'Name: {n}\r\nSHA-256-Digest: {base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()}\r\n\r\n'

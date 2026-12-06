@@ -11,7 +11,7 @@ import sys, os, json, hashlib, re, subprocess, glob, shutil, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, '_tools')
-SITE = 'https://nhomtoan.com'
+SITE = 'https://1cham.net'
 CATS = {'giai-tri', 'ket-noi', 'hoc-tap', 'tien-ich'}
 SLUG = re.compile(r'^[a-z0-9-]{2,40}$')
 APKT = '/tmp/apkt/apktool.jar'

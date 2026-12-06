@@ -1,6 +1,6 @@
-# Kho App QR – nhomtoan.com/appQR
+# Kho App QR – 1Cham.net/appQR
 
-Thư mục này là **nguồn app** của trang <https://nhomtoan.com/appQR>. Website (plugin App QR ≥ 1.3.0) tự đọc `index.json`
+Thư mục này là **nguồn app** của trang <https://1Cham.net/appQR>. Website (plugin App QR ≥ 1.3.0) tự đọc `index.json`
 mỗi giờ và kéo app mới / app có phiên bản mới về. Không cần ai tải lên tay.
 
 ```
