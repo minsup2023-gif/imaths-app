@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Thông Dịch 1 Chạm – nói chuyện với người nước ngoài</title>
+<meta name="description" content="Chạm một lần, nói tiếng Việt – điện thoại đọc to bằng tiếng nước ngoài qua loa, và ngược lại. Miễn phí, không cần cài đặt.">
+<meta name="theme-color" content="#0e7490">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1220;color:#e2e8f0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column}
+.half{flex:1;display:flex;flex-direction:column;padding:12px 14px;gap:10px;min-height:0;position:relative}
+.them{background:linear-gradient(180deg,#1e293b,#0f172a)}
+.me{background:linear-gradient(0deg,#083344,#0b1220)}
+.app.face .them{transform:rotate(180deg)}
+.bar{display:flex;align-items:center;gap:8px}
+.bar .who{font-weight:700;font-size:15px;opacity:.85;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,.chip,.ic{font:inherit;border:0;border-radius:12px;background:#1e293b;color:#e2e8f0;padding:8px 10px}
+select{max-width:52vw;font-weight:600}
+.ic{width:42px;height:42px;padding:0;font-size:20px;display:grid;place-items:center}
+.ic.on{background:#0e7490}
+.text{flex:1;min-height:0;overflow:auto;border-radius:16px;background:rgba(255,255,255,.04);padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.big{font-size:clamp(22px,6.2vw,34px);line-height:1.3;font-weight:650;color:#fff;word-wrap:break-word}
+.small{font-size:15px;opacity:.65;margin-bottom:6px;word-wrap:break-word}
+.hint{font-size:16px;opacity:.55;text-align:center;margin:auto 0}
+.mic{border:0;border-radius:999px;height:86px;font-size:24px;font-weight:800;color:#0b1220;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .1s}
+.mic:active{transform:scale(.97)}
+.mic .dot{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center;font-size:22px}
+.them .mic{background:#facc15}
+.me .mic{background:#22d3ee}
+.mic.rec{animation:pulse 1s infinite;background:#f43f5e!important;color:#fff}
+.mic.busy{opacity:.7}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.6)}70%{box-shadow:0 0 0 22px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+.mid{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#020617;border-top:1px solid #1e293b;border-bottom:1px solid #1e293b}
+.mid .t{flex:1;font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:7px 11px;font-size:14px;background:#164e63}
+.type{display:flex;gap:6px}
+.type input{flex:1;min-width:0;font:inherit;font-size:16px;border:0;border-radius:12px;background:#1e293b;color:#fff;padding:10px 12px}
+.type button{border:0;border-radius:12px;background:#0e7490;color:#fff;font-weight:700;padding:0 14px;font-size:16px}
+.sheet{position:fixed;inset:0;background:rgba(2,6,23,.92);display:none;flex-direction:column;padding:18px;gap:12px;z-index:9;overflow:auto}
+.sheet.on{display:flex}
+.sheet h2{margin:0;font-size:20px}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hist div{background:#1e293b;border-radius:12px;padding:10px 12px}
+.hist b{display:block;font-size:17px;color:#fff;margin-top:3px}
+.hist small{opacity:.6}
+.close{align-self:flex-start;border:0;border-radius:12px;background:#334155;color:#fff;padding:10px 16px;font-weight:700;font-size:16px}
+.warn{background:#7c2d12;color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.warn.on{display:block}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0f172a;border:1px solid #334155;padding:12px 18px;border-radius:14px;font-size:15px;display:none;z-index:10;max-width:86vw;text-align:center}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="app face" id="app">
+  <!-- NGƯỜI NƯỚC NGOÀI (xoay ngược để ngồi đối diện) -->
+  <section class="half them">
+    <div class="bar">
+      <select id="lang" aria-label="Ngôn ngữ người nước ngoài"></select>
+      <span class="who" id="themWho"></span>
+      <button class="ic" id="replayThem" title="Đọc lại">🔊</button>
+    </div>
+    <div class="text" id="themText"><div class="hint" id="themHint"></div></div>
+    <button class="mic" id="micThem"><span class="dot">🎙</span><span id="micThemL">Speak</span></button>
+  </section>
+
+  <div class="mid">
+    <button class="ic" id="flip" title="Lật nửa trên (ngồi đối diện / đứng cạnh nhau)">🔄</button>
+    <button class="ic on" id="auto" title="Tự luân phiên: đọc xong tự nghe người kia">🔁</button>
+    <span class="t" id="status">Chạm nút xanh để nói tiếng Việt</span>
+    <button class="ic" id="histBtn" title="Lịch sử">🕘</button>
+  </div>
+
+  <!-- MÌNH (tiếng Việt) -->
+  <section class="half me">
+    <div class="warn" id="warn"></div>
+    <div class="text" id="meText"><div class="hint">Chạm nút bên dưới, nói tiếng Việt.<br>Điện thoại sẽ đọc to bằng tiếng nước ngoài qua loa.</div></div>
+    <div class="chips" id="chips"></div>
+    <div class="type"><input id="typeIn" placeholder="…hoặc gõ tiếng Việt" enterkeyhint="send"><button id="typeGo">Dịch</button></div>
+    <button class="mic" id="micMe"><span class="dot">🎙</span><span>Chạm để nói tiếng Việt</span></button>
+  </section>
+</div>
+
+<div class="sheet" id="sheet">
+  <button class="close" id="sheetClose">✕ Đóng</button>
+  <h2>🕘 Lịch sử hội thoại</h2>
+  <div class="hist" id="hist"></div>
+  <button class="close" id="histClear" style="background:#7f1d1d">Xoá lịch sử</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // ngôn ngữ: mã nhận giọng nói/đọc (BCP-47), mã dịch, tên, câu nút, câu gợi ý
+  var LANGS = [
+    ['en-US', 'en', '🇬🇧 English', 'Tap & speak English', 'Tap the yellow button and speak. I will read it aloud in Vietnamese.'],
+    ['zh-CN', 'zh-CN', '🇨🇳 中文', '点按说中文', '点黄色按钮说话，手机会用越南语读出来。'],
+    ['ko-KR', 'ko', '🇰🇷 한국어', '눌러서 한국어로 말하기', '노란 버튼을 누르고 말하세요. 베트남어로 읽어 드립니다.'],
+    ['ja-JP', 'ja', '🇯🇵 日本語', 'タップして日本語で話す', '黄色いボタンを押して話してください。ベトナム語で読み上げます。'],
+    ['fr-FR', 'fr', '🇫🇷 Français', 'Touchez et parlez', 'Touchez le bouton jaune et parlez. Je le lirai en vietnamien.'],
+    ['de-DE', 'de', '🇩🇪 Deutsch', 'Tippen & sprechen', 'Gelben Knopf tippen und sprechen. Ich lese es auf Vietnamesisch vor.'],
+    ['ru-RU', 'ru', '🇷🇺 Русский', 'Нажмите и говорите', 'Нажмите жёлтую кнопку и говорите. Я прочитаю по-вьетнамски.'],
+    ['es-ES', 'es', '🇪🇸 Español', 'Toca y habla', 'Toca el botón amarillo y habla. Lo leeré en vietnamita.'],
+    ['th-TH', 'th', '🇹🇭 ไทย', 'แตะแล้วพูด', 'แตะปุ่มสีเหลืองแล้วพูด ฉันจะอ่านเป็นภาษาเวียดนาม'],
+    ['id-ID', 'id', '🇮🇩 Bahasa Indonesia', 'Ketuk & bicara', 'Ketuk tombol kuning lalu bicara. Saya bacakan dalam bahasa Vietnam.'],
+    ['ms-MY', 'ms', '🇲🇾 Bahasa Melayu', 'Ketik & bercakap', 'Ketik butang kuning dan bercakap.'],
+    ['hi-IN', 'hi', '🇮🇳 हिन्दी', 'टैप करें और बोलें', 'पीला बटन दबाकर बोलें।'],
+    ['it-IT', 'it', '🇮🇹 Italiano', 'Tocca e parla', 'Tocca il pulsante giallo e parla.'],
+    ['pt-BR', 'pt', '🇧🇷 Português', 'Toque e fale', 'Toque no botão amarelo e fale.'],
+    ['zh-TW', 'zh-TW', '🇹🇼 繁體中文', '點按說中文', '點黃色按鈕說話。'],
+    ['lo-LA', 'lo', '🇱🇦 ລາວ', 'ແຕະແລ້ວເວົ້າ', 'ແຕະປຸ່ມສີເຫຼືອງແລ້ວເວົ້າ'],
+    ['km-KH', 'km', '🇰🇭 ខ្មែរ', 'ចុចហើយនិយាយ', 'ចុចប៊ូតុងពណ៌លឿងហើយនិយាយ'],
+    ['ar-SA', 'ar', '🇸🇦 العربية', 'اضغط وتكلم', 'اضغط الزر الأصفر وتكلم.']
+  ];
+  var VI = 'vi-VN';
+  var PHRASES = ['Xin chào, tôi có thể giúp gì cho bạn?', 'Cái này giá bao nhiêu?', 'Bạn đi đâu?', 'Xin lỗi, bạn nói chậm lại được không?', 'Cảm ơn bạn rất nhiều!', 'Nhà vệ sinh ở đâu?', 'Bạn muốn ăn gì?', 'Tôi sẽ chỉ đường cho bạn', 'Bạn từ nước nào đến?', 'Chúc bạn một ngày vui vẻ!'];
+  var $ = function (id) { return document.getElementById(id); };
+  var store = { get: function (k, d) { try { var v = localStorage.getItem('td.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('td.' + k, JSON.stringify(v)); } catch (e) {} } };
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var synth = window.speechSynthesis;
+  var cur = store.get('lang', 'en-US');
+  var autoOn = store.get('auto', true);
+  var hist = store.get('hist', []);
+  var rec = null, listening = null, lastThem = '', lastMe = '';
+
+  function L() { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === cur) return LANGS[i]; return LANGS[0]; }
+  function status(t) { $('status').textContent = t; }
+  function toast(t, ms) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, ms || 2200); }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  // ----- giao diện ngôn ngữ -----
+  LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[2]; $('lang').appendChild(o); });
+  function applyLang() {
+    var l = L(); $('lang').value = cur;
+    $('micThemL').textContent = l[3];
+    $('themHint').textContent = l[4];
+    $('themWho').textContent = '';
+    store.set('lang', cur);
+  }
+  $('lang').onchange = function () { cur = this.value; applyLang(); };
+  PHRASES.forEach(function (p) { var b = document.createElement('button'); b.className = 'chip'; b.textContent = p; b.onclick = function () { go('me', p); }; $('chips').appendChild(b); });
+  $('auto').classList.toggle('on', autoOn);
+  $('auto').onclick = function () { autoOn = !autoOn; store.set('auto', autoOn); this.classList.toggle('on', autoOn); toast(autoOn ? '🔁 Tự luân phiên: BẬT – đọc xong tự nghe người kia' : 'Tự luân phiên: TẮT'); };
+  if (store.get('face', true) === false) $('app').classList.remove('face');
+  $('flip').onclick = function () { var f = $('app').classList.toggle('face'); store.set('face', f); toast(f ? 'Nửa trên lật ngược – đặt điện thoại giữa hai người' : 'Hai bên cùng chiều – đứng cạnh nhau'); };
+
+  if (!SR) { var w = $('warn'); w.innerHTML = '⚠ Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng <b>Google Chrome</b> (Android) hoặc <b>Safari</b> (iPhone). Vẫn gõ chữ để dịch được.'; w.classList.add('on'); }
+
+  // ----- dịch -----
+  var cache = {};
+  function translate(text, from, to) {
+    var key = from + '|' + to + '|' + text;
+    if (cache[key]) return Promise.resolve(cache[key]);
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(from + '|' + to);
+    return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var t = j && j.responseData && j.responseData.translatedText;
+      if (!t || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID/i.test(t)) throw new Error((j && j.responseDetails) || 'Không dịch được');
+      // chọn bản dịch tốt hơn trong bộ nhớ dịch nếu bản máy quá ngắn
+      t = t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      cache[key] = t; return t;
+    });
+  }
+
+  // ----- đọc to -----
+  var voices = [];
+  function loadVoices() { voices = synth ? synth.getVoices() : []; }
+  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+  function voiceFor(lang) {
+    var p = lang.toLowerCase(), base = p.split('-')[0];
+    return voices.find(function (v) { return v.lang.toLowerCase().replace('_', '-') === p; }) || voices.find(function (v) { return v.lang.toLowerCase().indexOf(base) === 0; }) || null;
+  }
+  function speak(text, lang) {
+    return new Promise(function (ok) {
+      if (!synth || !text) return ok();
+      try { synth.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang; var v = voiceFor(lang); if (v) u.voice = v;
+      u.rate = 0.95; u.volume = 1;
+      var done = false; var fin = function () { if (!done) { done = true; ok(); } };
+      u.onend = fin; u.onerror = fin;
+      setTimeout(fin, 1500 + text.length * 140);
+      try { synth.speak(u); } catch (e) { fin(); }
+      if (!v && voices.length) toast('Máy chưa có giọng đọc ' + lang + ' – vào Cài đặt > Chuyển văn bản thành giọng nói để tải thêm', 3500);
+    });
+  }
+
+  // ----- nghe -----
+  function listen(side) {
+    if (!SR) { toast('Hãy mở bằng Chrome để nói. Hoặc gõ chữ bên dưới.'); return; }
+    if (listening) { try { rec.stop(); } catch (e) {} return; }
+    try { synth && synth.cancel(); } catch (e) {}
+    var lang = side === 'me' ? VI : cur;
+    rec = new SR(); rec.lang = lang; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    var btn = side === 'me' ? $('micMe') : $('micThem'), box = side === 'me' ? $('meText') : $('themText');
+    var final = '', inter = '';
+    listening = side; btn.classList.add('rec');
+    status(side === 'me' ? '🎙 Đang nghe tiếng Việt… nói xong tự dừng' : '🎙 Đang nghe ' + L()[2] + '…');
+    rec.onresult = function (e) {
+      inter = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) { var r = e.results[i]; if (r.isFinal) final += r[0].transcript; else inter += r[0].transcript; }
+      box.innerHTML = '<div class="big">' + esc(final + inter) + '</div>';
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Cần cho phép dùng micro: bấm biểu tượng 🔒 trên thanh địa chỉ → Micro → Cho phép', 4000);
+      else if (e.error === 'no-speech') status('Chưa nghe thấy gì – chạm để nói lại');
+      else if (e.error === 'language-not-supported') toast('Máy chưa nhận được giọng ' + lang + ' – thử ngôn ngữ khác hoặc gõ chữ', 3500);
+    };
+    rec.onend = function () {
+      btn.classList.remove('rec'); listening = null;
+      var t = (final || inter).trim();
+      if (t) go(side, t); else if ($('status').textContent.indexOf('Đang nghe') >= 0) status('Chạm nút để nói');
+    };
+    try { rec.start(); } catch (e) { btn.classList.remove('rec'); listening = null; }
+  }
+
+  // ----- một lượt: nói -> dịch -> hiện to hai phía -> đọc to -> (tự nghe người kia) -----
+  var busy = false;
+  function go(side, text) {
+    if (busy) return; busy = true;
+    var l = L(), from = side === 'me' ? 'vi' : l[1], to = side === 'me' ? l[1] : 'vi';
+    var srcBox = side === 'me' ? $('meText') : $('themText'), dstBox = side === 'me' ? $('themText') : $('meText');
+    srcBox.innerHTML = '<div class="big" style="opacity:.75">' + esc(text) + '</div>';
+    dstBox.innerHTML = '<div class="small">…</div>';
+    status('⏳ Đang dịch…');
+    translate(text, from, to).then(function (tr) {
+      srcBox.innerHTML = '<div class="small">' + (side === 'me' ? 'Bạn nói' : l[2]) + '</div><div class="big" style="opacity:.8">' + esc(text) + '</div>';
+      dstBox.innerHTML = '<div class="small">' + esc(text) + '</div><div class="big">' + esc(tr) + '</div>';
+      if (side === 'me') lastThem = tr; else lastMe = tr;
+      hist.unshift({ s: side, a: text, b: tr, l: cur, t: Date.now() }); hist = hist.slice(0, 200); store.set('hist', hist);
+      status('🔊 Đang đọc to…');
+      return speak(tr, side === 'me' ? l[0] : VI).then(function () {
+        busy = false;
+        status(side === 'me' ? 'Chạm nút vàng để người kia nói' : 'Chạm nút xanh để trả lời');
+        if (autoOn && SR) setTimeout(function () { if (!listening && !busy) listen(side === 'me' ? 'them' : 'me'); }, 350);
+      });
+    }).catch(function (err) {
+      busy = false;
+      dstBox.innerHTML = '<div class="small">⚠ Không dịch được – kiểm tra mạng rồi chạm nói lại.</div>';
+      status('Lỗi dịch: ' + (err && err.message ? err.message : 'mất mạng'));
+    });
+  }
+
+  $('micMe').onclick = function () { if (listening === 'me') { try { rec.stop(); } catch (e) {} } else { if (listening) try { rec.abort(); } catch (e) {} listening = null; listen('me'); } };
+  $('micThem').onclick = function () { if (listening === 'them') { try { rec.stop(); } catch (e) {} } else { if (listening) try { rec.abort(); } catch (e) {} listening = null; listen('them'); } };
+  $('replayThem').onclick = function () { if (lastThem) speak(lastThem, L()[0]); };
+  $('typeGo').onclick = function () { var v = $('typeIn').value.trim(); if (v) { $('typeIn').value = ''; $('typeIn').blur(); go('me', v); } };
+  $('typeIn').onkeydown = function (e) { if (e.key === 'Enter') $('typeGo').onclick(); };
+
+  // ----- lịch sử -----
+  function name(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i][2]; return code; }
+  $('histBtn').onclick = function () {
+    $('hist').innerHTML = hist.length ? hist.map(function (h, i) { var d = new Date(h.t); return '<div data-i="' + i + '"><small>' + (h.s === 'me' ? '🇻🇳 Bạn' : name(h.l)) + ' · ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + d.toLocaleDateString('vi-VN') + '</small>' + esc(h.a) + '<b>' + esc(h.b) + '</b></div>'; }).join('') : '<p style="opacity:.6">Chưa có hội thoại nào.</p>';
+    $('sheet').classList.add('on');
+  };
+  $('hist').onclick = function (e) { var d = e.target.closest('[data-i]'); if (!d) return; var h = hist[+d.dataset.i]; speak(h.b, h.s === 'me' ? h.l : VI); };
+  $('sheetClose').onclick = function () { $('sheet').classList.remove('on'); };
+  $('histClear').onclick = function () { hist = []; store.set('hist', hist); $('hist').innerHTML = '<p style="opacity:.6">Đã xoá.</p>'; };
+
+  // giữ màn hình sáng khi đang nói chuyện
+  var lock = null;
+  function wake() { if ('wakeLock' in navigator && !lock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () {}); }
+  document.addEventListener('click', wake, { once: false });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { lock = null; wake(); } });
+
+  applyLang();
+})();
+</script>
+<!--FOOT-->
+<!--AQ_AD-->
+</body>
+</html>
