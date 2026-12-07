@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đặt Tính Rồi Tính</title>
+<meta name="theme-color" content="#2f6fdb">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2f6fdb;--p2:#5b8ff0;--ink:#172a4a;--mute:#5a6a85;--bg:#eef4ff;--line:#d3e0f7;--card:#fff;--ok:#1f9d55;--bad:#e03131;--hl:#fff1a8;--res:#d6336c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:520px;margin:0 auto;padding:0 12px 10px}
+header{display:flex;align-items:center;gap:10px;padding:12px 2px 8px}
+header .lg{width:42px;height:42px;border-radius:13px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;box-shadow:0 3px 0 #1d4fa8}
+header h1{margin:0;font-size:21px;line-height:1.1}
+header p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+header a{margin-left:auto;font-size:12.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#dbe7fb;border-radius:16px;padding:5px;margin-bottom:10px;position:sticky;top:0;z-index:5}
+.tabs button{border:0;background:transparent;border-radius:12px;padding:10px 4px;font-weight:700;font-size:15px;color:var(--mute)}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 2px 0 #c2d4f2}
+.card{background:var(--card);border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 2px 0 var(--line)}
+.lbl{font-size:13.5px;font-weight:700;color:var(--mute);margin:2px 0 4px;display:block}
+input.t{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:22px;font-weight:700;background:#fbfdff;outline:none;min-height:52px;text-align:center}
+input.t:focus{border-color:var(--p2)}
+.row{display:flex;gap:8px;align-items:center}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.ops button{border:2px solid var(--line);background:#fff;border-radius:14px;font-size:26px;font-weight:800;padding:6px 0;min-height:52px}
+.ops button.on{background:var(--p);border-color:var(--p);color:#fff}
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:800;font-size:16px;background:var(--p);color:#fff;min-height:50px;box-shadow:0 3px 0 #1d4fa8}
+.btn.w{width:100%}
+.btn.g{background:#fff;color:var(--p);border:2px solid var(--line);box-shadow:none}
+.btn.ok{background:var(--ok);box-shadow:0 3px 0 #13703b}
+.btn:disabled{opacity:.45}
+.err{color:var(--bad);font-weight:700;font-size:14.5px;margin-top:6px;min-height:0}
+.hint{font-size:13px;color:var(--mute)}
+/* lưới đặt tính */
+.board{background:#fffef7;border-radius:18px;padding:14px 6px;margin:6px 0 8px;border:2px solid #efe6c4;background-image:linear-gradient(#f3ecd2 1px,transparent 1px);background-size:100% var(--ch,44px);overflow:hidden}
+.grid{display:grid;justify-content:center;margin:0 auto;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.cell{display:flex;align-items:center;justify-content:center;font-weight:800;position:relative;border-radius:6px;transition:background .2s}
+.cell.dig{color:var(--ink)}
+.cell.res{color:var(--res)}
+.cell.sg{color:var(--mute);font-weight:700;transform:translateY(50%)}
+.cell.ul{border-bottom:3px solid var(--ink);border-radius:0}
+.cell.vb{border-left:3px solid var(--ink);border-radius:0}
+.cell.dv{color:var(--p)}
+.cell.q{color:var(--res)}
+.cell.mini{align-self:start;justify-self:end;font-size:.45em!important;color:var(--bad);width:auto!important;height:auto!important;line-height:1;margin:1px 1px 0 0;background:#ffe3e3;padding:1px 3px;border-radius:5px}
+.cell.mini.b{align-self:end;margin:0 1px 1px 0}
+.cell.hl{background:var(--hl)}
+.cell.hid{visibility:hidden}
+.cell.box{border:2.5px dashed #9fb6dd;background:#f6f9ff;color:var(--res);border-radius:8px;margin:2px}
+.cell.box.sel{border:3px solid var(--p);background:#fff;box-shadow:0 0 0 3px #cfe0ff}
+.cell.box.wr{border-color:var(--bad);background:#fff0f0;color:var(--bad)}
+.cell.box.rt{border-color:var(--ok);border-style:solid;background:#ebfbee;color:var(--ok)}
+.say{background:#f2f7ff;border-radius:16px;padding:12px;font-size:18px;line-height:1.45;font-weight:600;min-height:80px;border:2px solid var(--line)}
+.say b{color:var(--res)}
+.stepn{font-size:12.5px;color:var(--mute);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px;margin-top:8px}
+.ctrl2{display:flex;gap:6px;margin-top:6px}
+.ctrl2 button{flex:1}
+.verdict{border-radius:14px;padding:10px 12px;font-weight:700;margin-top:8px;font-size:16px}
+.verdict.y{background:#ebfbee;color:#137a3e}
+.verdict.n{background:#fff0f0;color:#b02525}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-weight:700;font-size:14.5px}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px;text-align:left;min-height:70px}
+.lv button.on{border-color:var(--p);background:#eef4ff}
+.lv b{display:block;font-size:17px}
+.lv small{color:var(--mute);font-size:12.5px;line-height:1.3;display:block}
+.dots{display:flex;gap:5px;justify-content:center;margin:4px 0 8px;flex-wrap:wrap}
+.dots i{width:22px;height:8px;border-radius:5px;background:#d7e2f5}
+.dots i.ok{background:var(--ok)}.dots i.no{background:#f08c8c}.dots i.cur{background:var(--p)}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.pad button{border:0;background:#fff;border-radius:14px;font-size:26px;font-weight:800;min-height:56px;box-shadow:0 3px 0 #c9d7ef}
+.pad button.x{font-size:20px;background:#fde8e8;color:#b02525;box-shadow:0 3px 0 #f1bcbc}
+.big{font-size:44px;font-weight:800;text-align:center;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:#f2f7ff;border-radius:14px;padding:8px 4px}
+.stats b{display:block;font-size:24px;color:var(--p)}
+.stats span{font-size:12px;color:var(--mute);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px}
+.cal i{aspect-ratio:1;border-radius:5px;background:#e3eaf7}
+.cal i.d{background:var(--ok)}.cal i.h{background:#9ad7ae}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mute{border:0;background:#fff;border-radius:12px;padding:6px 10px;font-size:18px;box-shadow:0 2px 0 var(--line)}
+.ad-slot{margin:14px 0 6px;min-height:10px;text-align:center}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding:6px 0 14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#172a4a;color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.remb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-weight:800;font-size:18px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="lg">÷</div>
+    <div><h1>Đặt Tính Rồi Tính</h1><p>Chỉ từng bước như cô giáo, kèm con làm toán</p></div>
+    <a href="{{HUB}}">← Thêm app</a>
+  </header>
+  <div class="tabs">
+    <button data-t="xem" class="on">👀 Xem cách tính</button>
+    <button data-t="lam">✏️ Con tự làm</button>
+    <button data-t="so">📒 Sổ</button>
+  </div>
+  <div id="view"></div>
+  <div class="ad-slot"><!--AQ_AD--></div>
+  <div class="foot">Phép tính số tự nhiên theo cách đặt tính ở tiểu học · Dữ liệu chỉ lưu trên máy của bạn · 1Cham.net</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined){var x=localStorage.getItem('dt_'+k);return x?JSON.parse(x):null}localStorage.setItem('dt_'+k,JSON.stringify(v))}catch(e){return null}}
+function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function today(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var OPS={'+':'+','-':'−','x':'×',':':':'};
+var COLN=['đơn vị','chục','trăm','nghìn','chục nghìn','trăm nghìn','triệu','chục triệu','trăm triệu','nghìn triệu'];
+var st=ls('st')||{op:'+',a:'',b:'',kid:'',lv:'3',muted:false};
+var hist=ls('hist')||[];
+var days=ls('days')||{};
+function save(){ls('st',st)}
+
+/* ===== Âm thanh ===== */
+var AC=null;
+function beep(ok){if(st.muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;var fr=ok?[660,880,1100]:[300,220];fr.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(0.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+i*.09+.22);o.connect(g);g.connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.25)})}catch(e){}}
+function speak(txt){txt=txt.replace(/<[^>]+>/g,'').replace(/×/g,' nhân ').replace(/:/g,' chia ').replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ');
+  try{if(window.NTApp&&NTApp.speakLang){NTApp.speakLang(txt,'vi-VN');return}}catch(e){}
+  try{var ss=window.speechSynthesis;if(!ss){toast('Máy chưa hỗ trợ đọc to');return}ss.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='vi-VN';u.rate=.9;var v=ss.getVoices().filter(function(x){return /vi/i.test(x.lang)})[0];if(v)u.voice=v;else toast('Máy chưa có giọng tiếng Việt');ss.speak(u)}catch(e){}}
+
+/* ===== Sinh lời giải (lưới + các bước) ===== */
+function D(s,i){return +s[s.length-1-i]} // chữ số thứ i tính từ hàng đơn vị
+function mk(){return {cells:[],steps:[{t:'',hl:[]}],W:0,H:0}}
+function cell(L,r,c,ch,cls,s){L.cells.push({r:r,c:c,ch:ch,cls:cls||'',s:s||0});if(r+1>L.H)L.H=r+1;return L.cells.length-1}
+function step(L,t,hl){L.steps.push({t:t,hl:hl||[]});return L.steps.length-1}
+function nm(n){return '<b>'+num(n)+'</b>'}
+
+function solveAdd(a,b){
+  var A=String(a),B=String(b),S=String(a+b),L=mk(),n=Math.max(A.length,B.length);
+  L.W=n+2;var col=function(p){return L.W-1-p};
+  var ia={},ib={};
+  for(var i=0;i<A.length;i++)ia[i]=cell(L,0,col(i),D(A,i),'dig');
+  for(i=0;i<B.length;i++)ib[i]=cell(L,1,col(i),D(B,i),'dig');
+  cell(L,0,0,'+','sg');
+  for(i=0;i<L.W;i++)cell(L,1,i,'',(i?'ul':'ul'));
+  L.steps[0].t='Đặt tính: viết '+nm(a)+' ở trên, '+nm(b)+' ở dưới sao cho các chữ số cùng hàng thẳng cột với nhau, viết dấu + rồi kẻ gạch ngang. Tính từ phải sang trái (từ hàng đơn vị).';
+  var c=0,cm=null;
+  for(var p=0;p<n;p++){
+    var da=p<A.length?D(A,p):null,db=p<B.length?D(B,p):null,s=(da||0)+(db||0)+c,last=p===n-1,t='Hàng '+COLN[p]+': ';
+    var hl=[];if(da!=null)hl.push(ia[p]);if(db!=null)hl.push(ib[p]);if(cm!=null)hl.push(cm);
+    if(da!=null&&db!=null){t+=da+' cộng '+db+' bằng '+(da+db);if(c)t+=', thêm '+c+' bằng '+s}
+    else{var x=da!=null?da:db;t+=c?x+' thêm '+c+' bằng '+s:'hạ '+x};
+    var k=L.steps.length;
+    if(last){t+=', viết '+nm(s)+'.';cell(L,2,col(p),s%10,'res',k);if(s>=10)cell(L,2,col(p+1),Math.floor(s/10),'res',k)}
+    else if(s>=10){t+=', viết '+nm(s%10)+', nhớ 1.';cell(L,2,col(p),s%10,'res',k);cm=cell(L,0,col(p+1),'1','mini',k)}
+    else{t+=', viết '+nm(s)+'.';cell(L,2,col(p),s,'res',k);cm=null}
+    c=s>=10?1:0;step(L,t,hl);
+  }
+  step(L,'Vậy '+nm(a)+' + '+nm(b)+' = '+nm(a+b)+'.',[]);
+  L.ans=S;return L;
+}
+function solveSub(a,b){
+  var A=String(a),B=String(b),R=String(a-b),L=mk(),n=A.length;
+  L.W=n+1;var col=function(p){return L.W-1-p};var ia={},ib={};
+  for(var i=0;i<A.length;i++)ia[i]=cell(L,0,col(i),D(A,i),'dig');
+  for(i=0;i<B.length;i++)ib[i]=cell(L,1,col(i),D(B,i),'dig');
+  cell(L,0,0,'−','sg');for(i=0;i<L.W;i++)cell(L,1,i,'','ul');
+  L.steps[0].t='Đặt tính: viết số bị trừ '+nm(a)+' ở trên, số trừ '+nm(b)+' ở dưới, các chữ số cùng hàng thẳng cột, viết dấu − rồi kẻ gạch ngang. Trừ từ phải sang trái.';
+  var c=0,cm=null;
+  for(var p=0;p<n;p++){
+    var da=D(A,p),db=p<B.length?D(B,p):null,tt=(db||0)+c,r,t='Hàng '+COLN[p]+': ',k=L.steps.length,hl=[ia[p]];
+    if(db!=null)hl.push(ib[p]);if(cm!=null)hl.push(cm);
+    if(db!=null&&c)t+=db+' thêm 1 bằng '+tt+'; ';
+    else if(db==null&&c)t+='nhớ 1: ';
+    var nc=0;
+    if(db==null&&!c){r=da;t+='hạ '+da}
+    else if(da>=tt){r=da-tt;t+=da+' trừ '+tt+' bằng '+r}
+    else{r=da+10-tt;nc=1;t+=da+' không trừ được '+tt+', lấy 1'+da+' trừ '+tt+' bằng '+r}
+    var lead=p>=R.length;
+    if(lead)t+=', số 0 ở đầu không viết.';
+    else{t+=', viết '+nm(r)+(nc?', nhớ 1.':'.');cell(L,2,col(p),r,'res',k)}
+    cm=nc&&p+1<n?cell(L,1,col(p+1),'+1','mini b',k):null;
+    c=nc;step(L,t,hl);
+  }
+  step(L,'Vậy '+nm(a)+' − '+nm(b)+' = '+nm(a-b)+'. Thử lại: '+num(a-b)+' + '+num(b)+' = '+num(a)+' ✔',[]);
+  L.ans=R;return L;
+}
+function solveMul(a,b){
+  var A=String(a),B=String(b),P=String(a*b),L=mk(),la=A.length,lb=B.length;
+  if(a===0||b===0){L.W=Math.max(la,lb)+2;for(var z=0;z<la;z++)cell(L,0,L.W-1-z,D(A,z),'dig');for(z=0;z<lb;z++)cell(L,1,L.W-1-z,D(B,z),'dig');cell(L,0,0,'×','sg');for(z=0;z<L.W;z++)cell(L,1,z,'','ul');
+    L.steps[0].t='Đặt tính: viết '+nm(a)+' ở trên, '+nm(b)+' ở dưới, kẻ gạch ngang.';cell(L,2,L.W-1,0,'res',1);step(L,'Số nào nhân với 0 cũng bằng 0, viết '+nm(0)+'.',[]);step(L,'Vậy '+nm(a)+' × '+nm(b)+' = '+nm(0)+'.',[]);L.ans='0';return L}
+  if(lb===1){
+    L.W=la+2;var col=function(p){return L.W-1-p};var ia={};
+    for(var i=0;i<la;i++)ia[i]=cell(L,0,col(i),D(A,i),'dig');
+    var ibb=cell(L,1,col(0),b,'dig');cell(L,0,0,'×','sg');for(i=0;i<L.W;i++)cell(L,1,i,'','ul');
+    L.steps[0].t='Đặt tính: viết '+nm(a)+' ở trên, '+nm(b)+' ở dưới thẳng cột hàng đơn vị, viết dấu × rồi kẻ gạch ngang. Nhân từ phải sang trái: lấy '+b+' nhân lần lượt từng chữ số của '+num(a)+'.';
+    var c=0,cm=null;
+    for(var p=0;p<la;p++){
+      var da=D(A,p),m=b*da,s=m+c,last=p===la-1,k=L.steps.length,hl=[ia[p],ibb];if(cm!=null)hl.push(cm);
+      var t=b+' nhân '+da+' bằng '+m+(c?', thêm '+c+' bằng '+s:'');
+      if(last){t+=', viết '+nm(s)+'.';var ss=String(s);for(var j=0;j<ss.length;j++)cell(L,2,col(p+j),D(ss,j),'res',k)}
+      else{t+=s>=10?', viết '+nm(s%10)+', nhớ '+Math.floor(s/10)+'.':', viết '+nm(s)+'.';cell(L,2,col(p),s%10,'res',k);cm=s>=10?cell(L,0,col(p+1),Math.floor(s/10),'mini',k):null}
+      c=Math.floor(s/10);step(L,t,hl);
+    }
+    step(L,'Vậy '+nm(a)+' × '+nm(b)+' = '+nm(a*b)+'.',[]);L.ans=P;return L;
+  }
+  L.W=Math.max(la+lb,P.length)+1;var colm=function(p){return L.W-1-p};var ja={},jb={};
+  for(i=0;i<la;i++)ja[i]=cell(L,0,colm(i),D(A,i),'dig');
+  for(i=0;i<lb;i++)jb[i]=cell(L,1,colm(i),D(B,i),'dig');
+  cell(L,0,0,'×','sg');for(i=0;i<L.W;i++)cell(L,1,i,'','ul');
+  L.steps[0].t='Đặt tính: viết '+nm(a)+' ở trên, '+nm(b)+' ở dưới, các chữ số cùng hàng thẳng cột, viết dấu × rồi kẻ gạch ngang. Lần lượt lấy từng chữ số của '+num(b)+' (từ phải sang trái) nhân với '+num(a)+' để được các tích riêng.';
+  var NTH=['thứ nhất','thứ hai','thứ ba'],rows=[],pr={};
+  for(var j=0;j<lb;j++){
+    var db=D(B,j),row=2+j,c2=0,str='';pr[j]={};
+    for(p=0;p<la;p++){
+      var da2=D(A,p),m2=db*da2,s2=m2+c2,last2=p===la-1,k2=L.steps.length,hl2=[ja[p],jb[j]];
+      var t2=(p===0?'Tích riêng '+NTH[j]+(j?' (viết lùi sang trái '+j+' cột)':'')+': ':'')+db+' nhân '+da2+' bằng '+m2+(c2?', thêm '+c2+' bằng '+s2:'');
+      if(last2){t2+=', viết '+nm(s2)+'.';var s3=String(s2);for(var q=0;q<s3.length;q++){pr[j][p+j+q]=+s3[s3.length-1-q];cell(L,row,colm(p+j+q),D(s3,q),'res',k2)}}
+      else{t2+=s2>=10?', viết '+nm(s2%10)+', nhớ '+Math.floor(s2/10)+'.':', viết '+nm(s2)+'.';pr[j][p+j]=s2%10;cell(L,row,colm(p+j),s2%10,'res',k2)}
+      c2=Math.floor(s2/10);step(L,t2,hl2);
+    }
+  }
+  var lr=2+lb-1;cell(L,2,0,'+','sg');for(i=0;i<L.W;i++)cell(L,lr,i,'','ul');
+  var fr=2+lb,mx=0;for(j=0;j<lb;j++)for(var key in pr[j])mx=Math.max(mx,+key+1);
+  var c3=0;
+  for(p=0;p<mx;p++){
+    var ds=[];for(j=0;j<lb;j++)if(pr[j][p]!=null)ds.push(pr[j][p]);
+    var s4=ds.reduce(function(x,y){return x+y},0)+c3,k3=L.steps.length,last3=p===mx-1;
+    var t3=(p===0?'Cộng các tích riêng: ':'');
+    if(ds.length===1&&!c3)t3+='hạ '+ds[0];
+    else t3+=ds.join(' + ')+(c3?' + '+c3+' (nhớ)':'')+' = '+s4;
+    if(last3){t3+=', viết '+nm(s4)+'.';var s5=String(s4);for(q=0;q<s5.length;q++)cell(L,fr,colm(p+q),D(s5,q),'res',k3)}
+    else{t3+=s4>=10?', viết '+nm(s4%10)+', nhớ '+Math.floor(s4/10)+'.':', viết '+nm(s4)+'.';cell(L,fr,colm(p),s4%10,'res',k3)}
+    c3=Math.floor(s4/10);step(L,t3,[]);
+  }
+  // bỏ số 0 thừa ở đầu kết quả (vd 0 × 25)
+  L.cells=L.cells.filter(function(x){return !(x.r===fr&&x.cls==='res'&&x.c<L.W-P.length)});
+  step(L,'Vậy '+nm(a)+' × '+nm(b)+' = '+nm(a*b)+'.',[]);L.ans=P;return L;
+}
+function solveDiv(a,b){
+  var A=String(a),Q=Math.floor(a/b),R=a%b,QS=String(Q),L=mk(),la=A.length;
+  var dc=la+1;L.W=la+1+Math.max(String(b).length,QS.length);
+  var ia=[];for(var i=0;i<la;i++)ia.push(cell(L,0,i,A[i],'dig'));
+  var BS=String(b);for(i=0;i<Math.max(BS.length,QS.length);i++){cell(L,0,dc+i,i<BS.length?BS[i]:'','dv ul'+(i===0?' vb':''));cell(L,1,dc+i,'',i===0?'vb':'')}
+  cell(L,0,la,'','');
+  L.steps[0].t='Đặt tính: viết số bị chia '+nm(a)+' bên trái, số chia '+nm(b)+' bên phải, kẻ gạch dọc ngăn hai số và gạch ngang dưới số chia. Thương viết dưới gạch ngang. Chia từ trái sang phải.';
+  var i0=0,P=+A[0];while(P<b&&i0<la-1){i0++;P=P*10+(+A[i0])}
+  var row=0,qi=0,rem;
+  var hl0=[];for(i=0;i<=i0;i++)hl0.push(ia[i]);
+  for(var e=i0;e<la;e++){
+    var q=Math.floor(P/b);rem=P-q*b;var k=L.steps.length,t='';
+    var hl=e===i0?hl0.slice():L.cells.map(function(x,ix){return x.r===row&&x.cls.indexOf('res')>=0&&x.c<=e?ix:-1}).filter(function(x){return x>=0});
+    if(e===i0&&a<b)t=num(a)+' bé hơn '+num(b)+' nên được <b>0</b>, viết 0. ';
+    else{t=(e===i0&&i0>0?'Lấy '+num(P)+' (vì '+A.slice(0,i0)+' bé hơn '+num(b)+'). ':'')+num(P)+' chia '+num(b)+' được '+nm(q)+', viết '+q+'. ';
+      if(q>0)t+=q+' nhân '+num(b)+' bằng '+num(q*b)+'; '+num(P)+' trừ '+num(q*b)+' bằng '+nm(rem)+', viết '+rem+'.';
+      else t+='(0 nhân '+num(b)+' bằng 0, còn '+num(P)+'.)';}
+    cell(L,1,dc+qi,q,'q',k);qi++;
+    if(q>0&&!(e===i0&&a<b)){row++;var rs=String(rem);for(var j=0;j<rs.length;j++)cell(L,row,e-rs.length+1+j,rs[j],'res',k)}
+    step(L,t,hl);
+    if(e<la-1){var d=+A[e+1],k2=L.steps.length;cell(L,row,e+1,d,'res',k2);if(row===0)row=0;P=rem*10+d;
+      step(L,'Hạ '+d+' xuống, được '+nm(P)+'.',[ia[e+1]])}
+  }
+  if(row===0&&a>=b){}
+  var fin='Vậy '+nm(a)+' : '+nm(b)+' = '+nm(Q)+(R?' (dư '+nm(R)+'). Thử lại: '+num(Q)+' × '+num(b)+' + '+num(R)+' = '+num(a)+' ✔':' (chia hết). Thử lại: '+num(Q)+' × '+num(b)+' = '+num(a)+' ✔');
+  if(R>=b)fin+=' ⚠';
+  step(L,fin,[]);
+  L.ans=QS;L.rem=R;return L;
+}
+// khi a<b: thương 0, phần dư = a đã nằm ở hàng 0 (chính là số bị chia)
+function solve(op,a,b){return op==='+'?solveAdd(a,b):op==='-'?solveSub(a,b):op==='x'?solveMul(a,b):solveDiv(a,b)}
+
+/* ===== Vẽ lưới ===== */
+function cw(W){var w=Math.min(innerWidth,520)-24-12-12;return Math.max(22,Math.min(46,Math.floor(w/W)))}
+function drawGrid(L,upto,extra){
+  var c=cw(L.W),H=L.H,h='';
+  var hl={};if(upto!=null&&L.steps[upto])L.steps[upto].hl.forEach(function(i){hl[i]=1});
+  L.cells.forEach(function(x,ix){
+    var cls='cell '+x.cls;if(upto!=null&&x.s>upto)cls+=' hid';if(hl[ix])cls+=' hl';
+    h+='<div class="'+cls+'" style="grid-row:'+(x.r+1)+';grid-column:'+(x.c+1)+'">'+esc(x.ch)+'</div>';
+  });
+  if(extra)h+=extra;
+  return '<div class="board" style="--ch:'+Math.round(c*1.15)+'px"><div class="grid" style="grid-template-columns:repeat('+L.W+','+c+'px);grid-auto-rows:'+Math.round(c*1.15)+'px;font-size:'+Math.round(c*.72)+'px">'+h+'</div></div>';
+}
+
+/* ===== Đọc số nhập ===== */
+function pnum(s){s=String(s||"").replace(/[.\s_]/g,"");if(!/^\d+$/.test(s))return null;s=s.replace(/^0+(?=\d)/,'');return +s}
+function validate(op,a,b){
+  if(a==null||b==null)return 'Bạn nhập hai số tự nhiên nhé (chỉ chữ số, chưa làm số thập phân có dấu phẩy).';
+  if(op===':'){if(b===0)return 'Không chia được cho 0.';if(b>999)return 'Số chia tối đa 3 chữ số.';if(a>999999999)return 'Số bị chia tối đa 9 chữ số.'}
+  else if(op==='x'){if(a>9999999)return 'Thừa số thứ nhất tối đa 7 chữ số.';if(b>999)return 'Thừa số thứ hai tối đa 3 chữ số.'}
+  else{if(a>999999999||b>999999999)return 'Mỗi số tối đa 9 chữ số.';if(op==='-'&&a<b)return 'Số bị trừ phải lớn hơn hoặc bằng số trừ (tiểu học chưa học số âm).'}
+  return '';
+}
+
+/* ===== Tab Xem cách tính ===== */
+var cur=null,curStep=0,play=null;
+function viewXem(){
+  var h='<div class="card"><div class="row"><input class="t" id="ia" inputmode="numeric" placeholder="Số thứ nhất" value="'+esc(st.a)+'"></div>'+
+  '<div class="ops">'+['+','-','x',':'].map(function(o){return '<button data-op="'+o+'" class="'+(st.op===o?'on':'')+'">'+OPS[o]+'</button>'}).join('')+'</div>'+
+  '<input class="t" id="ib" inputmode="numeric" placeholder="Số thứ hai" value="'+esc(st.b)+'">'+
+  '<label class="lbl" style="margin-top:8px">Con làm ra bao nhiêu? (không bắt buộc – để kiểm bài)</label>'+
+  '<input class="t" id="ik" inputmode="text" style="font-size:18px;min-height:46px" placeholder="vd 1234 hoặc 56 dư 3" value="'+esc(st.kid)+'">'+
+  '<div class="err" id="er"></div>'+
+  '<button class="btn w" id="go" style="margin-top:8px">Xem cách tính từng bước ▶</button></div>'+
+  '<div id="sol"></div>';
+  if(hist.length){h+='<div class="card"><span class="lbl">Phép tính gần đây</span><div class="chips">'+hist.slice(0,12).map(function(x,i){return '<button class="chip" data-h="'+i+'">'+num(x.a)+' '+OPS[x.op]+' '+num(x.b)+'</button>'}).join('')+'</div></div>'}
+  $('view').innerHTML=h;
+  [].forEach.call(document.querySelectorAll('[data-op]'),function(b){b.addEventListener('click',function(){st.op=b.getAttribute('data-op');save();[].forEach.call(document.querySelectorAll('[data-op]'),function(x){x.classList.toggle('on',x===b)})})});
+  ['ia','ib','ik'].forEach(function(id){$(id).addEventListener('input',function(){st[{ia:'a',ib:'b',ik:'kid'}[id]]=this.value;save()});$(id).addEventListener('keydown',function(e){if(e.key==='Enter')run()})});
+  $('go').addEventListener('click',run);
+  [].forEach.call(document.querySelectorAll('[data-h]'),function(b){b.addEventListener('click',function(){var x=hist[+b.getAttribute('data-h')];st.op=x.op;st.a=String(x.a);st.b=String(x.b);st.kid='';save();viewXem();run()})});
+  if(cur)showSol();
+}
+function run(){
+  var a=pnum(st.a),b=pnum(st.b),e=validate(st.op,a,b);$('er').textContent=e;if(e){cur=null;$('sol').innerHTML='';return}
+  stopPlay();cur=solve(st.op,a,b);cur.a=a;cur.b=b;cur.op=st.op;curStep=0;
+  hist=hist.filter(function(x){return !(x.a===a&&x.b===b&&x.op===st.op)});hist.unshift({a:a,b:b,op:st.op});hist=hist.slice(0,20);ls('hist',hist);
+  showSol();setTimeout(function(){var s=$('sol');if(s&&s.scrollIntoView)s.scrollIntoView({behavior:'smooth',block:'start'})},30);
+}
+function kidVerdict(){
+  var k=String(st.kid||'').trim();if(!k||!cur)return '';
+  var ns=k.replace(/\./g,'').match(/\d+/g);if(!ns)return '';
+  var kv=+ns[0],kr=ns.length>1?+ns[1]:0,ok,msg;
+  if(cur.op===':'){var Q=+cur.ans;ok=kv===Q&&kr===cur.rem;
+    msg=ok?'✅ Con làm đúng rồi! '+num(Q)+(cur.rem?' dư '+cur.rem:''):'❌ Chưa đúng. Con ra '+num(kv)+(kr?' dư '+kr:'')+', đúng là '+num(Q)+(cur.rem?' dư '+cur.rem:'')+'.'+(kv!==Q?firstWrong(String(kv),cur.ans,true):' Thương đúng, phần dư chưa đúng.')}
+  else{ok=String(kv)===cur.ans;msg=ok?'✅ Con làm đúng rồi! Kết quả '+num(kv)+'.':'❌ Chưa đúng. Con ra '+num(kv)+', đúng là '+num(+cur.ans)+'.'+firstWrong(String(kv),cur.ans,false)}
+  return '<div class="verdict '+(ok?'y':'n')+'">'+msg+'</div>';
+}
+function firstWrong(k,r,left){
+  if(left){for(var i=0;i<Math.max(k.length,r.length);i++)if(k[i]!==r[i])return ' Sai từ chữ số thứ '+(i+1)+' của thương (tính từ trái) – xem lại bước đó nhé.';return ''}
+  for(var p=0;p<Math.max(k.length,r.length);p++){var x=p<k.length?k[k.length-1-p]:'',y=p<r.length?r[r.length-1-p]:'';if(x!==y)return ' Sai từ hàng '+(COLN[p]||'cao hơn')+' – có thể quên nhớ ở cột trước. Bấm "Bước tiếp" để xem lại.'}
+  return '';
+}
+function showSol(){
+  if(!cur||!$('sol'))return;var n=cur.steps.length-1;
+  $('sol').innerHTML='<div class="card">'+drawGrid(cur,curStep)+
+  '<div class="say"><div class="stepn"><span>Bước '+curStep+'/'+n+'</span><span>'+num(cur.a)+' '+OPS[cur.op]+' '+num(cur.b)+'</span></div><div id="say">'+cur.steps[curStep].t+'</div></div>'+
+  (curStep===n?kidVerdict():'')+
+  '<div class="ctrl"><button class="btn g" id="bk"'+(curStep?'':' disabled')+'>◀ Lùi</button><button class="btn" id="nx"'+(curStep<n?'':' disabled')+'>Bước tiếp ▶</button><button class="btn g" id="al">Xem hết</button></div>'+
+  '<div class="ctrl2"><button class="btn g" id="pl">'+(play?'⏸ Dừng':'⏯ Tự chạy')+'</button><button class="btn g" id="sp">🔊 Đọc to</button><button class="btn g" id="rs">↺ Từ đầu</button></div></div>';
+  $('bk').addEventListener('click',function(){stopPlay();if(curStep>0){curStep--;showSol()}});
+  $('nx').addEventListener('click',function(){stopPlay();if(curStep<n){curStep++;showSol()}});
+  $('al').addEventListener('click',function(){stopPlay();curStep=n;showSol()});
+  $('rs').addEventListener('click',function(){stopPlay();curStep=0;showSol()});
+  $('sp').addEventListener('click',function(){speak($('say').innerHTML)});
+  $('pl').addEventListener('click',function(){if(play){stopPlay();showSol();return}if(curStep>=n)curStep=0;play=setInterval(function(){if(!cur||curStep>=cur.steps.length-1){stopPlay();showSol();return}curStep++;showSol()},2600);showSol()});
+}
+function stopPlay(){if(play){clearInterval(play);play=null}}
+
+/* ===== Tab Con tự làm ===== */
+var LV={'2':{n:'Lớp 2',d:'Cộng, trừ có nhớ trong phạm vi 1.000'},'3':{n:'Lớp 3',d:'Cộng trừ 5 chữ số, nhân và chia cho số 1 chữ số'},'4':{n:'Lớp 4',d:'Nhân với số 2 chữ số, chia cho số 2 chữ số'},'5':{n:'Nâng cao',d:'Nhân với số 3 chữ số, chia cho số 2–3 chữ số'}};
+function rng(seed){var s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function ri(R,lo,hi){return lo+Math.floor(R()*(hi-lo+1))}
+function digits(R,n){return ri(R,Math.pow(10,n-1),Math.pow(10,n)-1)}
+function genOne(R,lv,op){
+  var a,b,t=0;
+  do{t++;
+  if(op==='+'){var n=lv==='2'?ri(R,2,3):lv==='3'?ri(R,4,5):lv==='4'?ri(R,5,6):ri(R,6,7);a=digits(R,n);b=digits(R,ri(R,Math.max(2,n-1),n));if(lv==='2'&&a+b>=1000)continue}
+  else if(op==='-'){n=lv==='2'?3:lv==='3'?ri(R,4,5):lv==='4'?ri(R,5,6):ri(R,6,7);a=digits(R,n);b=digits(R,ri(R,Math.max(2,n-1),n));if(b>a){var x=a;a=b;b=x}if(a===b)continue}
+  else if(op==='x'){if(lv==='3'){a=digits(R,ri(R,3,4));b=ri(R,2,9)}else if(lv==='4'){a=digits(R,ri(R,3,4));b=digits(R,2)}else{a=digits(R,ri(R,3,4));b=digits(R,3)}}
+  else{if(lv==='3'){b=ri(R,2,9);a=digits(R,ri(R,3,4))}else if(lv==='4'){b=ri(R,12,99);a=digits(R,ri(R,3,5))}else{b=ri(R,R()<.5?12:101,R()<.5?99:999);a=digits(R,ri(R,4,6))}if(a<b)continue}
+  // ưu tiên bài có nhớ cho cộng/trừ
+  if(op==='+'||op==='-'){var A=String(a),B=String(b),cr=false;for(var p=0;p<B.length;p++){var da=D(A,p),db=D(B,p);if(op==='+'?da+db>=10:da<db)cr=true}if(!cr&&t<20)continue}
+  break}while(t<40);
+  return {op:op,a:a,b:b};
+}
+function genSet(lv,seed){var R=rng(seed),ops=lv==='2'?['+','+','+','+','+','-','-','-','-','-']:['+','+','-','-','x','x','x',':',':',':'];
+  for(var i=ops.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),x=ops[i];ops[i]=ops[j];ops[j]=x}
+  return ops.map(function(o){return genOne(R,lv,o)})}
+var P=null; // phiên luyện
+function viewLam(){
+  var d=days[today()]||{},h='<div class="card"><div class="top"><span class="lbl" style="margin:0">Chọn lớp của con</span><button class="mute" id="mu">'+(st.muted?'🔇':'🔊')+'</button></div><div class="lv">'+
+  Object.keys(LV).map(function(k){var x=d[k];return '<button data-lv="'+k+'" class="'+(st.lv===k?'on':'')+'"><b>'+LV[k].n+(x&&x.done?' ✅':'')+'</b><small>'+LV[k].d+'</small></button>'}).join('')+'</div></div>';
+  var x=d[st.lv];
+  h+='<div class="card"><div class="big" style="font-size:22px">📅 10 bài hôm nay</div><p class="hint" style="text-align:center;margin:4px 0 10px">Đề hôm nay giống nhau cho mọi bạn cùng lớp. Chuỗi ngày: <b>'+streak()+'</b> 🔥</p>'+
+  (x&&x.done?'<div class="verdict y" style="text-align:center">Hôm nay con đúng '+x.score+'/10 '+stars(x.score)+'</div><div class="ctrl2"><button class="btn g" id="again">Làm lại đề hôm nay</button><button class="btn" id="free">Luyện thêm ▶</button></div>':
+   '<button class="btn w ok" id="start">'+(P&&P.daily&&P.lv===st.lv&&P.day===today()&&P.i>0?'Làm tiếp (bài '+(P.i+1)+'/10) ▶':'Bắt đầu ▶')+'</button><button class="btn g w" id="free" style="margin-top:8px">Luyện tự do (không tính điểm ngày)</button>')+'</div>';
+  $('view').innerHTML=h;
+  $('mu').addEventListener('click',function(){st.muted=!st.muted;save();this.textContent=st.muted?'🔇':'🔊'});
+  [].forEach.call(document.querySelectorAll('[data-lv]'),function(b){b.addEventListener('click',function(){st.lv=b.getAttribute('data-lv');save();viewLam()})});
+  if($('start'))$('start').addEventListener('click',function(){if(!(P&&P.daily&&P.lv===st.lv&&P.day===today()))newSession(true);showProb()});
+  if($('again'))$('again').addEventListener('click',function(){newSession(true,true);showProb()});
+  $('free').addEventListener('click',function(){newSession(false);showProb()});
+}
+function newSession(daily,retry){
+  var day=today();
+  P={daily:daily,retry:!!retry,lv:st.lv,day:day,i:0,res:[],list:daily?genSet(st.lv,day+'|'+st.lv):genSet(st.lv,'free'+Date.now()+Math.random())};
+  ls('sess',P);loadProb();
+}
+function loadProb(){var q=P.list[P.i];P.L=solve(q.op,q.a,q.b);P.boxes=[];P.sel=0;P.tries=0;P.state='';
+  var L=P.L,ans=L.ans;
+  if(q.op===':'){P.nb=ans.length;P.vals=[];for(var i=0;i<P.nb;i++)P.vals.push('');P.vals.push('');P.sel=0}
+  else{P.nb=ans.length;P.vals=[];for(i=0;i<P.nb;i++)P.vals.push('');P.sel=P.nb-1}
+}
+function probGrid(){
+  var q=P.list[P.i],L=P.L,h='',c=cw(L.W);
+  // chỉ lấy đề (s=0, không phải kết quả), rồi thêm ô trống
+  var base={W:L.W,H:0,cells:[],steps:[{hl:[]}]};
+  var resRow=0;
+  L.cells.forEach(function(x){if(x.s===0&&x.cls.indexOf('res')<0&&x.cls.indexOf('mini')<0&&x.cls.indexOf('q')<0){if(q.op!==':'&&q.op==='x'&&x.r>1&&String(q.b).length>1)return;base.cells.push(x);base.H=Math.max(base.H,x.r+1)}});
+  var ex='';
+  if(q.op===':'){var dc=String(q.a).length+1;for(var i=0;i<P.nb;i++)ex+=boxHtml(i,1,dc+i)}
+  else{if(q.op==='x'&&String(q.b).length>1){base.cells=base.cells.filter(function(x){return x.r<=1})}
+    var rr=2,W=L.W;for(i=0;i<P.nb;i++)ex+=boxHtml(i,rr,W-P.nb+i)}
+  return drawGrid(base,null,ex);
+}
+function boxHtml(i,r,c){var cls='cell box';if(P.sel===i&&P.state!=='ok')cls+=' sel';if(P.mark)cls+=P.mark[i]?' rt':' wr';return '<div class="'+cls+'" data-bx="'+i+'" style="grid-row:'+(r+1)+';grid-column:'+(c+1)+'">'+esc(P.vals[i])+'</div>'}
+function showProb(){
+  var q=P.list[P.i],div=q.op===':';
+  var dots='';for(var i=0;i<P.list.length;i++)dots+='<i class="'+(P.res[i]===true?'ok':P.res[i]===false?'no':i===P.i?'cur':'')+'"></i>';
+  var h='<div class="card"><div class="top"><button class="btn g" id="back" style="min-height:40px;padding:6px 12px">← Thoát</button><b>'+(P.daily?'Bài '+(P.i+1)+'/10':'Luyện tự do · bài '+(P.i+1))+'</b><button class="mute" id="mu">'+(st.muted?'🔇':'🔊')+'</button></div><div class="dots">'+dots+'</div>'+
+  '<p style="text-align:center;margin:2px 0;font-size:20px;font-weight:800">'+num(q.a)+' '+OPS[q.op]+' '+num(q.b)+' = ?</p>'+
+  '<p class="hint" style="text-align:center;margin:0">'+(div?'Điền thương (từ trái sang phải) và số dư':q.op==='x'&&String(q.b).length>1?'Tính tích riêng ra giấy nháp, điền kết quả cuối':'Điền kết quả, bắt đầu từ hàng đơn vị (bên phải)')+'</p>'+
+  probGrid()+
+  (div?'<div class="remb">Số dư: <div class="cell box'+(P.sel===P.nb&&P.state!=='ok'?' sel':'')+(P.mark?(P.mark[P.nb]?' rt':' wr'):'')+'" data-bx="'+P.nb+'" style="width:52px;height:50px;font-size:28px">'+esc(P.vals[P.nb])+'</div></div>':'')+
+  '<div id="fb"></div>';
+  if(P.state==='ok'||P.state==='show')h+='<div class="ctrl2"><button class="btn g" id="how">👀 Xem cách tính</button><button class="btn ok" id="next">'+(P.daily&&P.i===9?'Xem kết quả ▶':'Bài tiếp ▶')+'</button></div>';
+  else h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9,0].map(function(n){return '<button data-k="'+n+'">'+n+'</button>'}).join('')+'</div><div class="ctrl2"><button class="btn g" id="del" style="flex:.6">⌫ Xoá</button><button class="btn ok" id="chk">Kiểm tra ✓</button></div>';
+  h+='</div>';
+  $('view').innerHTML=h;
+  if(P.state==='ok')$('fb').innerHTML='<div class="verdict y">🎉 Đúng rồi! '+(P.tries>1?'(sửa '+(P.tries-1)+' lần)':'Giỏi quá!')+'</div>';
+  if(P.state==='show')$('fb').innerHTML='<div class="verdict n">Đáp án đúng: '+num(+P.L.ans)+(div&&P.L.rem?' dư '+P.L.rem:'')+'. Bấm "Xem cách tính" để xem từng bước nhé.</div>';
+  if(P.state==='wrong')$('fb').innerHTML='<div class="verdict n">Chưa đúng ở ô màu đỏ. Con thử sửa lại nhé! (còn 1 lần)</div>';
+  $('back').addEventListener('click',function(){ls('sess',P);viewLam()});
+  $('mu').addEventListener('click',function(){st.muted=!st.muted;save();this.textContent=st.muted?'🔇':'🔊'});
+  [].forEach.call(document.querySelectorAll('[data-bx]'),function(b){b.addEventListener('click',function(){if(P.state==='ok'||P.state==='show')return;P.sel=+b.getAttribute('data-bx');showProb()})});
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.addEventListener('click',function(){key(b.getAttribute('data-k'))})});
+  if($('del'))$('del').addEventListener('click',function(){key('del')});
+  if($('chk'))$('chk').addEventListener('click',check);
+  if($('next'))$('next').addEventListener('click',nextProb);
+  if($('how'))$('how').addEventListener('click',function(){st.op=q.op;st.a=String(q.a);st.b=String(q.b);st.kid='';save();ls('sess',P);tab('xem');run();curStep=0;showSol()});
+}
+function key(k){
+  var q=P.list[P.i],div=q.op===':';P.mark=null;if(P.state==='wrong')P.state='wrong';
+  if(k==='del'){if(P.vals[P.sel]){P.vals[P.sel]=''}else{if(div){if(P.sel>0&&P.sel<P.nb)P.sel--;else if(P.sel===P.nb&&P.nb>0)P.sel=P.nb-1}else if(P.sel<P.nb-1)P.sel++;P.vals[P.sel]=''}showProb();return}
+  if(P.sel===P.nb&&div){P.vals[P.nb]=(P.vals[P.nb]+k).replace(/^0+(?=\d)/,'').slice(0,3);showProb();return}
+  P.vals[P.sel]=k;
+  if(div){if(P.sel<P.nb)P.sel++}else{if(P.sel>0)P.sel--}
+  showProb();
+}
+function check(){
+  var q=P.list[P.i],div=q.op===':',ans=P.L.ans,ok=true;P.mark=[];
+  for(var i=0;i<P.nb;i++){var m=P.vals[i]===ans[i];P.mark[i]=m;if(!m)ok=false}
+  if(div){var mr=(P.vals[P.nb]||'')===String(P.L.rem);P.mark[P.nb]=mr;if(!mr)ok=false}
+  if(P.vals.slice(0,P.nb).join('')===''){P.mark=null;toast('Con điền số vào ô trước nhé');return}
+  P.tries++;
+  if(ok){P.state='ok';if(P.res[P.i]==null)P.res[P.i]=P.tries===1;beep(true)}
+  else if(P.tries>=2){P.state='show';P.res[P.i]=false;beep(false);
+    for(i=0;i<P.nb;i++)P.vals[i]=ans[i];if(div)P.vals[P.nb]=String(P.L.rem);}
+  else{P.state='wrong';beep(false);for(i=0;i<P.nb;i++)if(!P.mark[i]){P.sel=i;break}}
+  ls('sess',P);showProb();
+}
+function nextProb(){
+  P.mark=null;
+  if(P.daily&&P.i>=9){finish();return}
+  P.i++;if(!P.daily&&P.i>=P.list.length){P.list=P.list.concat(genSet(P.lv,'free'+Date.now()))}
+  loadProb();ls('sess',P);showProb();
+}
+function finish(){
+  var sc=P.res.filter(function(x){return x===true}).length,d=days[today()]||{},old=d[P.lv];
+  if(!old||!old.done||sc>old.score)d[P.lv]={done:true,score:sc};days[today()]=d;ls('days',days);
+  var h='<div class="card" style="text-align:center"><div style="font-size:54px">'+(sc>=8?'🏆':sc>=5?'🌟':'💪')+'</div><div class="big">'+sc+'/10</div><div style="font-size:30px">'+stars(sc)+'</div>'+
+  '<p style="font-weight:700">'+(sc===10?'Tuyệt vời! Không sai bài nào.':sc>=8?'Rất giỏi! Mai làm tiếp nhé.':sc>=5?'Khá lắm! Xem lại bài sai để nhớ cách tính.':'Cố lên! Xem cách tính từng bước rồi thử lại.')+'</p>'+
+  '<p class="hint">Chuỗi ngày: <b>'+streak()+'</b> 🔥</p>'+
+  '<div class="ctrl2"><button class="btn g" id="share">📤 Khoe kết quả</button><button class="btn" id="home">Xong</button></div></div>';
+  P=null;ls('sess',null);$('view').innerHTML=h;beep(true);
+  $('home').addEventListener('click',viewLam);
+  $('share').addEventListener('click',function(){shareTxt('Hôm nay con làm đúng '+sc+'/10 bài đặt tính ('+LV[st.lv].n+') '+stars(sc)+' – chuỗi '+streak()+' ngày 🔥\nLuyện cùng: {{SELF}}')});
+}
+function stars(s){return s>=10?'⭐⭐⭐':s>=8?'⭐⭐':s>=5?'⭐':''}
+function streak(){var n=0,d=new Date();var has=function(x){var o=days[today(x)];return o&&Object.keys(o).some(function(k){return o[k].done})};
+  if(!has(d))d.setDate(d.getDate()-1);while(has(d)){n++;d.setDate(d.getDate()-1)}return n}
+function shareTxt(t){try{if(window.NTApp&&NTApp.share){NTApp.share(t);return}}catch(e){}
+  if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+  try{navigator.clipboard.writeText(t);toast('Đã chép – dán vào Zalo nhé')}catch(e){toast(t)}}
+
+/* ===== Tab Sổ ===== */
+function viewSo(){
+  var keys=Object.keys(days).sort(),tot=0,ok=0,dd=0;
+  keys.forEach(function(k){var o=days[k];var any=false;Object.keys(o).forEach(function(l){if(o[l].done){tot+=10;ok+=o[l].score;any=true}});if(any)dd++});
+  var cal='',d=new Date();d.setDate(d.getDate()-29);
+  for(var i=0;i<30;i++){var o=days[today(d)],best=-1;if(o)Object.keys(o).forEach(function(l){if(o[l].done)best=Math.max(best,o[l].score)});cal+='<i class="'+(best>=8?'d':best>=0?'h':'')+'" title="'+today(d)+'"></i>';d.setDate(d.getDate()+1)}
+  var rows=keys.slice(-14).reverse().map(function(k){var o=days[k];return '<div style="display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--line)"><span>'+k.split('-').reverse().join('/')+'</span><span>'+Object.keys(o).filter(function(l){return o[l].done}).map(function(l){return LV[l].n+': <b>'+o[l].score+'/10</b>'}).join(' · ')+'</span></div>'}).join('');
+  $('view').innerHTML='<div class="card"><div class="stats"><div><b>'+streak()+'</b><span>Chuỗi ngày 🔥</span></div><div><b>'+dd+'</b><span>Ngày đã làm</span></div><div><b>'+(tot?Math.round(ok*100/tot):0)+'%</b><span>Đúng ngay lần đầu</span></div></div>'+
+  '<span class="lbl" style="margin-top:10px">30 ngày gần đây</span><div class="cal">'+cal+'</div><p class="hint">Xanh đậm: đúng từ 8 bài · xanh nhạt: đã làm</p></div>'+
+  '<div class="card"><span class="lbl">Kết quả các ngày</span>'+(rows||'<p class="hint">Chưa có. Vào "Con tự làm" để làm 10 bài hôm nay.</p>')+'</div>'+
+  '<div class="card"><span class="lbl">Mẹo kèm con</span><p class="hint" style="font-size:14.5px;line-height:1.5">• Cho con tự làm ra giấy trước, rồi gõ phép tính vào tab "Xem cách tính" kèm kết quả của con để kiểm.<br>• Sai ở hàng nào app sẽ chỉ – thường là quên "nhớ 1".<br>• Bấm "Tự chạy" + "Đọc to" để con nghe từng bước như cô giảng.</p>'+
+  '<button class="btn g w" id="clr">Xoá phép tính gần đây</button></div>';
+  $('clr').addEventListener('click',function(){if(confirm('Xoá danh sách phép tính gần đây?')){hist=[];ls('hist',hist);toast('Đã xoá')}});
+}
+
+/* ===== Điều hướng ===== */
+var curTab='xem';
+function tab(t){curTab=t;stopPlay();[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+  if(t==='xem')viewXem();else if(t==='lam'){var s=ls('sess');if(!P&&s&&s.day===today()){P=s;loadProbKeep()}viewLam()}else viewSo()}
+function loadProbKeep(){var v=P.vals,sel=P.sel,stt=P.state,tr=P.tries;loadProb();if(v&&v.length===P.vals.length){P.vals=v;P.sel=sel;P.state=stt==='wrong'?'wrong':stt;P.tries=tr||0}}
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'))})});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(curTab==='xem'&&cur)showSol()},200)});
+window.DT={solve:solve,genSet:genSet,P:function(){return P}};
+if(st.a&&st.b&&!validate(st.op,pnum(st.a),pnum(st.b))){cur=solve(st.op,pnum(st.a),pnum(st.b));cur.a=pnum(st.a);cur.b=pnum(st.b);cur.op=st.op;curStep=cur.steps.length-1}
+else if(!st.a&&!st.b){st.a='4356';st.b='278';st.op='+'}
+tab('xem');
+})();
+</script>
+</body>
+</html>
