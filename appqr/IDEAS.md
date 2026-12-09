@@ -129,6 +129,7 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [rac-bo-dau] Rác Này Bỏ Đâu – tra 63 món rác (gõ không dấu, từ đồng nghĩa) ra nhóm thực phẩm/tái chế/còn lại/nguy hại/cồng kềnh + mẹo bỏ đúng cách (theo cách chia 3 nhóm + nguy hại, cồng kềnh; nhắc làm theo địa phương), lịch xe rác của xóm (loại rác × ngày trong tuần × giờ) đếm ngược lần thu tới, bao ve chai chạm ＋ từng món rồi ghi tiền bán (35 = 35.000 đ) cộng tháng/tổng, đố vui 10 câu chọn thùng – nội trợ, gia đình, trẻ em – 09/12/2026
 
 - [dua-don-con] Đưa Đón Con – nhóm gia đình riêng qua link (kho chung): mỗi ngày 2 lượt Đưa đi học / Đón về, ai rảnh chạm "Mình đưa/Mình đón" nhận lượt (nhả lượt, nhận thay có hỏi), xong chạm "Đã đón con" ghi giờ cho người đang đi làm yên tâm, báo đỏ khi gần giờ (90 phút) mà chưa ai nhận, lịch 7 ngày chạm ô nhận trước, ngày nghỉ học (mặc định nghỉ T7/CN, đổi được), lời dặn theo ngày, đếm lượt mỗi người trong tháng, bấm gọi – bố mẹ đi làm, ông bà, người giúp việc – 09/12/2026
+- [cuoi-len-trang] Cuội Lên Cung Trăng – trò chơi NHẢY LÊN CAO TỰ BẬT (dọc, một ngón tay kéo trái/phải, đi xuyên mép màn hình): chú Cuội cầm đèn ông sao tự bật trên mây trắng, lá đa trôi ngang, mây mỏng đạp một lần là tan; diều bay vọt, lồng đèn che chở một lần chạm mây giông (chạm là bị hất xuống), sao +10; trời đổi hoàng hôn→đêm sao, trăng to dần, 5 màn theo độ cao (mỗi 400 m), về đích Cung Trăng 2.000 m có thưởng về nhanh; thử thách ngày (seed theo ngày), phòng chơi cùng bạn bè cùng một bản đồ (điểm = độ cao + sao + thưởng) – học sinh, người trẻ, mọi lứa tuổi (giải trí) – 09/12/2026
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
 - Theo dõi vị trí/hoạt động người khác – xâm phạm riêng tư
@@ -207,3 +208,8 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Kế hoạch lì xì + đổi tiền mới theo mệnh giá (lượt 09/12 9:42) – gần phần lì xì của Heo Đất Tết; để dành gần Tết nếu có điểm khác
 - Thử thách nhóm tập luyện/đọc sách qua link (lượt 09/12 9:42) – cơ chế "mỗi người tick hằng ngày, thẻ màu, chuỗi ngày" trùng Báo Bình An + Bỏ Được Rồi
 - QR wifi cho quán (lượt 09/12 9:42) – làm một lần rồi thôi, giữ chân kém
+- Thông báo cắt điện/cắt nước theo lịch điện lực (lượt 09/12 14:42) – số liệu bên ngoài dễ sai/lỗi thời, không có nguồn ổn định
+- Đồng hồ đếm giờ giặt/phơi đồ mùa nồm (lượt 09/12 14:42) – theo mùa, cơ chế hẹn giờ ít độc đáo
+- Sổ tiêm chủng cho bé (lượt 09/12 14:42) – sát vạch thông tin y tế (lịch tiêm thay đổi), không làm
+- Nối điểm cùng màu vẽ đường không cắt nhau (lượt 09/12 14:42, game) – gần Lùa Gà Về Chuồng (vẽ đường) và gắn một game thương mại; chọn nhảy lên cao tự bật
+
