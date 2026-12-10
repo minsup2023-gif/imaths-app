@@ -139,6 +139,10 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [nam-cau-tieng-anh] Năm Câu Tiếng Anh – mỗi ngày 5 câu theo nghề (bán hàng, quán ăn, tài xế, khách sạn, nail/spa, công ty, du lịch, hằng ngày; 160 câu): nghe/nghe chậm/chạm từng chữ, nói cho máy chấm từng chữ xanh–cam, ghép chữ thành câu, ôn lại câu cũ theo khoảng ngày, chuỗi ngày – người lao động, tiểu thương, học sinh – 10/12/2026
 - [hoi-chuyen-ong-ba] Hỏi Chuyện Ông Bà – sổ chuyện đời gia đình: mỗi ngày một câu hỏi (72 câu, 8 chương cuộc đời) để hỏi ông bà/cha mẹ, ghi âm giọng kể (IndexedDB) hoặc gõ chữ, mỗi người thân một cuốn, câu hỏi riêng, xuất thành cuốn sách HTML có cả giọng nói – con cháu, người lớn tuổi – 10/12/2026
 - [o-an-quan] Ô Ăn Quan – trò chơi dân gian RẢI SỎI CHIẾN THUẬT: chạm ô rồi rải trái/phải (hoặc vuốt), ăn dân, ăn quan, luật quan non, hết sỏi thì rải lại; 12 đối thủ máy khó dần (Cu Tí → Trạng Làng), 2 người 1 máy, gợi ý, thế cờ mỗi ngày 10 lượt, phòng chơi cùng bạn bè (cùng thế cờ, tính điểm ăn được) – mọi lứa tuổi (giải trí) – 10/12/2026
+- [khoan-hay-mua] Khoan Hãy Mua – sổ chờ trước khi mua: ghi món muốn mua (tên, giá gõ 350 = 350.000, vì sao: cần/thích/giảm giá/thấy người ta có/buồn), app bắt chờ 1–30 ngày theo giá rồi hỏi lại; bỏ thì tiền vào hũ "giữ lại được" (đặt mục tiêu), mua thì 7 ngày sau hỏi đáng/tạm/hối hận; quy giá ra giờ đi làm; thống kê hay mua hớ vì lý do gì – người hay mua online, người trẻ, nội trợ – 10/12/2026
+- [du-nguoi-chua] Đủ Người Chưa – điểm danh đoàn/xe đưa đón theo chặng: dán danh sách (tách số điện thoại, chỉ giữ trên máy) hoặc gõ số người, chạm tên ai có mặt, báo còn thiếu ai + gọi/gửi Zalo, người nghỉ không đếm, nhiều người cùng điểm danh qua link (kho chung), kiểm xe lần cuối nhấn giữ 4 việc, đếm nhanh không danh sách – thầy cô, phụ xe, hướng dẫn viên, trưởng đoàn – 10/12/2026
+- [chuyen-co-be] Chuyện Có Bé – chuyện trước giờ ngủ mà bé (tên bé) và bạn thú là nhân vật chính: 14 chuyện tự viết 6 trang (bóng tối, đánh răng, ăn rau, nói thật, chia sẻ…), giữa chuyện bé chọn 1 trong 2 ngả, cuối có câu hỏi thủ thỉ, mỗi chuyện thắp 1 sao, đếm đêm liền, nền tối chữ to – ba mẹ, ông bà có con nhỏ – 10/12/2026
+- [khoanh-ruong] Khoanh Ruộng – trò chơi KHOANH VÙNG CHIẾM ĐẤT (tên, hình riêng): vuốt cho bác nông dân cắt ngang bãi cỏ, về tới ruộng thì vùng không có ngỗng thành ruộng lúa/lúa chín/vườn hoa/ao sen; ngỗng chạm vạch là mất mạng, chuột đồng chạy trên ruộng từ màn 4, bó thóc cho ngỗng ngủ, khoanh ≥12% được ×2, đủ 75% qua màn; thử thách ngày 2 phút, phòng chơi bạn bè – mọi lứa tuổi – 10/12/2026
 
 ## Đã loại (lý do)
 - Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
@@ -229,3 +233,6 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - Tính giá vốn món ăn/giá bán sau phí sàn (lượt 10/12 sáng) – hữu ích cho tiểu thương nhưng mở vài lần rồi thôi; để dành
 - Bé tập tiêu tiền (nhận tờ tiền, trả tiền, thối tiền) (lượt 10/12 sáng) – để dành; kho đã nhiều app cho bé, cần tránh vẽ giống tiền thật
 - Gộp số trượt 4 hướng (lượt 10/12 sáng, game, lần 2) – vẫn để dành; chọn Ô Ăn Quan (chiến thuật dân gian, chưa có)
+- Che thông tin trong ảnh (số điện thoại, biển số) trước khi đăng / gắn giá lên ảnh bán hàng (lượt 10/12 chiều) – hay, nhưng vỏ APK chưa có chọn ảnh và lưu ảnh nên cốt lõi dễ hỏng; để dành khi nâng cấp vỏ
+- Giấy dán tủ lạnh nhắn nhau trong nhà qua link (lượt 10/12 chiều) – gần Báo Bình An và Nhóm Ẩn Danh; chọn Đủ Người Chưa
+- Bé đánh răng 2 phút (lượt 10/12 chiều) – đã gộp thành một chuyện trong Chuyện Có Bé, khỏi để dành nữa
