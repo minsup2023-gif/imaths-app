@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Qua Cầu Khỉ</title>
+<meta name="theme-color" content="#0b7285">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0b7285;--pd:#06505e;--bg:#e3f6f5;--ink:#0d2f36;--mute:#4f7378;--ln:#bfe3e2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#aqr input{-webkit-user-select:text;user-select:text}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:500px;margin:0 auto;padding:8px 10px 0}
+.hud{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.hud .b{background:#fff;border-radius:13px;padding:5px 9px;font-weight:800;font-size:15px;white-space:nowrap;min-width:54px}
+.hud .b small{font-weight:600;color:var(--mute);font-size:11px;display:block;line-height:1.1}
+.hud .sp{flex:1}
+.hud button{border:0;background:#fff;border-radius:12px;width:42px;height:42px;font-size:17px}
+#hb{display:flex;gap:5px}
+.stage{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.22);touch-action:none;margin:0 auto}
+canvas{display:block;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.35);padding:12px}
+.ov.hide{display:none}
+.pn{background:#fff;border-radius:24px;padding:16px 15px;width:100%;max-width:330px;text-align:center;max-height:100%;overflow:auto}
+.pn h1{margin:0 0 2px;font-size:25px;color:var(--p)}.pn h2{margin:0 0 6px;font-size:22px}
+.pn p{margin:4px 0 8px;color:var(--mute);font-size:15px;line-height:1.45}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--p);color:#fff;font-size:17px;font-weight:800;padding:13px 8px;margin-top:9px;box-shadow:0 4px 0 var(--pd)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pd)}
+.btn.o{background:#d9480f;box-shadow:0 4px 0 #98320a}
+.btn.g{background:var(--bg);color:var(--pd);box-shadow:0 3px 0 var(--ln)}
+.big{font-size:40px;font-weight:800;color:var(--p);line-height:1.15}
+.rec{font-weight:800;color:#d9480f;font-size:16px}
+.howto{font-size:14px;text-align:left;background:var(--bg);border-radius:14px;padding:9px 11px;margin-top:11px;line-height:1.5}
+.ad-slot{margin:10px 0 0}
+.foot{font-size:12.5px;color:var(--mute);text-align:center;margin:8px 0 20px}.foot a{color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud"><div id="hb"></div><div class="sp"></div><button id="bSnd" aria-label="Âm thanh">🔊</button><button id="bPause" aria-label="Tạm dừng">⏸</button></div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><div class="ov" id="ov"><div class="pn" id="pn"></div></div></div>
+  <div class="ad-slot"><!--AQ_AD--></div>
+  <div class="foot"><a href="{{HUB}}">← Thêm app</a> · Kỷ lục lưu trên máy của bạn.</div>
+</div>
+<script id="aqroom">
+/* AQRoom – phòng chơi cùng bạn bè qua link (kho chung {{API}}doc). Không chat, chỉ biệt danh + điểm.
+   Dùng: AQRoom.init({app:'slug',title:'Tên game',color:'#hex',unit:'điểm',lower:false,fmt:function(s){return s},
+                      start:function(seed){ chơi màn chung theo seed },menu:function(){ về menu game }});
+   Trong game: AQRoom.on() → đang chơi ván phòng; AQRoom.seed(); AQRoom.report(diem) khi hết ván;
+   AQRoom.open() mở bảng phòng (nút "Chơi cùng bạn bè" ở menu game). */
+(function(){
+var API='{{API}}',SELF='{{SELF}}',C=null,R=null,me=null,poll=null,busy=false,view='',msg='',myRound=0,playing=false;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem('aqr_'+k);if(v===null)localStorage.removeItem('aqr_'+k);else localStorage.setItem('aqr_'+k,v)}catch(e){return null}}
+function rid(){return Math.random().toString(36).slice(2,10)}
+function req(url,opt){opt=opt||{};opt.cache='no-store';var ctl=window.AbortController?new AbortController():null;if(ctl)opt.signal=ctl.signal;var to=setTimeout(function(){if(ctl)ctl.abort()},12000);
+  return fetch(url,opt).then(function(r){clearTimeout(to);return r.json().catch(function(){return{}}).then(function(j){j=j||{};j._st=r.status;return j})},function(e){clearTimeout(to);throw e})}
+function apiGet(id){return req(API+'doc/'+encodeURIComponent(id))}
+function apiNew(data){return req(API+'doc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:C.app,data:data})})}
+function apiPut(data){return req(API+'doc/'+encodeURIComponent(R.id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:R.key,ver:R.ver,data:data})})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+// áp fn lên bản mới nhất; 409 thì lấy bản máy chủ áp lại
+function mutate(fn,n){n=n||0;var d=clone(R.data);fn(d);return apiPut(d).then(function(j){
+  if(j&&j.ok){R.data=d;R.ver=j.ver;return true}
+  if(j&&(j.conflict||j._st===409)&&j.data&&n<6){R.data=j.data;R.ver=j.ver;return mutate(fn,n+1)}
+  throw new Error('put '+(j&&j._st))})}
+function better(a,b){if(a==null)return b;if(b==null)return a;return C.lower?Math.min(a,b):Math.max(a,b)}
+function fmt(s){return C.fmt?C.fmt(s):String(s)}
+function ranked(d){var a=[];for(var k in d.p){var p=d.p[k];a.push({id:k,n:p.n,s:p.s,st:p.st,w:p.w||0,u:p.u||0,ft:p.ft||0})}
+  a.sort(function(x,y){if(x.s!=null&&y.s==null)return-1;if(y.s!=null&&x.s==null)return 1;if(x.s!=null&&y.s!=null&&x.s!==y.s)return C.lower?x.s-y.s:y.s-x.s;if(x.s!=null&&y.s!=null)return x.ft-y.ft;return(y.st||0)-(x.st||0)});return a}
+// ===== giao diện =====
+function css(){if($('aqr-css'))return;var c=C.color||'#1c7ed6',s=document.createElement('style');s.id='aqr-css';
+  s.textContent='#aqr{position:fixed;inset:0;z-index:2147483000;background:rgba(20,20,30,.6);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Be Vietnam Pro",system-ui,sans-serif}#aqr.h{display:none}'+
+  '#aqr .bx{background:#fff;color:#222;border-radius:22px;width:100%;max-width:360px;max-height:100%;overflow:auto;padding:16px 14px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}'+
+  '#aqr h2{margin:0 0 4px;font-size:22px;color:'+c+'}#aqr p{margin:6px 0;color:#666;font-size:14.5px;line-height:1.45}#aqr .cd{font-size:13px;color:#888;font-weight:700;letter-spacing:.5px}'+
+  '#aqr input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid #dee2e6;border-radius:14px;margin:8px 0 2px;text-align:center;outline:none}#aqr input:focus{border-color:'+c+'}'+
+  '#aqr .b{display:block;width:100%;border:0;border-radius:16px;background:'+c+';color:#fff;font:inherit;font-size:18px;font-weight:800;padding:13px;margin-top:9px;cursor:pointer}#aqr .b.g{background:#2f9e44}'+
+  '#aqr .s{display:block;width:100%;border:1.5px solid #dee2e6;background:#fff;color:#333;border-radius:14px;font:inherit;font-size:15px;font-weight:700;padding:11px;margin-top:8px;cursor:pointer}'+
+  '#aqr .row{display:flex;gap:8px}#aqr .row .s{flex:1}'+
+  '#aqr ol{list-style:none;padding:0;margin:10px 0;text-align:left}#aqr li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;margin-bottom:5px;background:#f8f9fa;font-size:16px}'+
+  '#aqr li.me{background:#fff3bf;outline:2px solid #fcc419}#aqr li .r{width:26px;font-weight:800;color:#888;text-align:center}#aqr li .n{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#aqr li .v{font-weight:800;color:'+c+';white-space:nowrap}#aqr li .w{font-size:12px;color:#e67700;font-weight:800}'+
+  '#aqr .st{font-size:12.5px;color:#888;font-weight:700;white-space:nowrap}#aqr .note{font-size:12.5px;color:#999;margin-top:8px}#aqr .msg{background:#e7f5ff;color:#1864ab;border-radius:12px;padding:8px;font-weight:700;font-size:14.5px;margin:6px 0}#aqr .err{background:#fff5f5;color:#c92a2a}';
+  document.head.appendChild(s);var o=document.createElement('div');o.id='aqr';o.className='h';o.innerHTML='<div class="bx" id="aqr-bx"></div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target===o&&view!=='join')hide()})}
+function show(h){css();$('aqr-bx').innerHTML=h;$('aqr').className=''}
+function hide(){if($('aqr'))$('aqr').className='h';view='';stopPoll()}
+function nameBox(){return'<input id="aqr-nm" maxlength="16" placeholder="Biệt danh của bạn" value="'+esc(ls('name')||'')+'">'}
+function getName(){var e=$('aqr-nm'),n=(e&&e.value||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);if(!n){if(e){e.focus();e.style.borderColor='#fa5252'}return null}ls('name',n);return n}
+function vCreate(){view='create';show('<h2>👥 Chơi cùng bạn bè</h2><p>Tạo phòng rồi gửi link cho bạn bè qua Zalo. Mọi người chơi <b>cùng một màn</b>, bảng xếp hạng tự cập nhật – '+(C.lower?'ai ít nhất thắng':'ai cao điểm nhất thắng')+'.</p>'+nameBox()+'<button class="b" id="aqr-mk">Tạo phòng</button><button class="s" id="aqr-x">Đóng</button><p class="note">Chỉ hiện biệt danh và điểm, không có trò chuyện. Ai có link mới vào được phòng.</p>');
+  $('aqr-x').onclick=hide;$('aqr-mk').onclick=function(){var n=getName();if(!n||busy)return;busy=true;this.textContent='Đang tạo…';
+    var pid=rid(),d={t:'aqroom',r:1,seed:(Math.random()*4294967295)>>>0,at:Date.now(),p:{}};d.p[pid]={n:n,s:null,st:0,u:Date.now(),w:0};
+    apiNew(d).then(function(j){busy=false;if(!j||!j.ok||!j.id){vErr('Không tạo được phòng. Kiểm tra mạng rồi thử lại.');return}
+      R={id:j.id,key:j.key,ver:j.ver||1,data:d};me=pid;saveRoom();setHash();msg='Phòng đã tạo! Bấm “Mời bạn” để gửi link.';vLobby()},function(){busy=false;vErr('Mất mạng – chưa tạo được phòng.')})}}
+function vErr(t){view='err';show('<h2>👥 Chơi cùng bạn bè</h2><div class="msg err">'+esc(t)+'</div><button class="b" id="aqr-rt">Thử lại</button><button class="s" id="aqr-x">Đóng</button>');$('aqr-x').onclick=function(){hide()};$('aqr-rt').onclick=function(){if(R)vLobby();else if(pendingJoin)joinFlow(pendingJoin);else vCreate()}}
+function saveRoom(){ls('room_'+C.app,JSON.stringify({id:R.id,key:R.key,me:me}))}
+function setHash(){try{history.replaceState(null,'',location.pathname+location.search+'#phong='+R.id+'.'+R.key)}catch(e){location.hash='phong='+R.id+'.'+R.key}}
+function link(){return SELF+'#phong='+R.id+'.'+R.key}
+function share(){var t='👥 Vào phòng chơi '+C.title+' với mình nhé! Cùng một màn, xem ai giỏi hơn:\n'+link();
+  if(window.NTApp&&NTApp.share){NTApp.share(t);return}if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+  try{navigator.clipboard.writeText(t).then(function(){msg='Đã chép link – dán vào Zalo gửi bạn bè nhé!';vLobby()},function(){prompt('Chép link này gửi bạn bè:',link())})}catch(e){prompt('Chép link này gửi bạn bè:',link())}}
+function vLobby(){view='lobby';var d=R.data,p=d.p[me]||{},a=ranked(d),mine=-1;a.forEach(function(x,i){if(x.id===me)mine=i});
+  var h='<h2>👥 Phòng chơi · Ván '+d.r+'</h2><div class="cd">'+esc(C.title)+' · mã '+esc(R.id)+'</div>';
+  if(msg)h+='<div class="msg">'+esc(msg)+'</div>';msg='';
+  h+='<ol>'+a.map(function(x,i){var stt=x.s!=null?'<span class="v">'+esc(fmt(x.s))+'</span>':(x.st===1&&Date.now()-x.u<10*60e3?'<span class="st">đang chơi…</span>':'<span class="st">chưa chơi</span>');
+    return'<li class="'+(x.id===me?'me':'')+'"><span class="r">'+(x.s!=null?(i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1):'·')+'</span><span class="n">'+esc(x.n)+(x.id===me?' (bạn)':'')+(x.w?' <span class="w">🏆'+x.w+'</span>':'')+'</span>'+stt+'</li>'}).join('')+'</ol>';
+  if(a.length<2)h+='<p>Phòng mới có mình bạn. Mời bạn bè vào cùng chơi nhé!</p>';
+  h+='<button class="b g" id="aqr-pl">'+(p.s!=null?'▶ Chơi lại (giữ điểm cao nhất)':'▶ Chơi ván này')+'</button><button class="b" id="aqr-sh">📤 Mời bạn vào phòng</button>';
+  h+='<div class="row"><button class="s" id="aqr-nr">🔄 Ván mới</button><button class="s" id="aqr-lv">Rời phòng</button></div><button class="s" id="aqr-x">Để sau</button><p class="note">Bảng tự cập nhật. Mọi người chơi cùng một màn; mỗi người tính lần cao nhất trong ván.</p>';
+  show(h);$('aqr-pl').onclick=play;$('aqr-sh').onclick=share;$('aqr-x').onclick=hide;
+  $('aqr-nr').onclick=function(){if(!confirm('Bắt đầu ván mới cho cả phòng? Điểm ván này sẽ chốt, ai nhất được 1 cúp 🏆.'))return;newRound()};
+  $('aqr-lv').onclick=function(){if(!confirm('Rời phòng này?'))return;ls('room_'+C.app,null);R=null;me=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}hide();if(C.menu)C.menu()};
+  startPoll()}
+function newRound(){mutate(function(d){var a=ranked(d);if(a.length&&a[0].s!=null){var w=d.p[a[0].id];w.w=(w.w||0)+1}d.r++;d.seed=(Math.random()*4294967295)>>>0;for(var k in d.p){d.p[k].s=null;d.p[k].st=0;d.p[k].ft=0}}).then(function(){msg='Đã sang ván '+R.data.r+' – màn mới cho cả phòng!';vLobby()},function(){msg='Mất mạng, chưa đổi được ván.';vLobby()})}
+function play(){if(!R)return;myRound=R.data.r;playing=true;var seed=R.data.seed;hide();
+  mutate(function(d){if(d.p[me]){d.p[me].st=d.p[me].s!=null?2:1;d.p[me].u=Date.now()}}).catch(function(){});
+  try{C.start(seed)}catch(e){console.error(e)}}
+function report(score){if(!R||!playing){return}playing=false;var round=myRound;score=Math.round(score*100)/100;
+  mutate(function(d){var p=d.p[me];if(!p)return;if(d.r!==round)return;var nb=better(p.s,score);if(nb!==p.s){p.s=nb;p.ft=Date.now()}p.st=2;p.u=Date.now()}).then(function(){
+    if(R.data.r!==round)msg='Phòng đã sang ván mới trong lúc bạn chơi – điểm ván cũ không tính. Chơi ván mới nhé!';
+    else{var a=ranked(R.data),i=0;a.forEach(function(x,k){if(x.id===me)i=k});msg='Lần này: '+fmt(score)+' · bạn đang hạng '+(i+1)+'/'+a.length}
+    vLobby()},function(){msg='Lần này: '+fmt(score)+' – mất mạng, chưa gửi được điểm. Bấm “Chơi lại” khi có mạng.';vLobby()})}
+function refresh(){if(!R||busy)return;apiGet(R.id).then(function(j){if(j&&j.ok&&j.data&&j.data.p){R.data=j.data;R.ver=j.ver;if(view==='lobby'){var bx=$('aqr-bx'),st=bx?bx.scrollTop:0;vLobby();if(bx)bx.scrollTop=st}}},function(){})}
+function startPoll(){stopPoll();poll=setInterval(function(){if(!document.hidden)refresh()},3500)}
+function stopPoll(){if(poll){clearInterval(poll);poll=null}}
+var pendingJoin=null;
+function joinFlow(h){pendingJoin=h;var m=/^#?phong=([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)/.exec(h||'');if(!m)return false;var id=m[1],key=m[2];
+  view='join';show('<h2>👥 Đang vào phòng…</h2><p>Chờ chút nhé.</p>');
+  apiGet(id).then(function(j){if(!j||!j.ok||!j.data||j.data.t!=='aqroom'||(j.app&&j.app!==C.app)){vErr('Không tìm thấy phòng này. Link có thể bị thiếu chữ.');return}
+    R={id:id,key:key,ver:j.ver,data:j.data};var sv=null;try{sv=JSON.parse(ls('room_'+C.app)||'null')}catch(e){}
+    if(sv&&sv.id===id&&j.data.p[sv.me]){me=sv.me;saveRoom();pendingJoin=null;vLobby();return}
+    view='join';show('<h2>👥 Bạn được mời chơi '+esc(C.title)+'</h2><p>Phòng đang có '+Object.keys(j.data.p).length+' người. Nhập biệt danh để vào phòng.</p>'+nameBox()+'<button class="b" id="aqr-jn">Vào phòng</button><button class="s" id="aqr-x">Không, chơi một mình</button>');
+    $('aqr-x').onclick=function(){R=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}hide()};
+    $('aqr-jn').onclick=function(){var n=getName();if(!n||busy)return;if(Object.keys(R.data.p).length>=30){vErr('Phòng đã đủ 30 người.');return}busy=true;var pid=rid();
+      mutate(function(d){d.p[pid]={n:n,s:null,st:0,u:Date.now(),w:0}}).then(function(){busy=false;me=pid;saveRoom();pendingJoin=null;msg='Đã vào phòng! Bấm “Chơi ván này” để bắt đầu.';vLobby()},function(){busy=false;vErr('Mất mạng – chưa vào được phòng.')})}},
+    function(){vErr('Mất mạng – chưa mở được phòng.')});return true}
+window.AQRoom={
+  init:function(cfg){C=cfg;var h=location.hash;if(/^#phong=/.test(h)){setTimeout(function(){joinFlow(h)},300)}else{var sv=null;try{sv=JSON.parse(ls('room_'+C.app)||'null')}catch(e){}if(sv&&sv.id){apiGet(sv.id).then(function(j){if(j&&j.ok&&j.data&&j.data.p&&j.data.p[sv.me]){if(!R){R={id:sv.id,key:sv.key,ver:j.ver,data:j.data};me=sv.me}}else if(j&&j._st===404){ls('room_'+C.app,null)}},function(){})}}
+    window.addEventListener('hashchange',function(){if(/^#phong=/.test(location.hash)&&(!R||location.hash.indexOf(R.id)<0))joinFlow(location.hash)})},
+  open:function(){if(R&&R.data&&R.data.p&&R.data.p[me]){refresh();vLobby()}else vCreate()},
+  on:function(){return!!(R&&playing)},
+  seed:function(){return R?R.data.seed:0},
+  round:function(){return R?R.data.r:0},
+  report:report,
+  cancel:function(){playing=false},
+  inRoom:function(){return!!(R&&me)},
+  label:function(){return R?'Phòng · ván '+R.data.r:''}
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var SLUG='qua-cau-khi',TITLE='Qua Cầu Khỉ',PF='qck_';
+var $=function(id){return document.getElementById(id)};
+function ls(k,v){try{if(v===undefined){var s=localStorage.getItem(PF+k);return s?JSON.parse(s):null}localStorage.setItem(PF+k,JSON.stringify(v))}catch(e){return null}}
+function pad(n){return(n<10?'0':'')+n}
+function dk(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mkR(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function nf(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+var TAU=Math.PI*2,W=400,H=600,SC=1,DPR=1,FONT='"Be Vietnam Pro",system-ui,sans-serif';
+var P=ls('p')||{};P.best=P.best||0;P.lv=P.lv||1;P.daily=P.daily||{};
+var cv=$('cv'),cx=cv.getContext('2d'),G=null,state='menu',paused=false,snd=ls('snd')!==false;
+var AC=null;function tone(f,d,type,v,f2){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function seq(a,ty,gap){a.forEach(function(f,i){setTimeout(function(){tone(f,.15,ty||'triangle',.05)},i*(gap||80))})}
+function setSnd(){$('bSnd').textContent=snd?'🔊':'🔇'}
+$('bSnd').addEventListener('click',function(){snd=!snd;ls('snd',snd);setSnd()});setSnd();
+function disc(x,y,r,c){cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()}
+function ell(x,y,a,b,c,rot){cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y,a,b,rot||0,0,TAU);cx.fill()}
+function rr(x,y,w,h,r,c){cx.fillStyle=c;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
+function txt(s,x,y,sz,c,ol,al){cx.font='800 '+sz+'px '+FONT;cx.textAlign=al||'center';cx.textBaseline='middle';if(ol){cx.lineJoin='round';cx.lineWidth=Math.max(4,sz*.26);cx.strokeStyle=ol;cx.strokeText(s,x,y)}cx.fillStyle=c;cx.fillText(s,x,y)}
+/* ---- hiệu ứng chữ bay ---- */
+var pops=[];function pop(s,x,y,sz,c){pops.push({s:s,x:x,y:y,sz:sz||22,c:c||'#fff',t:1.1})}
+function drawPops(dt){pops.forEach(function(q){q.t-=dt;q.y-=dt*34;cx.globalAlpha=clamp(q.t*2.5,0,1);cx.font='800 '+q.sz+'px '+FONT;var w=cx.measureText(q.s).width/2+8;txt(q.s,clamp(q.x,w,W-w),q.y,q.sz,q.c,'rgba(40,25,10,.85)')});cx.globalAlpha=1;pops=pops.filter(function(q){return q.t>0})}
+/* ---- khung trò chơi ---- */
+function panel(h){$('pn').innerHTML=h;$('ov').classList.remove('hide');$('pn').scrollTop=0}
+function on(id,f){var e=$(id);if(e)e.addEventListener('click',f)}
+function go(mode,seed){
+ if(mode!=='room'){AQRoom.cancel()}
+ seed=mode==='room'?seed:mode==='daily'?hash(SLUG+dk()):((Math.random()*4294967295)>>>0);
+ pops=[];state='play';paused=false;$('ov').classList.add('hide');GAME.start(mode,seed);G.mode=mode;hud();window.scrollTo(0,0);
+}
+function menu(){
+ AQRoom.cancel();state='menu';paused=false;var d=P.daily[dk()];
+ panel('<h1>Qua Cầu Khỉ</h1><p>Giữ thăng bằng đi qua cầu tre, đừng để té xuống kênh!</p><button class="btn" id="m1">▶ '+GAME.playLabel()+'</button><button class="btn o" id="m2">📅 Thử thách hôm nay'+(d!=null?' · '+GAME.fmt(d):'')+'</button><button class="btn g" id="m3">👥 Chơi cùng bạn bè</button>'+(P.best?'<p style="margin-top:10px">🏅 '+GAME.bestLabel()+'</p>':'')+'<div class="howto">👈 👉 Nghiêng bên trái thì giữ tay bên <b>phải</b> để kéo lại, và ngược lại.<br>🥭 Dám nghiêng người về phía trái cây thì hái được, cộng 5 điểm.</div>');
+ on('m1',function(){go('free')});on('m2',function(){go('daily')});on('m3',function(){AQRoom.open()});hud();
+}
+function finish(score,o){
+ if(state!=='play')return;state='over';o=o||{};score=Math.round(score);var mode=G.mode,rec=false;
+ if(mode==='daily'){var d=P.daily[dk()];if(d==null||score>d){rec=d!=null;P.daily[dk()]=score}var ks=Object.keys(P.daily).sort();while(ks.length>40)delete P.daily[ks.shift()]}
+ else if(mode==='free'){if(score>P.best){rec=P.best>0;P.best=score}if(o.pass)P.lv=Math.max(P.lv,(G.lv||1)+1)}
+ ls('p',P);seq(o.good===false?[392,330,262]:[523,659,784,1047],'triangle',110);
+ panel('<h2>'+o.title+'</h2><div class="big">'+GAME.fmt(score)+'</div>'+(rec?'<div class="rec">🎉 Kỷ lục mới!</div>':'')+'<p>'+(o.line||'')+'</p><button class="btn" id="e1">'+(mode==='free'&&o.next?o.next:mode==='room'?'👥 Xem bảng phòng':'↻ Chơi lại')+'</button>'+(mode!=='room'?'<button class="btn g" id="e2">📤 Khoe với bạn bè</button>':'')+'<button class="btn g" id="e3">Về trang đầu</button>');
+ on('e1',function(){if(mode==='room')AQRoom.open();else go(mode)});on('e2',function(){share('Mình được '+GAME.fmt(score)+' trong trò '+TITLE+(mode==='daily'?' (thử thách hôm nay)':'')+'. Bạn thử xem có hơn không nhé!\n{{SELF}}')});on('e3',menu);
+ if(mode==='room')AQRoom.report(score);
+}
+function share(t){if(window.NTApp&&NTApp.share){NTApp.share(t);return}if(navigator.share){navigator.share({text:t}).catch(function(){});return}try{navigator.clipboard.writeText(t).then(function(){$('e2').textContent='Đã chép, dán vào Zalo nhé!'},function(){prompt('Chép rồi gửi bạn bè:',t)})}catch(e){prompt('Chép rồi gửi bạn bè:',t)}}
+function pause(){if(state!=='play'||paused)return;paused=true;panel('<h2>Tạm dừng</h2><button class="btn" id="p1">▶ Chơi tiếp</button><button class="btn g" id="p2">Về trang đầu</button>');on('p1',function(){paused=false;$('ov').classList.add('hide')});on('p2',menu)}
+$('bPause').addEventListener('click',pause);document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
+var hudS='';function hud(){var h=GAME.hud().map(function(x){return'<div class="b"><small>'+x[0]+'</small>'+x[1]+'</div>'}).join('');if(h!==hudS){hudS=h;$('hb').innerHTML=h}}
+function pt(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/SC,y:(e.clientY-r.top)/SC}}
+$('stage').addEventListener('pointerdown',function(e){if(e.target!==cv||state!=='play'||paused)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}var q=pt(e);GAME.down&&GAME.down(q.x,q.y,e.pointerId)});
+$('stage').addEventListener('pointermove',function(e){if(state!=='play'||paused)return;var q=pt(e);GAME.move&&GAME.move(q.x,q.y,e.pointerId)});
+['pointerup','pointercancel'].forEach(function(n){$('stage').addEventListener(n,function(e){var q=pt(e);GAME.up&&GAME.up(q.x,q.y,e.pointerId)})});
+cv.addEventListener('contextmenu',function(e){e.preventDefault()});
+function resize(){var w=document.querySelector('.wrap').clientWidth-20,mh=Math.max(400,window.innerHeight-128);SC=Math.min(w/W,mh/H);DPR=Math.min(2.5,window.devicePixelRatio||1);$('stage').style.width=W*SC+'px';cv.style.width=W*SC+'px';cv.style.height=H*SC+'px';cv.width=Math.round(W*SC*DPR);cv.height=Math.round(H*SC*DPR)}
+window.addEventListener('resize',resize);
+var GAME=(function(){
+var HZ=215,BX=200,SKY=[['#8fd8ff','#e3f9ff','#3a9d5d','#4db6ac'],['#ffd8a8','#fff3bf','#74a53a','#5fb3a3'],['#ff922b','#ffe3a3','#5c7f2e','#d08a4a'],['#1c2c5b','#4b5aa0','#1f4d3a','#27496d']];
+var FR=[['#f59f00','xoài'],['#2f9e44','dừa'],['#f06595','thanh long']];
+function start(mode,seed){G={mode:mode,seed:seed,r:mkR(seed),a:0,w:0,d:0,v:3,L:false,R:false,t:0,fr:[],nextF:14,gust:null,nextG:24,n:0,bird:null,nextB:60,st:0,fall:0,sp:[],ids:{},ready:1.2,warn:0,best5:0};
+ G.a=(G.r()<.5?-1:1)*.03}
+function score(){return Math.floor(G.d)+G.n*5}
+function update(dt){
+ var g=G;g.t+=dt;
+ if(g.fall>0){g.fall+=dt;g.a+=g.w*dt;g.w*=1.02;if(g.fall>.55&&!g.sp.length){for(var i=0;i<26;i++)g.sp.push({x:BX+(g.a>0?1:-1)*110,y:520,vx:(Math.random()-.5)*260,vy:-120-Math.random()*260});tone(160,.5,'sawtooth',.05,60)}g.sp.forEach(function(q){q.vy+=700*dt;q.x+=q.vx*dt;q.y+=q.vy*dt});
+  if(g.fall>1.5)finish(score(),{title:g.d>=200?'Siêu giữ thăng bằng!':g.d>=80?'Đi giỏi đấy!':'Ùm! Té xuống kênh rồi',good:g.d>=80,line:'Đi được '+Math.floor(g.d)+' m, hái '+g.n+' trái cây (mỗi trái 5 điểm).'});return}
+ if(g.ready>0){g.ready-=dt;return}
+ var hard=Math.min(1,g.d/260)+Math.max(0,g.d-260)/700,sp=2.8+hard*2.6;g.v=sp;g.d+=sp*dt;g.st+=sp*dt*2.4;
+ // lắc tự nhiên + gió + chim đậu
+ var f=Math.sin(g.a)*(3.2+hard*3.6)+Math.sin(g.t*1.7+(g.seed%7))*.28*(1+hard);
+ if(g.gust){g.gust.t-=dt;if(g.gust.t<=0)g.gust=null;else if(g.gust.t<1.1)f+=g.gust.s*(1.7+hard*1.4)}
+ else if(g.d>g.nextG){g.gust={s:g.r()<.5?-1:1,t:2.3};g.nextG=g.d+16+g.r()*16;tone(500,.7,'sine',.02,900)}
+ if(g.bird){g.bird.t-=dt;f+=g.bird.s*(1+hard*.5);if(g.bird.t<=0)g.bird=null}
+ else if(g.d>g.nextB){g.bird={s:g.r()<.5?-1:1,t:4};g.nextB=g.d+35+g.r()*25;seq([1300,1500],'sine',70)}
+ if(g.L)f-=6.2+hard*2;if(g.R)f+=6.2+hard*2;
+ g.w+=f*dt;g.w*=Math.exp(-1.15*dt);g.a+=g.w*dt;
+ // trái cây hai bên
+ if(g.d>g.nextF){g.fr.push({z:26,s:g.r()<.5?-1:1,k:Math.floor(g.r()*3)});g.nextF+=9+g.r()*8}
+ g.fr.forEach(function(q){q.z-=sp*dt;if(!q.got&&q.z<1.1&&q.z>-.7&&g.a*q.s>.2){q.got=1;g.n++;pop('+5',BX+q.s*110,330,26,'#ffe066');seq([784,1047],'triangle',70)}});g.fr=g.fr.filter(function(q){return q.z>-1&&!q.got});
+ var m=Math.floor(g.d/50);if(m>g.best5){g.best5=m;pop(m*50+' m!',BX,200,34,'#ffe066');seq([523,659,784],'triangle',90)}
+ if(Math.abs(g.a)>.5){g.warn+=dt;if(g.warn>.22){g.warn=0;tone(330,.06,'square',.02)}}
+ if(Math.abs(g.a)>.88){g.fall=.01;g.w=(g.a>0?1:-1)*2.6;g.L=g.R=false;tone(620,.6,'triangle',.06,180)}
+}
+function pz(z){return 1/(1+Math.max(-.6,z)*.16)} // tỉ lệ xa gần
+function draw(){
+ var g=G||{d:0,a:Math.sin(performance.now()/700)*.18,st:performance.now()/300,t:performance.now()/1000,fr:[],sp:[],fall:0},i,S=SKY[Math.floor(g.d/100)%4],gr=cx.createLinearGradient(0,0,0,HZ);
+ gr.addColorStop(0,S[0]);gr.addColorStop(1,S[1]);cx.fillStyle=gr;cx.fillRect(0,0,W,HZ+2);
+ var night=S===SKY[3];disc(320,70,30,night?'#fff9db':'#fff3bf');if(night)for(i=0;i<24;i++)disc((i*83)%400,(i*47)%180,1.4,'#fff');
+ else for(i=0;i<3;i++){var qx=((i*170+g.t*8)%520)-60;ell(qx,60+i*34,44,13,'rgba(255,255,255,.75)');ell(qx+16,50+i*34,24,15,'rgba(255,255,255,.75)')}
+ // bờ dừa xa
+ cx.fillStyle=S[2];cx.beginPath();cx.moveTo(0,HZ);for(i=0;i<=20;i++)cx.lineTo(i*20,HZ-22-Math.sin(i*1.9)*9-(Math.abs(i-10)>5?14:0));cx.lineTo(400,HZ);cx.fill();
+ for(i=0;i<6;i++){var px=[12,52,96,302,346,390][i],ph=70+(i%3)*16;cx.strokeStyle='#7a5230';cx.lineWidth=5;cx.beginPath();cx.moveTo(px,HZ-12);cx.quadraticCurveTo(px+6,HZ-ph*.6,px+4,HZ-ph);cx.stroke();cx.strokeStyle=S[2];cx.lineWidth=5;for(var b=0;b<6;b++){var an=Math.PI+b*.63+Math.sin(g.t+i)*.05;cx.beginPath();cx.moveTo(px+4,HZ-ph);cx.quadraticCurveTo(px+4+Math.cos(an)*18,HZ-ph+Math.sin(an)*16-6,px+4+Math.cos(an)*30,HZ-ph+Math.sin(an)*18+8);cx.stroke()}}
+ // kênh nước
+ gr=cx.createLinearGradient(0,HZ,0,H);gr.addColorStop(0,S[3]);gr.addColorStop(1,night?'#122846':'#1f7a7a');cx.fillStyle=gr;cx.fillRect(0,HZ,W,H-HZ);
+ cx.strokeStyle='rgba(255,255,255,.28)';cx.lineWidth=2.5;for(i=0;i<16;i++){var z=((i*1.9-g.d*.9)%30+30)%30,s=pz(z),y=HZ+(H-HZ+60)*s*s,x=BX+((i*137)%400-200)*s*2.2;cx.beginPath();cx.moveTo(x-18*s*2,y);cx.quadraticCurveTo(x,y-5*s,x+18*s*2,y);cx.stroke()}
+ // bụi lục bình hai bên
+ for(i=0;i<10;i++){z=((i*3-g.d)%30+30)%30;s=pz(z);y=HZ+(H-HZ)*s*1.02;x=BX+(i%2?1:-1)*(225+((i*61)%50))*s;ell(x,y,34*s,12*s,'#2b8a3e');ell(x-14*s,y-8*s,18*s,10*s,'#40c057');disc(x+6*s,y-14*s,6*s,'#b197fc')}
+ // cầu tre
+ function Y(s){return HZ+(H-HZ-30)*s}
+ cx.fillStyle='#8d6e3f';cx.beginPath();cx.moveTo(BX-3,HZ+20);cx.lineTo(BX+3,HZ+20);cx.lineTo(BX+30,H+20);cx.lineTo(BX-30,H+20);cx.fill();cx.fillStyle='#c9a35c';cx.beginPath();cx.moveTo(BX-2,HZ+20);cx.lineTo(BX,HZ+20);cx.lineTo(BX+8,H+20);cx.lineTo(BX-20,H+20);cx.fill();
+ for(i=9;i>=0;i--){z=((i*3-g.d)%30+30)%30}
+ var posts=[];for(i=0;i<10;i++)posts.push(((i*3-g.d)%30+30)%30);posts.sort(function(a,b){return b-a}).forEach(function(z){var s=pz(z),y=Y(s);cx.strokeStyle='#7a5a2e';cx.lineCap='round';cx.lineWidth=9*s;cx.beginPath();cx.moveTo(BX-64*s,y+60*s);cx.lineTo(BX+30*s,y-70*s);cx.moveTo(BX+64*s,y+60*s);cx.lineTo(BX-30*s,y-70*s);cx.stroke();cx.strokeStyle='#e9d8a6';cx.lineWidth=6*s;cx.beginPath();cx.moveTo(BX-16*s,y);cx.lineTo(BX+16*s,y);cx.stroke()});
+ // trái cây
+ g.fr.slice().sort(function(a,b){return b.z-a.z}).forEach(function(q){var s=pz(q.z),x=BX+q.s*165*s,y=Y(s)-175*s;cx.strokeStyle='#5c4a21';cx.lineWidth=5*s;cx.beginPath();cx.moveTo(x+q.s*90*s,y-60*s);cx.quadraticCurveTo(x+q.s*20*s,y-70*s,x,y-20*s);cx.stroke();ell(x+q.s*30*s,y-62*s,26*s,10*s,'#37b24d',.4*q.s);ell(x,y,22*s,26*s,FR[q.k][0]);ell(x-7*s,y-8*s,6*s,9*s,'rgba(255,255,255,.5)');if(q.z<6){cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,(32+Math.sin(g.t*9)*4)*s,0,TAU);cx.stroke()}});
+ if(g.sp.length){g.sp.forEach(function(q){disc(q.x,q.y,6,'#d0f4ff')});}
+ else walker(g);
+ if(G&&state!=='menu'){
+  if(g.gust){var o=g.gust.t>1.1?'GIÓ SẮP THỔI':'GIÓ THỔI!';txt((g.gust.s<0?'◀◀ ':'')+o+(g.gust.s>0?' ▶▶':''),BX,120,22,'#fff','#0b5060');if(g.gust.t<1.1){cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=3;for(i=0;i<7;i++){var wx=((g.t*700*g.gust.s+i*130)%520+520)%520-60;cx.beginPath();cx.moveTo(wx,150+i*55);cx.lineTo(wx-60*g.gust.s,150+i*55);cx.stroke()}}}
+  if(g.bird)txt('Chim đậu nặng một bên!',BX,g.gust?150:120,19,'#fff','#0b5060');
+  // đồng hồ nghiêng
+  cx.lineCap='round';cx.lineWidth=12;cx.strokeStyle='rgba(255,255,255,.55)';cx.beginPath();cx.arc(BX,96,70,-Math.PI/2-.88,-Math.PI/2+.88);cx.stroke();cx.strokeStyle='#2f9e44';cx.beginPath();cx.arc(BX,96,70,-Math.PI/2-.35,-Math.PI/2+.35);cx.stroke();var aa=clamp(g.a,-.9,.9);disc(BX+Math.sin(aa)*70,96-Math.cos(aa)*70,11,Math.abs(aa)>.5?'#e03131':'#fff');
+  // hai nút hai bên
+  if(g.fall<=0){[[-1,g.L],[1,g.R]].forEach(function(q){cx.globalAlpha=q[1]?.95:.6;disc(BX+q[0]*150,540,42,q[1]?'#ffd43b':'#fff');cx.globalAlpha=1;txt(q[0]<0?'◀':'▶',BX+q[0]*150,540,34,'#0b5060')})}
+  if(g.ready>0)txt('Giữ thăng bằng nhé!',BX,180,26,'#fff','#0b5060');
+ }
+}
+function walker(g){
+ var st=Math.sin(g.st),b=Math.abs(Math.cos(g.st))*4,fy=505;cx.save();cx.translate(BX,fy);cx.rotate(g.a);if(g.fall>0)cx.translate(0,g.fall*90);
+ // chân
+ cx.lineCap='round';cx.strokeStyle='#1f2d3d';cx.lineWidth=17;cx.beginPath();cx.moveTo(-9,-62);cx.lineTo(-7,-4-Math.max(0,st)*14);cx.moveTo(9,-62);cx.lineTo(7,-4-Math.max(0,-st)*14);cx.stroke();ell(-8,-2-Math.max(0,st)*14,10,6,'#f1c27d');ell(8,-2-Math.max(0,-st)*14,10,6,'#f1c27d');
+ cx.translate(0,-b);
+ // thân áo bà ba
+ cx.fillStyle='#7048e8';cx.beginPath();cx.moveTo(-26,-60);cx.lineTo(-24,-122);cx.quadraticCurveTo(0,-138,24,-122);cx.lineTo(26,-60);cx.closePath();cx.fill();cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-128);cx.lineTo(0,-60);cx.stroke();
+ // đòn gánh + hai thúng
+ var sw=Math.sin(g.t*3.1)*.06-g.a*.75;cx.strokeStyle='#a9803f';cx.lineWidth=8;cx.beginPath();cx.moveTo(-128,-116);cx.quadraticCurveTo(0,-140,128,-116);cx.stroke();
+ [[-1,'#f59f00'],[1,'#e03131']].forEach(function(q){cx.save();cx.translate(q[0]*124,-116);cx.rotate(sw);cx.strokeStyle='#8a6d3b';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-26,62);cx.moveTo(0,0);cx.lineTo(26,62);cx.stroke();for(var i=0;i<5;i++)disc(-18+i*9,58-(i%2)*7,9,q[1]);cx.fillStyle='#c9a35c';cx.beginPath();cx.moveTo(-31,60);cx.lineTo(31,60);cx.lineTo(22,86);cx.lineTo(-22,86);cx.fill();cx.strokeStyle='#8a6d3b';cx.lineWidth=2;cx.beginPath();cx.moveTo(-28,69);cx.lineTo(28,69);cx.moveTo(-25,78);cx.lineTo(25,78);cx.stroke();
+  if(g.bird&&g.bird.s===q[0]){ell(0,-14,17,12,'#fff');disc(q[0]*13,-26,9,'#fff');disc(q[0]*16,-28,2,'#222');cx.fillStyle='#f08c00';cx.beginPath();cx.moveTo(q[0]*21,-28);cx.lineTo(q[0]*36,-24);cx.lineTo(q[0]*21,-22);cx.fill()}cx.restore()});
+ cx.strokeStyle='#5f3dc4';cx.lineWidth=13;cx.beginPath();cx.moveTo(-22,-112);cx.quadraticCurveTo(-46,-104,-54,-124);cx.moveTo(22,-112);cx.quadraticCurveTo(46,-104,54,-124);cx.stroke();disc(-55,-127,7,'#f1c27d');disc(55,-127,7,'#f1c27d');
+ disc(0,-140,17,'#2b1d14');cx.fillStyle='#f6d98a';cx.strokeStyle='#b8860b';cx.lineWidth=2;cx.beginPath();cx.moveTo(-50,-140);cx.lineTo(0,-188);cx.lineTo(50,-140);cx.quadraticCurveTo(0,-122,-50,-140);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(0,-188);cx.lineTo(-18,-133);cx.moveTo(0,-188);cx.lineTo(18,-133);cx.stroke();
+ cx.restore();
+}
+function key(e,v){if(state!=='play'||!G)return;if(e.key==='ArrowLeft')G.L=v;if(e.key==='ArrowRight')G.R=v}
+window.addEventListener('keydown',function(e){key(e,true)});window.addEventListener('keyup',function(e){key(e,false)});
+function sync(){G.L=G.R=false;for(var k in G.ids){if(G.ids[k]<0)G.L=true;else G.R=true}}
+return{playLabel:function(){return'Đi qua cầu'},bestLabel:function(){return'Kỷ lục: '+nf(P.best)+' điểm'},fmt:function(s){return nf(s)+' điểm'},
+ hud:function(){return G&&state!=='menu'?[['Đi được',Math.floor(G.d)+' m'],['Hái','🥭 '+G.n],['Điểm',nf(score())]]:[['Kỷ lục',nf(P.best)]]},
+ start:start,update:update,draw:draw,
+ down:function(x,y,id){if(G.fall>0)return;G.ids[id]=x<200?-1:1;sync()},
+ move:function(x,y,id){if(G&&G.ids[id]){G.ids[id]=x<200?-1:1;sync()}},
+ up:function(x,y,id){if(G&&G.ids[id]){delete G.ids[id];sync()}}};
+
+})();
+var last=performance.now(),hudT=0;
+function loop(t){var dt=clamp((t-last)/1000,0,.04);last=t;if(state==='play'&&!paused){GAME.update(dt);hudT+=dt;if(hudT>.1){hudT=0;hud()}}cx.setTransform(SC*DPR,0,0,SC*DPR,0,0);GAME.draw(paused?0:dt);drawPops(paused?0:dt);requestAnimationFrame(loop)}
+resize();
+AQRoom.init({app:SLUG,title:TITLE,color:'#0b7285',unit:'điểm',fmt:function(s){return GAME.fmt(s)},start:function(seed){go('room',seed)},menu:menu});
+menu();requestAnimationFrame(loop);
+window.__g=function(){return{G:G,state:state,P:P}};
+})();
+</script>
+</body>
+</html>
