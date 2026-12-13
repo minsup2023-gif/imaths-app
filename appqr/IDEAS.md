@@ -2,7 +2,7 @@
 
 Mỗi app đã làm: một dòng `- [slug] Tên – ý tưởng cốt lõi – đối tượng – ngày`.
 Ý tưởng đã cân nhắc nhưng loại: ghi ở mục cuối kèm lý do. Trước khi làm app mới, đọc hết sổ này.
-Số lượng (thầy đổi 04/12): sáng 4 tiện ích + 1 game, chiều 3 tiện ích + 1 game, tối 1 tiện ích + 3 game khác thể loại.
+Số lượng (thầy đổi lại 13/12): MỖI LƯỢT (sáng, chiều, tối) 1 tiện ích + 3 game khác thể loại → mỗi ngày 3 tiện ích + 9 game. (Trước đó, từ 04/12: sáng 4+1, chiều 3+1, tối 1+3.)
 Thầy chốt 05/12: MỌI game phải có phòng chơi cùng bạn bè qua link (_tools/aqroom.js) – cả 20 game cũ đã nâng cấp 05/12.
 App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên lịch: KHÔNG tính vào số lượng của lượt nào, nhưng vẫn phải tránh trùng ý tưởng với chúng.
 
