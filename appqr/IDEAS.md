@@ -232,7 +232,168 @@ App ghi "(làm riêng …)" là app thầy đặt làm ngoài tác vụ lên l�
 - [hai-xe-ve-que] Hai Xe Về Quê – trò chơi PHẢN XẠ CHIA ĐÔI SỰ CHÚ Ý điều khiển cùng lúc hai nhân vật (cơ chế mới trong kho; khác Chào Mào Chạy/né vật một nhân vật): hai anh em đạp xe trên hai con đường làng song song cách nhau con mương, mỗi đường 2 làn; chạm nửa trái = xe anh đổi làn, nửa phải = xe em đổi làn (một ngón hay hai ngón, phím A/D); phải HỨNG hết quýt và bánh chưng (sót là mất mạng) và NÉ ổ gà, cục đá, cành tre; vật thể sinh theo quãng đường từ seed, mỗi bên luôn đủ khoảng cách để kịp đổi làn; chặng 3.200 m nhanh dần, qua chặng được thêm mạng (tối đa 3), chuỗi 10 quả nhân điểm tới x5 + điểm quãng đường; đường hôm nay chung + chuỗi ngày; phòng chơi cùng bạn bè cùng con đường – học sinh, người trẻ thích thử phản xạ (giải trí) – 19/12/2026
 - [ve-tay-cho-chuan] Vẽ Tay Cho Chuẩn – trò chơi KHÉO TAY – TINH MẮT ƯỚC LƯỢNG HÌNH HỌC không cần thước (cơ chế mới trong kho; khác Chia Bánh Cho Đều là ước lượng diện tích bằng nhát cắt, Tỉa Cây Kiểng là cắt theo dáng): trang vở ô li, 8 kiểu bài – vẽ vòng tròn quanh chấm (đo độ lệch bán kính + khép kín vòng), kẻ đường thẳng nối A–B, chạm trung điểm, chạm điểm chia 1/3, chạm tâm đường tròn, chạm trọng tâm tam giác, kéo tia tạo góc 30°–135°, kéo đoạn dài bằng đoạn mẫu; chạm giữ để ngắm, thả tay mới chốt; chấm độ chuẩn tới 0,1% và vẽ lại hình đúng (vòng tròn chuẩn, trung tuyến, góc đúng) để so; mỗi màn 5 bài, mức cần đạt tăng dần 55%→82%, dưới mức mất mạng, màn mới mở thêm kiểu bài; 8 bài hôm nay (đủ 8 kiểu theo seed) + chuỗi ngày; phòng chơi cùng bạn bè cùng 8 bài – học sinh, giáo viên, người thích thử tay (giải trí) – 19/12/2026
 
- [ve-tay-cho-chuan] Vẽ Tay Cho Chuẩn – trò chơi KHÉO TAY – TINH MẮT ƯỚC LƯỢNG HÌNH HỌC không cần thước (cơ chế mới trong kho; khác Chia Bánh Cho Đều là ước lượng diện tích bằng nhát cắt, Tỉa Cây Kiểng là cắt theo dáng): trang vở ô li, 8 kiểu bài – vẽ vòng tròn quanh chấm (đo độ lệch bán kính + khép kín vòng), kẻ đường thẳng nối A–B, chạm trung điểm, chạm điểm chia 1/3, chạm tâm đường tròn, chạm trọng tâm tam giác, kéo tia tạo góc 30°–135°, kéo đoạn dài bằng đoạn mẫu; chạm giữ để ngắm, thả tay mới chốt; chấm độ chuẩn tới 0,1% và vẽ lại hình đúng (vòng tròn chuẩn, trung tuyến, góc đúng) để so; mỗi màn 5 bài, mức cần đạt tăng dần 55%→82%, dưới mức mất mạng, màn mới mở thêm kiểu bài; 8 bài hôm nay (đủ 8 kiểu theo seed) + chuỗi ngày; phòng chơi cùng bạn bè cùng 8 bài – học sinh, giáo viên, người thích thử tay (giải trí) – 19/12/2026
+## Đã loại (lý do)
+- Mạng xã hội thu nhỏ / chat nickname công khai – rủi ro kiểm duyệt, Nghị định 147 (xác thực SĐT)
+- Theo dõi vị trí/hoạt động người khác – xâm phạm riêng tư
+- Xem ngày tốt xấu / giờ hoàng đạo / tử vi trong app lịch âm – mê tín, dễ gây tranh cãi; chỉ giữ ngày âm, can chi, lễ tết
+- Nhắc uống nước / đếm bước – trùng quá nhiều app có sẵn trên điện thoại, ít độc đáo
+- Thời khoá biểu / Pomodoro học thi – quá phổ biến, điện thoại và app khác đã có sẵn
+- Sổ ghi nợ khách mua chịu cho tạp hoá – hay nhưng gần Chia Tiền/Chấm Công về tính tiền; để dành lượt sau nếu cần xoay vòng tiểu thương
+- Đố chữ tiếng Việt hằng ngày kiểu Wordle – cơ chế "đề mỗi ngày" trùng Tính Nhẩm, để lượt sau khi kho cần thêm giải trí
+- Hẹn giờ tập ngắt quãng (HIIT/chạy) – đồng hồ điện thoại và nhiều app đã có, ít độc đáo
+- Xếp hình khối rơi kiểu Tetris – tên và lối chơi khối rơi dễ dính bản quyền/thương hiệu; thay bằng xếp khối kéo thả (Lát Gạch Bông)
+- Nhảy cầu kéo dài cây gậy (người que) – lối chơi gắn chặt một game thương mại nổi tiếng, để sau nếu nghĩ được cơ chế khác hẳn
+- Thông tin y tế/nhóm máu/thuốc đang dùng trong Gọi Người Nhà – dính lời khuyên y tế, dữ liệu nhạy cảm; chỉ giữ tên, địa chỉ, ghi chú tự do
+- Sổ heo đất tiết kiệm mua sắm Tết (lượt 02/12 chiều) – hay, giữ chân tốt nhưng lượt này đã có Sổ Đi Chợ về tiền bạc; để dành lượt sau gần Tết
+- Lịch tưới cây/bón phân ban công – để dành lượt sau cho nhóm người trồng cây, nông dân
+- Chốt Kèo bản đầu chỉ bình chọn ngày – trùng tính năng bình chọn có sẵn của nhóm Zalo; đã thêm điểm danh + số bàn + ngày âm để có lý do dùng
+- Hộp đồ khẩn cấp mùa bão lũ (lượt 02/12 tối) – cần nhưng chỉ dùng theo mùa, ít mở lại; danh sách đồ cần chuẩn bị dễ thành lời khuyên an toàn sai; để dành nếu nghĩ được cách dùng hằng ngày
+- Đổi đơn vị sào/mẫu/công đất + tính diện tích thửa (lượt 02/12 tối) – hữu ích cho nông dân nhưng dùng một lần rồi thôi, sào mỗi miền khác nhau dễ sai; để dành ghép vào app nông nghiệp khác
+- Đếm chuỗi hạt / bấm đếm số (lượt 03/12 sáng) – đơn giản, bình dân nhưng điện thoại và nhiều app đã có, ít lý do mở app riêng
+- Nhắc hạn giấy tờ xe, bảo hiểm, CCCD (lượt 03/12 sáng) – cần nhưng mỗi năm mở vài lần, giữ chân kém; ghép vào app khác nếu cần
+- Bé ghép vần có giọng đọc (lượt 03/12 sáng) – trình duyệt nhiều máy không có giọng tiếng Việt nên cốt lõi dễ hỏng; thay bằng Bé Tập Tô Chữ (giọng đọc chỉ là phụ)
+- Cữ Bú Của Bé – sổ ghi cữ bú/ngủ/thay tã cho bố mẹ có con sơ sinh (làm và đẩy lượt 03/12 sáng) – thầy bỏ, thay bằng Lịch Ca Làm; không làm lại ý này
+- Sổ tập tạ/gym ghi kg × số lần (lượt 03/12 chiều) – hay cho người tập thể thao nhưng lượt này đã có 3 sổ ghi chép; để dành lượt sau
+- Hứng lì xì rơi (lượt 03/12 chiều) – kéo hứng vật rơi quá đơn giản, khó giữ chân; chọn Chồng Bánh Chưng (canh thời điểm) cho dịp Tết
+- Câu cá ao làng giữ căng dây (lượt 03/12 chiều) – cơ chế mới, để dành lượt game sau
+- Sổ tập tạ/gym (lượt 03/12 tối, lần 2) – vẫn để dành; lượt này ưu tiên mùa thi HK1, người đi xe máy và thủ quỹ nhóm
+- Lịch tưới cây ban công (lượt 04/12 sáng, lần 2) – vẫn để dành; lượt này ưu tiên người tập thể thao, nội trợ, bán online, chính tả
+- Thực đơn "hôm nay ăn gì" quay ngẫu nhiên (lượt 04/12 sáng) – gần với Tủ Lạnh Nhà Mình cùng lượt và dễ thành vòng quay may rủi; để dành nếu ghép được với đồ có trong tủ
+- Hẹn giờ bếp nhiều nồi cùng lúc (lượt 04/12 chiều) – hữu ích cho nội trợ nhưng đồng hồ điện thoại đã có, ít độc đáo
+- Lời chúc Tết soạn sẵn theo người nhận (lượt 04/12 chiều) – theo mùa, cơ chế mẫu tin gần Tin Bán Hàng; để dành gần Tết nếu có cách khác
+- Thả diều giữ cao né chim (lượt 04/12 chiều, game) – nhấn giữ bay lên gần kiểu game chim vỗ cánh nổi tiếng và trùng nhóm né chướng ngại với Chào Mào Chạy; chọn Xe Bánh Mì (bán hàng theo đơn)
+- Bảng chữ to chạy chữ (lượt 04/12 tối) – điện thoại/app đèn LED đã có, ít lý do mở lại hằng ngày
+- Sổ thú cưng nhắc tẩy giun/tiêm phòng (lượt 04/12 tối) – cơ chế nhắc "x ngày/lần" trùng Vườn Nhà Mình, dễ dính lời khuyên thú y; để dành nếu có cách khác
+- Tính vật tư xây sửa nhà (gạch, sơn, xi măng) (lượt 04/12 tối) – dùng một lần rồi thôi, định mức mỗi nơi khác nhau dễ sai
+- Bé đánh răng 2 phút có hình chỉ vùng răng + sticker (lượt 05/12 sáng) – vui, giữ chân tốt nhưng kho đã có 3 app cho bé (Sao Bé Ngoan, Tô Chữ, Xem Đồng Hồ); để dành lượt sau
+- Lịch mùa vụ đếm ngày sau sạ (lượt 05/12 sáng) – hợp nông dân nhưng các mốc bón phân dễ thành lời khuyên nông nghiệp sai; kho vừa có Sổ Chăn Nuôi, để dành
+- Kính lúp camera đọc chữ nhỏ cho người lớn tuổi (lượt 05/12 sáng) – quyền camera trong vỏ APK WebView không chắc chạy, điện thoại đã có sẵn
+- Sổ hụi/họ (lượt 05/12 chiều) – dễ dính cờ bạc/tranh chấp tiền, không làm
+- Nhắc uống thuốc đúng giờ cho người lớn tuổi (lượt 05/12 chiều) – sát vạch "thuốc/liều dùng" trong mục An toàn, không làm
+- Đọc số thành chữ cho hoá đơn (lượt 05/12 chiều) – dùng một lần rồi thôi, giữ chân kém; ghép vào app bán hàng nếu cần
+- Rắn săn mồi nối đuôi vịt (lượt 05/12 chiều, game) – cơ chế quá cũ; chọn ghép ba ô xếp chồng đang thịnh. Để dành: trượt xe thoát hẻm kẹt xe (giải đố trượt khối, cần bộ giải BFS)
+- Nhắc hoá đơn định kỳ hằng tháng (lượt 05/12 tối) – gần Tới Ngày Lương (khoản phải trả) và Gas Gạo Nước; chọn Khoá Cửa Chưa (thói quen hằng ngày, chưa có trong kho)
+- Sổ công thức nấu ăn nhân khẩu phần (lượt 05/12 tối) – hay nhưng ít mở hằng ngày; để dành cho nội trợ
+- Đập muỗi/đập chuột chũi canh lúc trồi lên (lượt 05/12 tối, game) – gần Hũ Đom Đóm (chạm đúng lúc sáng); chọn Tâng Cầu (phản xạ có vật lý)
+- Chém trái cây vuốt ngang (lượt 05/12 tối, game) – lối chơi gắn chặt một game thương mại nổi tiếng
+- Thực đơn tuần chọn món theo dinh dưỡng/calo (lượt 06/12 sáng) – dễ thành lời khuyên dinh dưỡng; Hôm Nay Nấu Gì chỉ xoay vòng món cho đỡ ngán
+- Đếm ngày yêu nhau / kỷ niệm cặp đôi (lượt 06/12 sáng) – app có sẵn rất nhiều, ít độc đáo; chọn Báo Bình An cho nhóm kết nối
+- Sổ bài tập về nhà cho học sinh (lượt 06/12 sáng) – gần Ôn Thi Học Kỳ và thời khoá biểu đã loại; chọn Sổ Dạy Thêm cho phía thầy cô
+- Tìm điểm khác biệt sinh hình ngẫu nhiên (lượt 06/12 sáng, game) – để dành; lượt này chọn nối cặp (cơ chế chưa có, rất quen với người Việt)
+- Sổ lỗi sai ôn bài kiểm tra cho học sinh (lượt 06/12 chiều) – cơ chế ôn lặp lại gần Thẻ Nhớ và Ôn Thi Học Kỳ; chọn Bé Luyện Đọc cho phụ huynh tiểu học
+- Tính GPA tín chỉ đại học (lượt 06/12 chiều) – hữu ích nhưng mỗi kỳ mở vài lần, giữ chân kém
+- Đố chữ tiếng Việt kiểu Wordle (lượt 06/12 chiều, game, lần 2) – vẫn để dành; chọn tìm điểm khác nhau (đã để dành từ lượt sáng)
+- Đố chữ tiếng Việt kiểu Wordle (lượt 06/12 tối, game, lần 3) – vẫn để dành: bộ từ có dấu cần kiểm kỹ; lượt này chọn suy luận tô ô (logic không cần chữ)
+- Qua đường nhảy làn né xe (lượt 06/12 tối, game) – lối chơi gắn với game thương mại nổi tiếng, dễ bị xem là bắt chước; chọn nhịp điệu gõ trống (thể loại chưa có)
+- Đếm ngược Tết / sự kiện (lượt 06/12 tối) – điện thoại và nhiều app đã có, ít lý do mở lại; chọn Sổ Hẹn Khách cho tiểu thương ngành làm đẹp
+- Bé đánh răng 2 phút (lượt 07/12 sáng, lần 2) – vẫn để dành: kho thêm Bé Luyện Đọc, đã 4 app cho bé
+- Sổ trả góp nhiều khoản (lượt 07/12 sáng) – gần Tới Ngày Lương (khoản phải trả), mỗi tháng mở vài lần; chọn Soi Tin Lừa Đảo (mở mỗi khi có tin lạ + luyện mỗi ngày)
+- Ai mang gì đi tiệc/tất niên qua link (lượt 07/12 sáng) – hay cho mùa tất niên nhưng lượt này đã có Xếp Lịch Giải Đấu (ket-noi); để dành gần Tết
+- Đẩy bao lúa vào kho (giải đố đẩy thùng, lượt 07/12 sáng, game) – để dành, cần bộ sinh màn giải được; chọn đỡ bóng phá gạch (hành động, chưa có)
+- Sổ công thức nấu ăn / lời chúc Tết (lượt 07/12 chiều) – vẫn để dành; lượt này chọn Đặt Tính Rồi Tính (phụ huynh kèm con) và Danh Sách Khách Mời (mùa cưới cuối năm)
+- Ghép ba đổi chỗ (swap) kẹo/mứt Tết (lượt 07/12 chiều, game) – lối chơi gắn chặt game thương mại nổi tiếng; chọn loang màu (cơ chế chưa có). Vẫn để dành: đẩy bao lúa vào kho
+- Bé đánh răng 2 phút / sổ công thức nấu ăn (lượt 07/12 tối) – vẫn để dành; lượt này chọn Tiếng Êm Ru Ngủ (mở mỗi tối, hợp mọi nhà) 
+- Đố chữ kiểu Wordle (lượt 07/12 tối, game, lần 4) – vẫn để dành; lượt này chọn đẩy bao lúa (giải đố đã để dành 2 lần), xoay khay hứng (phản xạ) và đu dây (vật lý)
+- Ném phi tiêu vào khúc gỗ xoay (lượt 07/12 tối, game) – lối chơi gắn chặt một game thương mại nổi tiếng
+- Bé đánh răng 2 phút / sổ công thức nấu ăn / lời chúc Tết (lượt 08/12 sáng) – vẫn để dành; lượt này chọn QR Nhận Tiền (thanh toán QR ở chợ tăng mạnh), Phiếu Luyện Đề (học sinh 9, 12), Tiệc Góp Món (mùa tất niên), Sổ Tạm Ứng (dân văn phòng)
+- Sổ chạy bộ ghi km + tính pace (lượt 08/12 sáng) – chạy bộ đang thịnh nhưng người chạy đã quen app đồng hồ/Strava; để dành nếu có điểm khác
+- Sổ thợ sửa chữa + tra bảo hành (lượt 08/12 sáng) – gần Sổ Hẹn Khách và Sổ Thợ May (khách – dịch vụ – giá); để dành
+- Đố chữ kiểu Wordle (lượt 08/12 sáng, game, lần 5) – vẫn để dành; chọn ghép hình jigsaw (cơ chế chưa có, hợp người lớn tuổi)
+- Đồng hồ cờ tướng/cờ vua (lượt 09/12 sáng) – app có sẵn nhiều, ít độc đáo
+- Nhắc ngày ăn chay theo lịch âm (lượt 09/12 sáng) – gần Lịch Âm và Ngày Giỗ (đếm ngược rằm/mùng 1)
+- Đếm phiếu bầu lớp/tổ dân phố (lượt 09/12 sáng) – dùng vài lần mỗi năm, giữ chân kém
+- Cây gia phả đầy đủ (lượt 09/12 sáng) – nhiều dữ liệu cá nhân, nhập lâu; chọn Gọi Sao Cho Đúng (tra nhanh, không cần nhập người)
+- Sổ huyết áp/đường huyết (lượt 09/12 sáng) – sát vạch lời khuyên y tế, không làm
+- Đếm ngày về quê ăn Tết (lượt 09/12 sáng) – đếm ngược đã loại vì app có sẵn; Heo Đất Tết đã có phần chi Tết
+- Vặn ốc tháo ván / băng chuyền phân loại (lượt 09/12 sáng, game) – đang thịnh nhưng cơ chế "bỏ vào khay chờ, đủ 3 thì gom" trùng Gom Rổ Chợ Quê; chọn tìm từ trong lưới (thể loại chữ chưa có)
+- Dò mìn kiểu "bắt cua ruộng" (lượt 09/12 sáng, game) – để dành cho lượt game giải đố sau → đã làm lượt 9:42 cùng ngày (Bắt Cua Ruộng)
+- Kế hoạch lì xì + đổi tiền mới theo mệnh giá (lượt 09/12 9:42) – gần phần lì xì của Heo Đất Tết; để dành gần Tết nếu có điểm khác
+- Thử thách nhóm tập luyện/đọc sách qua link (lượt 09/12 9:42) – cơ chế "mỗi người tick hằng ngày, thẻ màu, chuỗi ngày" trùng Báo Bình An + Bỏ Được Rồi
+- QR wifi cho quán (lượt 09/12 9:42) – làm một lần rồi thôi, giữ chân kém
+- Thông báo cắt điện/cắt nước theo lịch điện lực (lượt 09/12 14:42) – số liệu bên ngoài dễ sai/lỗi thời, không có nguồn ổn định
+- Đồng hồ đếm giờ giặt/phơi đồ mùa nồm (lượt 09/12 14:42) – theo mùa, cơ chế hẹn giờ ít độc đáo
+- Sổ tiêm chủng cho bé (lượt 09/12 14:42) – sát vạch thông tin y tế (lịch tiêm thay đổi), không làm
+- Nối điểm cùng màu vẽ đường không cắt nhau (lượt 09/12 14:42, game) – gần Lùa Gà Về Chuồng (vẽ đường) và gắn một game thương mại; chọn nhảy lên cao tự bật
+- Đếm calo/thực đơn cho người tập (lượt 09/12 18:42) – sát vạch lời khuyên dinh dưỡng; chọn Thiệp Chúc Mừng (ket-noi, mùa Noel–Tết)
+- Sudoku mỗi ngày (lượt 09/12 18:42, game) – hay cho người lớn tuổi nhưng quá phổ biến; chọn giải đố một nét (cơ chế chưa có trong kho)
+- Gộp số trượt 4 hướng kiểu 2048 (lượt 09/12 18:42, game) – để dành; cần chủ đề Việt có chuỗi hình nâng cấp rõ ràng
+- Đo tiếng ồn lớp học bằng micro (lượt 10/12 sáng) – hay cho giáo viên nhưng vỏ APK không chắc có quyền micro, cốt lõi dễ hỏng
+- Tính giá vốn món ăn/giá bán sau phí sàn (lượt 10/12 sáng) – hữu ích cho tiểu thương nhưng mở vài lần rồi thôi; để dành
+- Bé tập tiêu tiền (nhận tờ tiền, trả tiền, thối tiền) (lượt 10/12 sáng) – để dành; kho đã nhiều app cho bé, cần tránh vẽ giống tiền thật
+- Gộp số trượt 4 hướng (lượt 10/12 sáng, game, lần 2) – vẫn để dành; chọn Ô Ăn Quan (chiến thuật dân gian, chưa có)
+- Che thông tin trong ảnh (số điện thoại, biển số) trước khi đăng / gắn giá lên ảnh bán hàng (lượt 10/12 chiều) – hay, nhưng vỏ APK chưa có chọn ảnh và lưu ảnh nên cốt lõi dễ hỏng; để dành khi nâng cấp vỏ
+- Giấy dán tủ lạnh nhắn nhau trong nhà qua link (lượt 10/12 chiều) – gần Báo Bình An và Nhóm Ẩn Danh; chọn Đủ Người Chưa
+- Bé đánh răng 2 phút (lượt 10/12 chiều) – đã gộp thành một chuyện trong Chuyện Có Bé, khỏi để dành nữa
+- Gánh hàng đặt món trái/phải cho cân (lượt 10/12 tối, game) – luôn đặt bên nhẹ là thắng, không có gì phải nghĩ; chọn Qua Cầu Khỉ (thăng bằng thật)
+- Bắn ô màu bằng băng chuyền (lượt 10/12 tối, game) – đang thịnh nhưng cần khay chờ, trùng Gom Rổ Chợ Quê
+- Cá lớn nuốt cá bé (lượt 10/12 tối, game) – quá quen, cơ chế lớn dần đã dùng ở Cuộn Rơm Khổng Lồ
+- Dọn nhà đón Tết mỗi ngày 10 phút (lượt 10/12 tối) – gần Ai Làm Hôm Nay và cơ chế "lâu chưa làm lên trước"; để dành sát Tết
+- Luyện gõ tiếng Việt Telex mỗi ngày (lượt 11/12 sáng) – hữu ích cho người lớn học máy tính nhưng trên điện thoại bàn phím mỗi máy một kiểu gõ, khó chấm công bằng; để dành
+- Viết đơn nhanh (xin nghỉ học cho con, nghỉ phép, đổi ca) (lượt 11/12 sáng) – mỗi năm dùng vài lần, giữ chân kém
+- Sổ nhận đặt hàng Tết (bánh chưng, giò chả) theo ngày giao (lượt 11/12 sáng) – gần Sổ Thợ May (đơn theo ngày hẹn) và Tin Bán Hàng
+- Bảng tìm số theo thứ tự 1→25 (lượt 11/12 sáng, game) – đơn giản, hợp người lớn tuổi nhưng ít chiều sâu; chọn vuốt gộp (đã để dành 2 lần, có chủ đề lúa)
+- Đồng hồ giờ kiểm tra chiếu lên lớp (lượt 11/12 14:42) – hẹn giờ điện thoại đã làm được, khó khác biệt
+- Tính tuổi ta/tuổi mụ, con giáp cả nhà (lượt 11/12 14:42) – dùng vài lần rồi thôi, giữ chân kém
+- Đo size nhẫn/vật nhỏ bằng thẻ đặt lên màn hình (lượt 11/12 14:42) – dùng một lần, sai số theo máy
+- Sổ gọi món theo bàn cho quán nhỏ (lượt 11/12 14:42) – gần Bấm Giờ Tính Tiền (bàn + món kèm) và Bảng Giá Tiệm
+- Giải nghĩa tiếng lóng giới trẻ cho bố mẹ (lượt 11/12 14:42) – từ lóng lỗi thời nhanh, dễ lẫn từ thô tục
+- Đua ghe ngo chạm luân phiên hai nút (lượt 11/12 14:42, game) – đơn điệu, nhanh chán; chọn trí nhớ chuỗi âm thanh
+
+- Cắt dây thả kẹo cho con vật ăn (lượt 11/12 18:42, game) – lối chơi gắn chặt một game thương mại nổi tiếng; chọn sút phạt vuốt cong (vật lý)
+- Lăn dừa đổ chai kiểu bowling / ném còn qua vòng (lượt 11/12 18:42, game) – gần Bắn Bi Sân Đất (va chạm) và Ném Dép (ném vòng cung)
+- Đoán chữ kiểu Wordle (lượt 11/12 18:42, game, lần 6) – vẫn để dành; chọn bắc cầu nối đảo (logic số, chưa có)
+- Sổ sắm Tết theo ngân sách (lượt 11/12 18:42) – trùng Sổ Đi Chợ, Heo Đất Tết, Khoan Hãy Mua; chọn sổ nhận hàng giùm (mùa mua online cuối năm)
+- Lãi vay thật bao nhiêu (lãi phẳng vs dư nợ giảm dần) (lượt 12/12 sáng) – hữu ích chống bẫy vay nhưng dùng vài lần rồi thôi, sát vạch tư vấn tài chính; chọn Sổ Hàng Khoán (mở mỗi ngày)
+- Ghép xe về quê ăn Tết qua link (lượt 12/12 sáng) – hợp mùa nhưng chỉ dùng vài tuần/năm và dính chuyện đi chung xe với người chưa quen; chọn Thay Ca Nuôi Bệnh
+- Ni-vô/thước đo góc bằng cảm biến điện thoại (lượt 12/12 sáng) – thợ xây, treo tranh dùng thỉnh thoảng, giữ chân kém
+- Lật thẻ tìm cặp trí nhớ (lượt 12/12 sáng, game) – quá quen, gần Nối Hình Đồng Quê; chọn Đếm Thú Qua Cầu (quan sát vật chuyển động, chưa có)
+- Nặn gốm xoay bàn khớp hình mẫu (lượt 12/12 sáng, game) – lạ nhưng khó chấm điểm công bằng trên màn nhỏ; để dành
+- Hũ đếm tiền lẻ / máy tính chia hoá đơn theo món kèm VAT (lượt 12/12 14:42) – gần Chia Tiền và Đếm Tiền Két; chọn Giờ Làm Của Mình
+- Từ điển tiếng ba miền (mè/vừng, mô/răng/rứa) + đố từ mỗi ngày (lượt 12/12 14:42) – vui, hợp người đi làm xa quê nhưng cần bộ từ kiểm kỹ theo vùng; để dành
+- Sổ ruộng chi phí theo vụ từng thửa (lượt 12/12 14:42) – khung giống Sổ Chăn Nuôi (lứa → vụ), dễ thành đổi tên
+- Thổi bóng bay nhấn giữ vừa vạch / rót nước mía đầy ly (lượt 12/12 14:42, game) – một nhịp nhấn giữ, nhanh chán; chọn phản ứng dây chuyền
+- Khoanh vòng bắt chuồn chuồn (lượt 12/12 14:42, game) – lạ, để dành cho lượt game sau
+- Sổ vàng có giá vàng tự động cập nhật (lượt 12/12 18:42) – số liệu bên ngoài dễ sai/lỗi thời, sát vạch tư vấn đầu tư; Sổ Vàng Nhà Mình để người dùng tự ghi giá tiệm
+- Chém trái cây vuốt ngang / rắn săn mồi (lượt 12/12 18:42, game, cân nhắc lại) – vẫn loại vì gắn game thương mại / cơ chế quá cũ; chọn khoanh vòng bắt chuồn chuồn (đã để dành) và nghiêng mê cung (chưa có điều khiển nghiêng)
+- Thẻ “tổng kết năm của tôi” để khoe cuối năm (lượt 13/12 sáng) – hợp tháng 12 nhưng dùng một lần/năm, gần Mỗi Ngày Một Dòng (đã có tổng kết năm); chọn Thư Hẹn Ngày Mở
+- Ông bà tập dùng điện thoại (chạm, vuốt, gõ chữ, nhận biết tin lừa) (lượt 13/12 sáng) – hay, để dành; cần thiết kế bài học kỹ, gần Soi Tin Lừa Đảo/Màn Hình Chữ To
+- Kiểm tra phiếu lương công nhân (tăng ca 150/200/300%, trừ bảo hiểm) (lượt 13/12 sáng) – gần Chấm Công, Giờ Làm Của Mình; tỷ lệ bảo hiểm dễ lỗi thời
+- Cờ caro đấu máy (lượt 13/12 sáng, game) – rất được học sinh ưa nhưng phòng chơi chung theo seed khó tính điểm công bằng (đấu máy, mỗi người một ván khác); chọn pha màu
+- Né vật rơi kéo nhân vật qua lại (lượt 13/12 14:42, game) – quá đơn giản, gần Khay Mứt Tết; ghép phần né vào Bong Bóng Đuổi Quạ (vừa bắn vừa né)
+- Ông bà tập dùng điện thoại (lượt 13/12 14:42, lần 2) – vẫn để dành; lượt này chọn 34 Tỉnh Thành Mới (học tập, hợp nhu cầu đổi địa chỉ sau sáp nhập)
+- Thả cá cho cò / thả hàng trúng đích đang di chuyển (lượt 13/12 18:42, game) – gần Chồng Bánh Chưng (canh thời điểm thả); chọn bàn bi hai cần gạt (vật lý chưa có)
+- Lật bánh xèo nhiều chảo cùng lúc (lượt 13/12 18:42, game) – canh lúc chín gần Hũ Đom Đóm và nấu ăn gần Xe Bánh Mì; chọn bẻ ghi đường ray
+- Sổ chạy bộ/đổi tiền lì xì/dọn nhà đón Tết (lượt 13/12 18:42) – vẫn để dành; lượt này chọn Sổ Giữ Xe (người giữ xe chưa có app nào trong kho, mở cả ngày)
+- Danh bạ lớp/nhóm qua link (lượt 14/12 sáng) – tiện nhưng gom số điện thoại của nhiều người vào một link chung, dễ lộ thông tin cá nhân; chọn Sinh Nhật Cả Nhóm (chỉ tên + ngày sinh)
+- Nhờ mua giùm khi đi chợ qua link (lượt 14/12 sáng) – gần Đặt Cơm Chung (link → mỗi người ghi món → người gom tổng hợp)
+- Tháp Hà Nội (lượt 14/12 sáng, game) – lời giải cố định, chơi vài lần là thuộc; chọn nhảy quân ăn quân trên lá sen (bàn sinh ngẫu nhiên, luôn giải được)
+- Ném đá trúng vịt / bắn ná trên sông (lượt 14/12 sáng, game) – ném vào con vật sống, dễ thành bạo lực với động vật; Ném Đá Thia Lia chỉ có lục bình, lá sen, phao
+- Xếp ô mũi tên thoát ra (arrow puzzle, lượt 16/12 sáng, game) – đang thịnh nhưng trùng Vịt Ra Ao (chạm cho vật đi thẳng ra ngoài); chọn trượt ghe tự do 4 hướng về bến cùng màu
+- Hứng nước mưa vẽ đường dẫn hạt nước vào lu (lượt 16/12 sáng, game) – gần Lăn Bưởi Vào Rổ (vẽ đường có vật lý); chọn Trượt Cỏ Đồi Thông
+- Thuộc bảng cửu chương theo từng phép hay sai (lượt 16/12 sáng) – gần Tính Nhẩm Mỗi Ngày (bài nhẩm theo ngày); chọn Giải Hệ Phương Trình từng bước cho mùa thi HK1 lớp 9
+- Sổ chạy bộ / đếm calo (lượt 16/12 14:42) – vẫn để dành; lượt này chọn máy nhịp tập đàn (nhóm người học nhạc chưa có trong kho, mở mỗi ngày khi tập)
+- Cờ caro / bắn nhau theo lượt (lượt 16/12 14:42, game) – phòng chơi chung chỉ so điểm nên đấu máy theo lượt chọn kiểu vây bắt chuột (luật 1 dòng, ván 1–2 phút)
+- Ghép chữ thành từ tiếng Việt (anagram) (lượt 16/12 14:42, game) – cần kho từ lớn chuẩn, giống lý do đã để dành đố chữ kiểu Wordle
+- Thả diều giữ độ cao (lượt 16/12 18:42, game) – một chạm bay lên kiểu vỗ cánh gần Chào Mào Chạy; chọn Sào Tre Qua Mương (nhấn giữ ước lượng độ dài, chưa có)
+- Xếp khách lên xe theo màu (bus jam) (lượt 16/12 18:42, game) – chạm xe chạy ra gần Vịt Ra Ao/Ghe Về Bến; chọn tháo ốc theo lớp
+- Thử thách thói quen nhóm qua link (lượt 16/12 18:42, lần 2) – vẫn trùng Báo Bình An + Bỏ Được Rồi; chọn Bỏ Phiếu Kín
+- Thuộc lòng/luyện nghe tiếng Anh, phương trình bậc hai từng bước (lượt 17/12 sáng) – gần Năm Câu Tiếng Anh và chuỗi app giải toán từng bước; chọn Ông Bà Học Điện Thoại (đã để dành 2 lần, hợp phong trào Bình dân học vụ số)
+- Đua thuyền rồng né đá / hứng đĩa bay (lượt 17/12 sáng, game) – né vật đã loại vì quá đơn giản; chọn lách tường tạo dáng (phản xạ + nhận dạng), xếp chồng lục giác và thủ đường đặt trụ
+- Lời chúc Tết soạn sẵn / sổ bảo hành đồ điện gia dụng (lượt 17/12 chiều) – theo mùa hoặc mở vài lần/năm; chọn Đồ Cất Ở Đâu (mở mỗi khi cần tìm đồ, mùa dọn nhà Tết)
+- Tính ra 24 / đố phép tính bốn số (lượt 17/12 chiều, game) – hợp học sinh nhưng cùng nhóm giải đố với Vá Chăn trong lượt; để dành
+- Gắp thú bông canh lúc thả móc (lượt 17/12 chiều, game) – gần Thợ Đào Vàng (móc đung đưa gắp vật) và dễ gợi máy gắp ăn tiền
+
+- Hội chợ đố vui trực tiếp kiểu bấm chuông trả lời cùng lúc qua link (lượt 17/12 tối) – nhiều máy ghi cùng một tài liệu trong vài giây dễ xung đột, mạng yếu là hỏng cuộc chơi; chọn Truy Tìm Kho Báu (mỗi đội ghi thưa)
+- Gà con qua lộ nhảy làn né xe (lượt 17/12 tối, game, lần 2) – vẫn gắn game thương mại nổi tiếng; chọn Cắm Nến Bánh Kem (phóng vào mục tiêu xoay, hình riêng không vũ khí)
+- Tính diện tích, chu vi hình học tiểu học từng bước (lượt 18/12 sáng) – hữu ích nhưng gần Giải Tam Giác/Đổi Đơn Vị và chỉ mở khi có bài; chọn toán sơ đồ đoạn thẳng (có luyện mỗi ngày)
+- Ném nón lá vuốt cong vòng qua vật cản (lượt 18/12 sáng, game) – vuốt cong tạo xoáy đã có ở Sút Bóng Sân Làng; chọn lăn khối nhớ mặt
+- Ném nón lá trúng cọc / kéo co chạm theo nhịp (lượt 18/12 sáng, game) – ném vòng đã loại vì gần Bắn Bi, chạm luân phiên đã loại vì đơn điệu; chọn lái xe lùi chuồng
+- Kiểm kê hàng tồn cuối năm cho tạp hoá (lượt 18/12 14:42) – hữu ích nhưng mỗi tháng mở một lần, gần Bảng Giá Tiệm Mình; chọn Báo Giá Thợ (thợ báo giá nhiều khách mỗi tuần)
+- Xếp hình bảy mảnh (tangram) ghép bóng (lượt 18/12 14:42, game) – cùng cốt lấp kín hình bằng mảnh như Vá Chăn Bà Ngoại; chọn xoay vòng hàng/cột
+- Mạch dây điện nối nguồn xoay ô (lượt 18/12 14:42, game) – gần Dẫn Nước Vô Ruộng (xoay ống); chọn xoay vòng cả hàng/cột
+- Đố màu chữ (Stroop) chạm màu mực (lượt 18/12 14:42, game) – phân loại nhanh gần Lựa Hàng Chợ Sớm; chọn chụp ảnh canh khoảnh khắc
+- Nhắc nấu cơm/hẹn giờ nồi cơm, lịch trực bếp xoay vòng (lượt 18/12 18:42) – đồng hồ điện thoại đã có / gần Ai Làm Hôm Nay; chọn Báo Cơm Nhà (báo ăn – không ăn, đếm suất, chia tiền chợ theo suất)
+- Lướt đồi cát nhấn giữ ép dốc / vây chuột ô lục giác / gộp số trượt (lượt 18/12 18:42, game) – kiểm lại thì kho đã có Trượt Cỏ Đồi Thông, Vây Chuột Đồng, Dồn Lúa Về Kho; chọn nhún đu cộng hưởng, xếp chữ ca dao, kẻ nét khép ô
 - Gõ số tiền bằng chữ thuần tuý (lượt 19/12 sáng) – web/Excel có sẵn nhiều; chỉ làm khi gộp thêm chữ ➜ số kiểu nói tắt, hàng – lớp, La Mã và luyện tập cho học sinh (Đọc Số Thành Chữ)
 - Đường ngoằn ngoèo chạm đổi hướng chéo (lượt 19/12 sáng, game) – hay nhưng cùng nhóm phản xạ một chạm với Hai Xe Về Quê trong lượt; để dành
 - Đánh gôn mini kéo thả bóng qua vật cản (lượt 19/12 sáng, game) – kéo ngược búng bóng nhìn từ trên trùng Bắn Bi Sân Đất; chọn vẽ tay ước lượng hình
