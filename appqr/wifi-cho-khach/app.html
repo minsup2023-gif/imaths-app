@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wifi Cho Khách</title>
+<meta name="theme-color" content="#0c8599">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#0c8599;--cd:#0b6b7a;--tx:#10262b;--mu:#5b7177;--lt:#e3fafc;--bd:#cfe7ea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f1f8f9;color:var(--tx);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px}
+.top b{font-size:20px;color:var(--cd)}
+.top a{font-size:13px;color:var(--mu);text-decoration:none}
+main{flex:1;padding:0 12px 12px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--bd);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.add{border-style:dashed;color:var(--c)}
+.card{background:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 4px 18px rgba(12,133,153,.12);border:1px solid var(--bd)}
+.nm{text-align:center;font-size:15px;font-weight:700;color:var(--mu);margin-bottom:6px;word-break:break-word}
+.qrbox{display:flex;justify-content:center;margin:2px auto 4px;cursor:zoom-in}
+.qrbox canvas{width:230px;height:230px;image-rendering:pixelated;border-radius:10px;border:1px solid #e5eef0}
+.hint{text-align:center;font-size:13.5px;color:var(--mu);margin:2px 0 10px}
+.row{background:var(--lt);border-radius:14px;padding:9px 12px;margin-top:8px}
+.row .lb{font-size:12.5px;color:var(--mu);font-weight:600}
+.row .vl{font-size:22px;font-weight:800;word-break:break-all;line-height:1.3}
+.row .vl.pw{font-family:ui-monospace,'Roboto Mono',Menlo,monospace;letter-spacing:1.5px}
+.pwline{display:flex;align-items:center;gap:8px}
+.pwline .vl{flex:1}
+.eye{border:none;background:#fff;border-radius:10px;width:42px;height:42px;font-size:20px;flex:none}
+.ch-d{color:#1864ab}.ch-u{color:#c92a2a}.ch-s{color:#d9480f;background:#fff4e6;border-radius:4px}.ch-sp{background:#ffe3e3;border-radius:4px;padding:0 3px}
+.legend{font-size:12px;color:var(--mu);margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{border:none;border-radius:16px;padding:13px 10px;font-size:15.5px;font-weight:800;background:var(--c);color:#fff;box-shadow:0 3px 0 var(--cd);line-height:1.25}
+.btn.w{background:#fff;color:var(--cd);border:2px solid var(--bd);box-shadow:none}
+.btn.o{background:#f08c00;box-shadow:0 3px 0 #b06600}
+.btn.full{grid-column:1/-1;font-size:17px;padding:15px}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.tips{background:#fff;border-radius:16px;padding:10px 13px;margin-top:12px;font-size:13.5px;line-height:1.55;color:#33474c;border:1px solid var(--bd)}
+.tips b{color:var(--cd)}
+.empty{text-align:center;padding:20px 10px}
+.empty .big{font-size:64px;line-height:1}
+.empty h1{font-size:24px;margin:10px 0 6px;color:var(--cd)}
+.empty p{font-size:15px;line-height:1.55;color:#33474c}
+#adw{text-align:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(10,30,35,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.ov.hide{display:none}
+.sh{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.sh h2{margin:0 0 8px;font-size:20px;color:var(--cd)}
+.f{margin-top:10px}
+.f label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.f input[type=text],.f input:not([type]){width:100%;border:2px solid var(--bd);border-radius:12px;padding:11px 12px;font-size:17px;background:#fbfefe}
+.f input:focus{outline:none;border-color:var(--c)}
+.f .sub{font-size:12.5px;color:var(--mu);margin-top:3px;line-height:1.45}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--bd);background:#fff;border-radius:12px;padding:9px 11px;font-size:14.5px;font-weight:700}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.err{color:#c92a2a;font-size:13.5px;font-weight:700;margin-top:4px;min-height:1px}
+.warn{color:#b35c00;font-size:13px;margin-top:4px}
+.pwin{display:flex;gap:6px}
+.pwin input{flex:1;font-family:ui-monospace,Menlo,monospace}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px}
+.ck input{width:22px;height:22px}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts .btn{flex:1}
+.del{display:block;margin:12px auto 0;border:none;background:none;color:#c92a2a;font-weight:700;font-size:14.5px;padding:8px}
+/* phóng to */
+#big{position:fixed;inset:0;background:#fff;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+#big.hide{display:none}
+#big canvas{width:min(86vw,62vh,420px);height:min(86vw,62vh,420px);image-rendering:pixelated}
+#big .s1{font-size:16px;color:var(--mu);margin-top:10px}
+#big .s2{font-size:28px;font-weight:800;word-break:break-all;margin-top:2px}
+#big .s3{font-size:30px;font-weight:800;font-family:ui-monospace,Menlo,monospace;word-break:break-all;margin-top:2px;letter-spacing:2px}
+#big .x{position:absolute;top:12px;right:12px;border:none;background:#eef5f6;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:800}
+#big .t{font-size:20px;font-weight:800;color:var(--cd);margin-bottom:10px}
+/* đánh vần */
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sp div{border:2px solid var(--bd);border-radius:12px;padding:5px 8px;text-align:center;min-width:58px}
+.sp b{display:block;font-size:26px;font-family:ui-monospace,Menlo,monospace;line-height:1.2}
+.sp span{font-size:11.5px;color:var(--mu);font-weight:600}
+.sp div.u{border-color:#ffc9c9}.sp div.d{border-color:#a5d8ff}.sp div.s{border-color:#ffd8a8}
+.sp div.cur{background:#fff3bf}
+.sw{display:flex;gap:8px}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--bd)}
+.sw button.on{box-shadow:0 0 0 3px var(--tx)}
+#cprev{width:100%;border-radius:12px;border:1px solid var(--bd);margin-top:10px;display:block}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#10262b;color:#fff;padding:10px 16px;border-radius:14px;font-size:14.5px;font-weight:700;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><b>📶 Wifi Cho Khách</b><a href="{{HUB}}">← Thêm app</a></div>
+  <main id="main"></main>
+  <div id="adw"><!--AQ_AD--></div>
+</div>
+<div class="ov hide" id="ov"><div class="sh" id="sh"></div></div>
+<div id="big" class="hide"></div>
+<div id="toast"></div>
+<script>
+(function(){
+'use strict';
+var P='wfk_';
+function ld(k,d){try{var v=localStorage.getItem(P+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.opacity=0},2000)}
+function u8len(s){return unescape(encodeURIComponent(s)).length}
+
+/* Mã QR tự tạo (chế độ byte, mức sửa lỗi M) */
+function QR(text){
+  var data=Array.from(unescape(encodeURIComponent(text))).map(function(c){return c.charCodeAt(0)});
+  var ECC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],NB=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+  function raw(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+  function cap(v){return Math.floor(raw(v)/8)-ECC[v]*NB[v]}
+  var ver=1;for(;ver<=20;ver++){var cb=ver<10?8:16;if(4+cb+data.length*8<=cap(ver)*8)break}
+  if(ver>20)return null;
+  var bits=[];function put(v,n){for(var i=n-1;i>=0;i--)bits.push((v>>>i)&1)}
+  put(4,4);put(data.length,ver<10?8:16);data.forEach(function(b){put(b,8)});
+  var capB=cap(ver)*8;put(0,Math.min(4,capB-bits.length));put(0,(8-bits.length%8)%8);
+  for(var p=0xEC;bits.length<capB;p^=0xEC^0x11)put(p,8);
+  var dc=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=b<<1|bits[i+j];dc.push(b)}
+  function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255}
+  var d=ECC[ver],dv=[];for(i=0;i<d-1;i++)dv.push(0);dv.push(1);var root=1;
+  for(i=0;i<d;i++){for(j=0;j<d;j++){dv[j]=mul(dv[j],root);if(j+1<d)dv[j]^=dv[j+1]}root=mul(root,2)}
+  function rem(dat){var r=dv.map(function(){return 0});dat.forEach(function(b){var f=b^r.shift();r.push(0);for(var i=0;i<d;i++)r[i]^=mul(dv[i],f)});return r}
+  var nb=NB[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),blocks=[],k=0;
+  for(i=0;i<nb;i++){var dl=sl-d+(i<ns?0:1),dat=dc.slice(k,k+dl);k+=dl;var e=rem(dat);if(i<ns)dat.push(0);blocks.push(dat.concat(e))}
+  var all=[];for(i=0;i<blocks[0].length;i++)for(j=0;j<nb;j++)if(i!==sl-d||j>=ns)all.push(blocks[j][i]);
+  var N=ver*4+17,M=[],F=[];for(i=0;i<N;i++){M.push(new Array(N).fill(false));F.push(new Array(N).fill(false))}
+  function set(x,y,v){M[y][x]=v;F[y][x]=true}
+  for(i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  [[3,3],[N-4,3],[3,N-4]].forEach(function(c){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var xx=c[0]+dx,yy=c[1]+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N){var ds=Math.max(Math.abs(dx),Math.abs(dy));set(xx,yy,ds!==2&&ds!==4)}}});
+  if(ver>1){var na=Math.floor(ver/7)+2,st=Math.ceil((ver*4+4)/(na*2-2))*2,al=[6];for(var ps=N-7;al.length<na;ps-=st)al.splice(1,0,ps);
+    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++)set(al[i]+dx2,al[j]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1)}}
+  function fmt(mask){var dd=mask,r=dd;for(var i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);var b=((dd<<10)|r)^0x5412;function g(i){return((b>>>i)&1)!==0}
+    for(i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(i=9;i<15;i++)set(14-i,8,g(i));
+    for(i=0;i<8;i++)set(N-1-i,8,g(i));for(i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true)}
+  fmt(0);
+  if(ver>=7){var r2=ver;for(i=0;i<12;i++)r2=(r2<<1)^((r2>>>11)*0x1F25);var vb=ver<<12|r2;for(i=0;i<18;i++){var bt=((vb>>>i)&1)!==0,a=N-11+i%3,bb=Math.floor(i/3);set(a,bb,bt);set(bb,a,bt)}}
+  var bi=0;for(var right=N-1;right>=1;right-=2){if(right===6)right=5;for(var vt=0;vt<N;vt++)for(j=0;j<2;j++){var x=right-j,up=((right+1)&2)===0,y=up?N-1-vt:vt;if(!F[y][x]&&bi<all.length*8){M[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++}}}
+  function mk(m,x,y){switch(m){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0}}
+  function apply(m){for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(!F[y][x]&&mk(m,x,y))M[y][x]=!M[y][x]}
+  function pen(){var p=0,y,x,run,c,dark=0;
+    for(y=0;y<N;y++){run=1;for(x=1;x<=N;x++){if(x<N&&M[y][x]===M[y][x-1])run++;else{if(run>=5)p+=run-2;run=1}}}
+    for(x=0;x<N;x++){run=1;for(y=1;y<=N;y++){if(y<N&&M[y][x]===M[y-1][x])run++;else{if(run>=5)p+=run-2;run=1}}}
+    for(y=0;y<N-1;y++)for(x=0;x<N-1;x++){c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+    for(y=0;y<N;y++)for(x=0;x<N;x++)if(M[y][x])dark++;p+=Math.floor(Math.abs(dark*20-N*N*10)/(N*N))*10;return p}
+  var best=0,bp=1e9;for(var m=0;m<8;m++){apply(m);fmt(m);var pp=pen();if(pp<bp){bp=pp;best=m}apply(m)}
+  apply(best);fmt(best);return M}
+
+
+/* ===== chuỗi mã wifi (chuẩn WIFI: mà camera Android/iPhone đọc được) ===== */
+function wesc(s){return String(s).replace(/([\\;,:"])/g,'\\$1')}
+function wifiStr(n){if(n.sec==='nopass')return 'WIFI:T:nopass;S:'+wesc(n.ssid)+';'+(n.hid?'H:true;':'')+';';
+  return 'WIFI:T:'+(n.sec==='WEP'?'WEP':'WPA')+';S:'+wesc(n.ssid)+';P:'+wesc(n.pass)+';'+(n.hid?'H:true;':'')+';'}
+
+/* ===== ký tự mật khẩu ===== */
+var SYM={'@':'a còng','#':'thăng','.':'dấu chấm','_':'gạch dưới','-':'gạch ngang','!':'chấm than','$':'đô la','&':'và','*':'sao','+':'cộng','=':'bằng','?':'chấm hỏi','/':'gạch chéo','\\':'gạch ngược',' ':'dấu cách',',':'dấu phẩy',':':'hai chấm',';':'chấm phẩy','%':'phần trăm','^':'mũ','(':'mở ngoặc',')':'đóng ngoặc','~':'dấu ngã','"':'nháy kép',"'":'nháy đơn','<':'nhỏ hơn','>':'lớn hơn','[':'mở ngoặc vuông',']':'đóng ngoặc vuông','{':'mở ngoặc nhọn','}':'đóng ngoặc nhọn','|':'gạch đứng','`':'dấu huyền'};
+var DIG=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+var NOTE={'0':'số không','O':'chữ O hoa','o':'chữ o thường','1':'số một','l':'chữ L thường','I':'chữ i HOA'};
+function kind(c){if(/[0-9]/.test(c))return 'd';if(/[A-Z]/.test(c))return 'u';if(/[a-z]/.test(c))return 'l';return 's'}
+function spell(c){var k=kind(c);if(k==='d')return 'số '+DIG[+c];if(k==='u')return c+' hoa';if(k==='l')return c+' thường';return SYM[c]||'ký hiệu'}
+function say(c){var k=kind(c);if(k==='d')return 'số '+DIG[+c];if(k==='u')return 'chữ '+c+' hoa';if(k==='l')return 'chữ '+c+' thường';return SYM[c]||'ký hiệu'}
+function pwHtml(s){var h='';Array.from(s).forEach(function(c){var k=kind(c);h+=c===' '?'<span class="ch-sp">␣</span>':k==='l'?esc(c):'<span class="ch-'+k+'">'+esc(c)+'</span>'});return h}
+function ambig(s){var f={};Array.from(s).forEach(function(c){if(NOTE[c])f[c]=1});var r=[];if(f['0']||f['O']){['0','O','o'].forEach(function(c){if(f[c])r.push(c)})}var g=['1','l','I'].filter(function(c){return f[c]});if(g.length>=2)r=r.concat(g);return r}
+
+/* ===== dữ liệu ===== */
+var nets=ld('nets',[]),cur=ld('cur',null),showPw=ld('show',true),cardCfg=ld('card',{title:'Wifi miễn phí',shop:'',col:0,pw:true});
+if(!Array.isArray(nets))nets=[];
+function curNet(){for(var i=0;i<nets.length;i++)if(nets[i].id===cur)return nets[i];return nets[0]||null}
+function saveNets(){sv('nets',nets);sv('cur',cur)}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* ===== màn chính ===== */
+function render(){var m=$('main'),n=curNet();
+  if(!n){m.innerHTML='<div class="empty"><div class="big">📶</div><h1>Khách hỏi wifi?<br>Đưa mã là xong!</h1><p>Lưu tên wifi và mật khẩu một lần. Lần sau khách hỏi, mở app ra là có <b>mã QR</b> để khách quét vào mạng, và <b>mật khẩu chữ to</b> để đọc cho khách.</p><div class="grid"><button class="btn full" data-a="add">＋ Thêm wifi đầu tiên</button></div>'+
+    '<div class="tips" style="text-align:left">📌 <b>Tên wifi và mật khẩu ở đâu?</b> Thường in trên tem dán dưới cục modem/cục phát wifi: dòng <b>SSID</b> hoặc <b>Wi-Fi Name</b> là tên, dòng <b>Password</b>, <b>Key</b> hoặc <b>WPA Key</b> là mật khẩu. Nếu đã đổi mật khẩu thì nhập mật khẩu mới.<br>🔒 Mật khẩu chỉ lưu trên máy của bạn, không gửi đi đâu.</div></div>';return}
+  cur=n.id;
+  var ch='<div class="chips">';nets.forEach(function(x){ch+='<button class="chip'+(x.id===n.id?' on':'')+'" data-a="pick" data-id="'+x.id+'">'+esc(x.name||x.ssid)+'</button>'});ch+='<button class="chip add" data-a="add">＋ Thêm</button></div>';
+  var pw=n.sec==='nopass'?'<div class="row"><div class="lb">Mật khẩu</div><div class="vl" style="font-size:18px">Không cần mật khẩu</div></div>':
+    '<div class="row"><div class="lb">Mật khẩu ('+Array.from(n.pass).length+' ký tự)</div><div class="pwline"><div class="vl pw">'+(showPw?pwHtml(n.pass):'••••••••')+'</div><button class="eye" data-a="eye" aria-label="Ẩn hiện mật khẩu">'+(showPw?'🙈':'👁')+'</button></div>'+(showPw?'<div class="legend"><span class="ch-u">ĐỎ = chữ HOA</span> · <span class="ch-d">xanh = số</span> · <span class="ch-s">cam = ký hiệu</span> · đen = chữ thường</div>':'')+'</div>';
+  var am=n.sec==='nopass'?[]:ambig(n.pass);
+  m.innerHTML=ch+'<div class="card"><div class="nm">'+esc(n.name||'Wifi')+'</div><div class="qrbox" data-a="big"><canvas id="qr"></canvas></div><div class="hint">Khách mở <b>camera</b> điện thoại, đưa vào mã là vào mạng</div>'+
+    '<div class="row"><div class="lb">Tên wifi'+(n.hid?' (wifi ẩn)':'')+'</div><div class="vl">'+esc(n.ssid)+'</div></div>'+pw+
+    (am.length?'<div class="warn">⚠️ Mật khẩu có ký tự dễ nhầm ('+am.map(function(c){return '“'+esc(c)+'” = '+NOTE[c]}).join(', ')+'). Bấm “Đánh vần” khi đọc cho khách.</div>':'')+
+    '<div class="grid"><button class="btn full" data-a="big">🔍 Phóng to cho khách quét</button>'+
+    (n.sec!=='nopass'?'<button class="btn w" data-a="copy">📋 Chép mật khẩu</button><button class="btn w" data-a="spell">🔤 Đánh vần</button>':'')+
+    '<button class="btn w" data-a="send">📤 Gửi qua Zalo</button><button class="btn w" data-a="card">🖼 Bảng dán quầy</button>'+
+    '<button class="btn w" data-a="edit">✏️ Sửa wifi này</button><button class="btn w" data-a="add">＋ Wifi khác</button></div></div>'+
+    '<div class="tips">💡 <b>Mẹo:</b> Bấm “Bảng dán quầy” để làm tấm bảng có mã QR, in ra dán ở quầy, bàn hoặc cửa phòng – khách tự quét, khỏi hỏi.<br>📱 Điện thoại đời cũ không quét được thì đọc mật khẩu: <span class="ch-u">chữ đỏ</span> là chữ HOA.<br>🔁 Đổi mật khẩu modem xong nhớ bấm “Sửa” cập nhật ở đây.</div>';
+  var cv=$('qr');var M=QR(wifiStr(n));if(M){drawM(cv,M,8)}}
+function drawM(cv,M,scale){var N=M.length,q=3,sz=(N+q*2)*scale;cv.width=sz;cv.height=sz;var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,sz,sz);g.fillStyle='#000';
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(M[y][x])g.fillRect((x+q)*scale,(y+q)*scale,scale,scale)}
+
+/* ===== sheet ===== */
+function sheet(h){$('sh').innerHTML=h;$('ov').classList.remove('hide');$('sh').scrollTop=0}
+function closeSheet(){$('ov').classList.add('hide');$('sh').innerHTML='';stopSpeak()}
+$('ov').addEventListener('click',function(e){if(e.target===$('ov'))closeSheet()});
+
+var fm=null;
+function form(n){fm=n?{id:n.id,name:n.name||'',ssid:n.ssid,pass:n.pass||'',sec:n.sec||'WPA',hid:!!n.hid}:{id:null,name:'',ssid:'',pass:'',sec:'WPA',hid:false};
+  sheet('<h2>'+(n?'Sửa wifi':'Thêm wifi')+'</h2>'+
+  '<div class="f"><label for="fName">Đặt tên gọi cho dễ nhớ</label><input id="fName" maxlength="30" placeholder="Vd: Wifi quán, Wifi tầng 2, Phòng trọ" value="'+esc(fm.name)+'"></div>'+
+  '<div class="f"><label for="fSsid">Tên wifi (đúng từng chữ, cả hoa thường)</label><input id="fSsid" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Vd: Quan Ca Phe Mai" value="'+esc(fm.ssid)+'"><div class="sub">Xem trong Cài đặt → Wi-Fi của điện thoại đang vào mạng đó, hoặc tem dưới modem (dòng SSID).</div><div class="err" id="eSsid"></div></div>'+
+  '<div class="f"><label>Wifi có mật khẩu không?</label><div class="seg" id="fSec"><button data-v="WPA">Có mật khẩu</button><button data-v="nopass">Không mật khẩu</button><button data-v="WEP">Modem rất cũ (WEP)</button></div></div>'+
+  '<div class="f" id="pwBox"><label for="fPass">Mật khẩu wifi</label><div class="pwin"><input id="fPass" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(fm.pass)+'"><button class="btn w" id="fGen" style="padding:8px 10px;font-size:13.5px">🎲 Gợi ý</button></div><div class="sub" id="pwInfo"></div><div class="err" id="ePass"></div></div>'+
+  '<label class="ck"><input type="checkbox" id="fHid"'+(fm.hid?' checked':'')+'> Wifi này đang để ẩn tên (ít gặp)</label>'+
+  '<div class="acts"><button class="btn w" id="fCancel">Huỷ</button><button class="btn" id="fSave">💾 Lưu</button></div>'+(n?'<button class="del" id="fDel">🗑 Xoá wifi này</button>':''));
+  function segUi(){Array.from($('fSec').children).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===fm.sec)});$('pwBox').style.display=fm.sec==='nopass'?'none':'';pwInfo()}
+  function pwInfo(){var p=$('fPass').value,L=Array.from(p).length,t=L+' ký tự';if(p){t+=' · '+pwHtml(p)}if(/^\s|\s$/.test(p))t+=' <span style="color:#c92a2a">· có dấu cách ở đầu/cuối</span>';if(/[^\x20-\x7e]/.test(p))t+=' <span style="color:#c92a2a">· có chữ có dấu – mật khẩu wifi thường không có dấu, kiểm lại</span>';$('pwInfo').innerHTML=t;$('ePass').textContent=''}
+  $('fSec').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fm.sec=b.getAttribute('data-v');segUi()});
+  $('fPass').addEventListener('input',pwInfo);
+  $('fGen').addEventListener('click',function(){$('fPass').value=genPw();pwInfo();toast('Mật khẩu gợi ý – nhớ đổi trong modem cho khớp')});
+  $('fCancel').addEventListener('click',closeSheet);
+  $('fSave').addEventListener('click',saveForm);
+  if(n)$('fDel').addEventListener('click',function(){if(!confirm('Xoá wifi “'+(n.name||n.ssid)+'” khỏi app?'))return;nets=nets.filter(function(x){return x.id!==n.id});cur=nets[0]?nets[0].id:null;saveNets();closeSheet();render();toast('Đã xoá')});
+  segUi();if(!n)setTimeout(function(){try{$('fSsid').focus()}catch(e){}},50)}
+function genPw(){var A='abcdefghijkmnpqrstuvwxyz',D='23456789',s='';var r=function(t){var a=new Uint32Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Math.random()*4e9}return t[a[0]%t.length]};
+  for(var g=0;g<3;g++){if(g)s+='-';for(var i=0;i<4;i++)s+=r(i===3?D:A)}return s}
+function saveForm(){var name=$('fName').value.trim().slice(0,30),ssid=$('fSsid').value,pass=$('fPass').value,sec=fm.sec,hid=$('fHid').checked,ok=true;
+  $('eSsid').textContent='';$('ePass').textContent='';
+  if(!ssid.trim()){$('eSsid').textContent='Nhập tên wifi.';ok=false}else if(u8len(ssid)>32){$('eSsid').textContent='Tên wifi dài quá (tối đa 32 ký tự không dấu).';ok=false}
+  if(sec==='WPA'){var L=Array.from(pass).length;if(!pass){$('ePass').textContent='Nhập mật khẩu (hoặc chọn “Không mật khẩu”).';ok=false}else if(L<8){$('ePass').textContent='Mật khẩu wifi phải từ 8 ký tự trở lên – kiểm lại xem gõ thiếu không.';ok=false}else if(L>63){$('ePass').textContent='Mật khẩu dài quá 63 ký tự.';ok=false}}
+  if(sec==='WEP'){if(!pass){$('ePass').textContent='Nhập mật khẩu.';ok=false}}
+  if(!ok)return;
+  if(sec==='nopass')pass='';
+  if(fm.id){nets.forEach(function(x){if(x.id===fm.id){x.name=name;x.ssid=ssid;x.pass=pass;x.sec=sec;x.hid=hid;x.t=Date.now()}});cur=fm.id}
+  else{var id=newId();nets.push({id:id,name:name||ssid,ssid:ssid,pass:pass,sec:sec,hid:hid,t:Date.now()});cur=id}
+  if(!name){nets.forEach(function(x){if(x.id===cur)x.name=ssid})}
+  saveNets();closeSheet();render();toast('Đã lưu ✓')}
+
+/* ===== phóng to ===== */
+function big(){var n=curNet();if(!n)return;var b=$('big');
+  b.innerHTML='<button class="x" id="bX">✕ Đóng</button><div class="t">📶 Quét để vào wifi</div><canvas id="bq"></canvas><div class="s1">Tên wifi</div><div class="s2">'+esc(n.ssid)+'</div>'+(n.sec==='nopass'?'<div class="s1">Không cần mật khẩu</div>':'<div class="s1">Mật khẩu</div><div class="s3">'+pwHtml(n.pass)+'</div>');
+  var M=QR(wifiStr(n));if(M)drawM($('bq'),M,10);b.classList.remove('hide');
+  $('bX').addEventListener('click',function(){b.classList.add('hide');b.innerHTML=''});
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
+
+/* ===== đánh vần + đọc to ===== */
+var spT=null,spI=-1;
+function stopSpeak(){clearTimeout(spT);spI=-1;try{if(window.NTApp&&NTApp.stop)NTApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function speakOne(t){try{if(window.NTApp&&NTApp.speakLang){NTApp.speakLang(t,'vi-VN');return}if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=0.85;speechSynthesis.speak(u)}}catch(e){}}
+function spellSheet(){var n=curNet();if(!n||n.sec==='nopass')return;var cs=Array.from(n.pass),h='';
+  cs.forEach(function(c,i){var k=kind(c);h+='<div class="'+k+'" id="sp'+i+'"><b>'+(c===' '?'␣':esc(c))+'</b><span>'+esc(spell(c))+'</span></div>'});
+  sheet('<h2>🔤 Đánh vần mật khẩu</h2><div class="sub" style="font-size:13.5px;color:var(--mu)">Đọc lần lượt từng ô cho khách gõ. Có '+cs.length+' ký tự.</div><div class="sp">'+h+'</div><div class="acts"><button class="btn o" id="sSay">🔊 Đọc to từng ký tự</button><button class="btn w" id="sX">Đóng</button></div>');
+  $('sX').addEventListener('click',closeSheet);
+  $('sSay').addEventListener('click',function(){stopSpeak();spI=0;var go=function(){var prev=document.querySelector('.sp .cur');if(prev)prev.classList.remove('cur');if(spI<0||spI>=cs.length){spI=-1;return}var e=$('sp'+spI);if(e)e.classList.add('cur');speakOne(say(cs[spI]));spI++;spT=setTimeout(go,1500)};go()})}
+
+/* ===== gửi + chép ===== */
+function copyText(t,ok){function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(ok)}catch(e){toast('Không chép được – nhấn giữ để chép')}document.body.removeChild(ta)}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(ok)},fb);return}}catch(e){}fb()}
+function sendText(){var n=curNet();if(!n)return;var t='📶 Wifi: '+n.ssid+'\n'+(n.sec==='nopass'?'Không cần mật khẩu':'🔑 Mật khẩu: '+n.pass);
+  if(window.NTApp&&NTApp.share){NTApp.share(t);return}if(navigator.share){navigator.share({text:t}).catch(function(){});return}copyText(t,'Đã chép – dán vào Zalo gửi khách nhé')}
+
+/* ===== bảng dán quầy ===== */
+var COLS=[['#0c8599','#e3fafc'],['#c92a2a','#fff5f5'],['#2f9e44','#ebfbee'],['#5f3dc4','#f3f0ff'],['#e67700','#fff9db'],['#212529','#f1f3f5']];
+function fitFont(g,t,max,w,wt){var s=max;g.font=wt+' '+s+'px "Be Vietnam Pro",sans-serif';while(s>18&&g.measureText(t).width>w){s-=2;g.font=wt+' '+s+'px "Be Vietnam Pro",sans-serif'}return s}
+function drawCard(){var n=curNet();if(!n)return null;var c=document.createElement('canvas'),W=1200,H=1760;c.width=W;c.height=H;var g=c.getContext('2d'),col=COLS[cardCfg.col]||COLS[0];
+  g.fillStyle=col[0];g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';rr(g,60,60,W-120,H-120,60);g.fill();
+  g.fillStyle=col[1];rr(g,60,60,W-120,360,60);g.fill();g.fillRect(60,330,W-120,90);
+  // biểu tượng sóng wifi
+  g.strokeStyle=col[0];g.lineCap='round';g.lineWidth=20;for(var i=1;i<=3;i++){g.beginPath();g.arc(W/2,250,i*42,Math.PI*1.25,Math.PI*1.75);g.stroke()}g.fillStyle=col[0];g.beginPath();g.arc(W/2,250,16,0,7);g.fill();
+  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=col[0];var tt=cardCfg.title||'Wifi miễn phí';fitFont(g,tt,92,W-220,'800');g.fillText(tt,W/2,385);
+  var y0=cardCfg.shop?500:440;if(cardCfg.shop){g.fillStyle='#33474c';fitFont(g,cardCfg.shop,56,W-220,'700');g.fillText(cardCfg.shop,W/2,y0);y0+=10}
+  var M=QR(wifiStr(n));if(!M)return null;var N=M.length,q=2,box=660,sc=Math.floor(box/(N+q*2)),qs=sc*(N+q*2),qx=(W-qs)/2,qy=y0+40;
+  g.fillStyle='#fff';g.fillRect(qx,qy,qs,qs);g.fillStyle='#000';for(var yy=0;yy<N;yy++)for(var xx=0;xx<N;xx++)if(M[yy][xx])g.fillRect(qx+(xx+q)*sc,qy+(yy+q)*sc,sc,sc);
+  g.strokeStyle=col[0];g.lineWidth=10;rr(g,qx-24,qy-24,qs+48,qs+48,36);g.stroke();
+  var y=qy+qs+110;g.fillStyle='#33474c';g.font='700 46px "Be Vietnam Pro",sans-serif';g.fillText('📷 Mở camera, đưa vào mã để vào mạng',W/2,y);
+  y+=95;g.fillStyle='#5b7177';g.font='600 40px "Be Vietnam Pro",sans-serif';g.fillText('Tên wifi',W/2,y);y+=70;g.fillStyle='#10262b';fitFont(g,n.ssid,64,W-200,'800');g.fillText(n.ssid,W/2,y);
+  if(n.sec!=='nopass'&&cardCfg.pw){y+=85;g.fillStyle='#5b7177';g.font='600 40px "Be Vietnam Pro",sans-serif';g.fillText('Mật khẩu',W/2,y);y+=72;g.fillStyle='#10262b';var s=fitFont(g,n.pass,68,W-200,'800');g.font='800 '+s+'px ui-monospace,Menlo,monospace';while(s>18&&g.measureText(n.pass).width>W-200){s-=2;g.font='800 '+s+'px ui-monospace,Menlo,monospace'}g.fillText(n.pass,W/2,y)}
+  else if(n.sec==='nopass'){y+=90;g.fillStyle='#10262b';g.font='800 52px "Be Vietnam Pro",sans-serif';g.fillText('Không cần mật khẩu',W/2,y)}
+  return c}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function cardSheet(){var n=curNet();if(!n)return;
+  var sw='';COLS.forEach(function(c,i){sw+='<button data-c="'+i+'" style="background:'+c[0]+'" class="'+(i===cardCfg.col?'on':'')+'" aria-label="Màu '+(i+1)+'"></button>'});
+  sheet('<h2>🖼 Bảng dán quầy</h2><div class="f"><label for="cT">Dòng chữ lớn</label><input id="cT" maxlength="28" value="'+esc(cardCfg.title)+'"></div><div class="f"><label for="cS">Tên quán / nơi dán (có thể để trống)</label><input id="cS" maxlength="34" placeholder="Vd: Cà phê Mây · Phòng 203" value="'+esc(cardCfg.shop)+'"></div>'+
+    '<div class="f"><label>Màu bảng</label><div class="sw" id="cC">'+sw+'</div></div>'+(n.sec!=='nopass'?'<label class="ck"><input type="checkbox" id="cP"'+(cardCfg.pw?' checked':'')+'> Ghi cả mật khẩu lên bảng</label>':'')+
+    '<img id="cprev" alt="Xem trước bảng"><div class="sub" style="font-size:12.5px;color:var(--mu);margin-top:6px;text-align:center">Nhấn giữ vào ảnh để lưu, hoặc bấm nút dưới.</div><div class="acts"><button class="btn" id="cSave">⬇️ Lưu ảnh</button><button class="btn o" id="cShare">📤 Gửi ảnh</button></div><button class="del" style="color:var(--mu)" id="cX">Đóng</button>');
+  var upd=function(){cardCfg.title=$('cT').value.trim();cardCfg.shop=$('cS').value.trim();if($('cP'))cardCfg.pw=$('cP').checked;sv('card',cardCfg);var c=drawCard();if(c)$('cprev').src=c.toDataURL('image/png')};
+  $('cT').addEventListener('input',upd);$('cS').addEventListener('input',upd);if($('cP'))$('cP').addEventListener('change',upd);
+  $('cC').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cardCfg.col=+b.getAttribute('data-c');Array.from($('cC').children).forEach(function(x){x.classList.toggle('on',x===b)});upd()});
+  $('cX').addEventListener('click',closeSheet);
+  $('cSave').addEventListener('click',function(){var a=document.createElement('a');a.href=$('cprev').src;a.download='wifi-'+(n.name||'bang').replace(/[^\w\-]+/g,'-')+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);toast('Đang lưu ảnh… (nếu không thấy, nhấn giữ vào ảnh)')});
+  $('cShare').addEventListener('click',function(){var c=drawCard();if(!c)return;c.toBlob(function(bl){try{var f=new File([bl],'wifi.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'📶 Quét mã để vào wifi'}).catch(function(){});return}}catch(e){}toast('Máy này chưa gửi ảnh trực tiếp được – nhấn giữ ảnh để lưu rồi gửi')},'image/png')});
+  upd()}
+
+/* ===== sự kiện ===== */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),n=curNet();
+  if(a==='add')form(null);
+  else if(a==='pick'){cur=b.getAttribute('data-id');saveNets();render()}
+  else if(a==='edit'&&n)form(n);
+  else if(a==='eye'){showPw=!showPw;sv('show',showPw);render()}
+  else if(a==='big')big();
+  else if(a==='copy'&&n)copyText(n.pass,'Đã chép mật khẩu');
+  else if(a==='spell')spellSheet();
+  else if(a==='send')sendText();
+  else if(a==='card')cardSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('big').classList.contains('hide')){$('big').classList.add('hide');$('big').innerHTML=''}else closeSheet()}});
+window.__wf={wifiStr:wifiStr,QR:QR,drawCard:drawCard,genPw:genPw};
+render();
+})();
+</script>
+</body>
+</html>
