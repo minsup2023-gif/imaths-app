@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thống Kê Từng Bước</title>
+<meta name="theme-color" content="#3b5bdb">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#3b5bdb;--pd:#2b44b0;--ink:#1c2340;--mute:#5f6787;--bg:#eef2ff;--ok:#2b8a3e;--bad:#e03131}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:10px 12px 0}
+header{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+header h1{margin:0;font-size:21px;color:var(--p);flex:1;line-height:1.15}
+header h1 small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+header a{font-size:12.5px;color:var(--mute);text-decoration:none;background:#fff;border-radius:12px;padding:8px 10px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#dfe5ff;border-radius:16px;padding:4px;margin-bottom:10px;position:sticky;top:0;z-index:5}
+.tabs button{border:0;background:transparent;border-radius:12px;padding:9px 2px;font-weight:700;font-size:13.5px;color:var(--mute);line-height:1.15}
+.tabs button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(40,60,160,.18)}
+.card{background:#fff;border-radius:18px;padding:13px 12px;margin-bottom:10px;box-shadow:0 1px 0 #d3daf5}
+.card h2{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:13.5px;line-height:1.45}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+label.f input,label.f textarea{display:block;width:100%;margin-top:3px;border:2px solid #d8def5;border-radius:12px;padding:10px;font-size:17px;outline:none;background:#fbfcff}
+label.f input:focus,textarea:focus{border-color:var(--p)}
+textarea{resize:vertical;min-height:92px;font-size:17px;line-height:1.4}
+table.gt{width:100%;border-collapse:collapse;margin-top:4px}
+table.gt th{font-size:12.5px;color:var(--mute);font-weight:700;padding:3px 2px;text-align:center}
+table.gt td{padding:3px 2px}
+table.gt input{width:100%;border:2px solid #d8def5;border-radius:10px;padding:9px 4px;font-size:17px;text-align:center;outline:none;background:#fbfcff}
+table.gt input:focus{border-color:var(--p)}
+table.gt .sep{text-align:center;color:var(--mute);font-weight:700;width:14px}
+.x{border:0;background:#fff0f0;color:var(--bad);border-radius:10px;width:36px;height:40px;font-size:18px}
+.btn{display:block;width:100%;border:0;border-radius:15px;background:var(--p);color:#fff;font-size:17px;font-weight:800;padding:13px;margin-top:9px;box-shadow:0 3px 0 var(--pd)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pd)}
+.btn.g{background:#e8ecff;color:var(--p);box-shadow:0 2px 0 #c7d0f5}
+.btn.o{background:#f08c00;box-shadow:0 3px 0 #b86b00}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.err{background:#fff5f5;color:var(--bad);border-radius:12px;padding:9px 10px;font-weight:700;font-size:14.5px;margin-top:8px}
+.note{background:#fff9db;color:#7a5b00;border-radius:12px;padding:8px 10px;font-size:13.5px;margin-top:8px;line-height:1.45}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.res button{border:0;background:#f3f5ff;border-radius:14px;padding:9px 8px;text-align:left;line-height:1.2}
+.res button b{display:block;font-size:21px;color:var(--p);margin-top:2px;word-break:break-word}
+.res button span{font-size:12.5px;color:var(--mute);font-weight:700}
+.res button i{font-style:normal;font-size:12px;color:var(--mute);display:block;margin-top:2px}
+.res button.wide{grid-column:1/-1}
+.step{border-top:1px dashed #d3daf5;padding:10px 0 4px}
+.step:first-child{border-top:0}
+.step h3{margin:0 0 5px;font-size:15.5px;color:var(--p)}
+.step p{margin:3px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.step p.k{background:#f3f5ff;border-radius:10px;padding:5px 8px;font-weight:700}
+.step.flash{animation:fl 1.2s}
+@keyframes fl{0%{background:#fff3bf}100%{background:transparent}}
+.tf{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.tf th,.tf td{border:1px solid #dfe4f7;padding:5px 3px;text-align:center}
+.tf th{background:#f3f5ff;font-size:12.5px;color:var(--mute)}
+.tf tr.hl td{background:#fff3bf}
+.chart{margin-top:4px}
+.q{border:2px solid #e3e8fb;border-radius:14px;padding:9px 10px;margin-top:8px}
+.q.ok{border-color:#8ce99a;background:#f4fcf5}.q.bad{border-color:#ffa8a8;background:#fff8f8}
+.q .t{font-weight:700;font-size:15px}
+.q input{width:100%;border:2px solid #d8def5;border-radius:10px;padding:9px;font-size:18px;margin-top:6px;outline:none;text-align:center}
+.q .a{font-size:14px;margin-top:6px;line-height:1.45}
+.big{font-size:30px;font-weight:800;color:var(--p)}
+.saved{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #eef0fa}
+.saved:first-child{border-top:0}
+.saved .n{flex:1;min-width:0}
+.saved .n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saved .n span{font-size:12.5px;color:var(--mute)}
+.saved button{border:0;border-radius:11px;padding:9px 11px;font-weight:700;background:#e8ecff;color:var(--p)}
+.saved button.d{background:#fff0f0;color:var(--bad)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c2340;color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;font-size:14.5px;z-index:50;max-width:90%;text-align:center}
+.ad-slot{margin:12px 0 0}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 24px;line-height:1.5}
+.pill{display:inline-block;background:#e8ecff;color:var(--p);border-radius:20px;padding:2px 9px;font-size:12.5px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📊 Thống Kê Từng Bước<small>Trung bình · trung vị · tứ phân vị · mốt · độ lệch chuẩn</small></h1>
+  <a href="{{HUB}}">← App</a>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="g" class="on">Bảng<br>ghép nhóm</button>
+  <button data-t="r">Dãy<br>số liệu</button>
+  <button data-t="p">Luyện<br>hôm nay</button>
+  <button data-t="s">Đã<br>lưu</button>
+</nav>
+
+<section id="tg">
+  <div class="card">
+    <h2>Nhập bảng tần số ghép nhóm</h2>
+    <div class="quick">
+      <label class="f">Nhóm đầu bắt đầu từ<input id="qStart" inputmode="decimal" placeholder="vd 40"></label>
+      <label class="f">Độ dài mỗi nhóm<input id="qW" inputmode="decimal" placeholder="vd 5"></label>
+    </div>
+    <label class="f" style="margin-top:8px">Các tần số, cách nhau dấu cách<input id="qF" inputmode="numeric" placeholder="vd 5 9 12 8 6"></label>
+    <button class="btn g" id="qMake">Điền vào bảng ↓</button>
+    <table class="gt" id="gt"><thead><tr><th>Từ</th><th></th><th>Đến</th><th>Tần số</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="row"><button class="btn g" id="gAdd">+ Thêm nhóm</button><button class="btn g" id="gClear">Xoá bảng</button></div>
+    <button class="btn" id="gCalc">Tính và xem lời giải</button>
+    <div id="gErr"></div>
+  </div>
+  <div id="gOut"></div>
+</section>
+
+<section id="tr" class="hide">
+  <div class="card">
+    <h2>Nhập dãy số liệu (chưa ghép nhóm)</h2>
+    <label class="f">Các số cách nhau dấu cách hoặc xuống dòng. Số thập phân viết 7,5 hay 7.5 đều được.<textarea id="rIn" inputmode="decimal" placeholder="vd 7 8 6,5 9 10 8 7 5"></textarea></label>
+    <button class="btn" id="rCalc">Tính và xem lời giải</button>
+    <div id="rErr"></div>
+  </div>
+  <div id="rOut"></div>
+</section>
+
+<section id="tp" class="hide">
+  <div id="pOut"></div>
+</section>
+
+<section id="ts" class="hide">
+  <div class="card"><h2>Bảng đã lưu</h2><div id="sList"></div></div>
+</section>
+
+<div class="ad-slot"><!--AQ_AD--></div>
+<div class="foot">Công thức theo chương trình Toán 10, 11, 12 (mẫu số liệu ghép nhóm và không ghép nhóm).<br>Mọi dữ liệu chỉ lưu trên máy của bạn.</div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var K='tktb_v1';
+var P;try{P=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!P||typeof P!=='object')P={};if(!P.rows)P.rows=null;if(!P.raw)P.raw='';if(!P.saved)P.saved=[];if(!P.prac)P.prac={};if(!P.tab)P.tab='g';
+function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2400)}
+function pad(n){return(n<10?'0':'')+n}
+function dk(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+// ================= phân số chính xác (BigInt) =================
+function bgcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){n=BigInt(n);d=d==null?1n:BigInt(d);if(d===0n)throw new Error('chia 0');if(d<0n){n=-n;d=-d}var g=bgcd(n,d)||1n;return{n:n/g,d:d/g}}
+function add(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return F(a.n*b.d-b.n*a.d,a.d*b.d)}
+function mul(a,b){return F(a.n*b.n,a.d*b.d)}
+function div(a,b){return F(a.n*b.d,a.d*b.n)}
+function cmp(a,b){var x=a.n*b.d-b.n*a.d;return x<0n?-1:x>0n?1:0}
+function isZ(a){return a.n===0n}
+function num(a){return Number(a.n)/Number(a.d)}
+function grp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+// hiển thị: tối đa k chữ số thập phân, bỏ số 0 thừa; trả {s, exact}
+function dec(a,k){k=k==null?2:k;var neg=a.n<0n,n=neg?-a.n:a.n,p=10n**BigInt(k),q=n*p,r=q/a.d,rem=q%a.d;var exact=rem===0n;if(rem*2n>=a.d)r+=1n;
+  var ip=r/p,fp=(r%p).toString().padStart(k,'0').replace(/0+$/,'');var s=grp(ip.toString())+(fp?','+fp:'');if(neg&&r!==0n)s='−'+s;return{s:s,exact:exact}}
+function show(a,k){var d=dec(a,k);return(d.exact?'':'≈ ')+d.s}
+function plain(a,k){return dec(a,k).s}
+function frac(a){if(a.d===1n)return grp(a.n.toString());return(a.n<0n?'−':'')+(a.n<0n?-a.n:a.n).toString()+'/'+a.d.toString()}
+// "= 191/4 = 47,75" hoặc "= 47,75" hoặc "≈ 3,46"
+function eqs(a){var d=dec(a,2);if(a.d===1n)return'= '+d.s;if(d.exact&&a.d<=100n&&a.d!==1n&&String(a.n).length<8)return'= '+frac(a)+' = '+d.s;if(!d.exact&&a.d<=1000n&&String(a.n).length<8)return'= '+frac(a)+' ≈ '+d.s;return(d.exact?'= ':'≈ ')+d.s}
+// đọc số: "7,5" "7.5" "-3" "1.250,5" "3/4"
+function parseF(s){s=String(s==null?'':s).trim().replace(/\s+/g,'').replace(/−/g,'-');if(!s)return null;
+  var m=/^(-?\d+)\/(\d+)$/.exec(s);if(m){if(m[2]==='0')return null;return F(m[1],m[2])}
+  if(s.indexOf(',')>=0&&s.indexOf('.')>=0){s=s.replace(/\./g,'').replace(',','.')}else s=s.replace(',','.');
+  m=/^(-?)(\d*)(?:\.(\d+))?$/.exec(s);if(!m||(!m[2]&&!m[3]))return null;var ip=m[2]||'0',fp=m[3]||'';
+  var n=BigInt(ip+fp),d=10n**BigInt(fp.length);if(m[1])n=-n;return F(n,d)}
+function sqrtStr(a){var v=Math.sqrt(Math.max(0,num(a)));var s=v.toFixed(2).replace(/\.?0+$/,'').replace('.',',');return s}
+
+// ================= tab =================
+function tab(t){P.tab=t;save();['g','r','p','s'].forEach(function(k){$('t'+k).classList.toggle('hide',k!==t)});
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  if(t==='p')renderPrac();if(t==='s')renderSaved();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){tab(b.dataset.t)})});
+
+// ================= bảng ghép nhóm: nhập =================
+function rowsDefault(){return[['40','45','5'],['45','50','9'],['50','55','12'],['55','60','8'],['60','65','6']]}
+function renderRows(rows){var tb=$('gt').tBodies[0];tb.innerHTML='';rows.forEach(function(r,i){var tr=document.createElement('tr');
+  tr.innerHTML='<td><input inputmode="decimal" value="'+esc(r[0])+'" aria-label="Từ"></td><td class="sep">–</td><td><input inputmode="decimal" value="'+esc(r[1])+'" aria-label="Đến"></td><td><input inputmode="numeric" value="'+esc(r[2])+'" aria-label="Tần số"></td><td><button class="x" aria-label="Xoá nhóm">×</button></td>';
+  tb.appendChild(tr);var ins=tr.querySelectorAll('input');
+  ins[1].addEventListener('change',function(){var nx=tb.rows[i+1];if(nx){var a=nx.querySelectorAll('input')[0];if(!a.value.trim())a.value=ins[1].value}});
+  tr.querySelector('.x').addEventListener('click',function(){var rs=readRows();rs.splice(i,1);renderRows(rs);storeRows()})});
+  tb.querySelectorAll('input').forEach(function(x){x.addEventListener('input',storeRows)})}
+function readRows(){var a=[];Array.prototype.forEach.call($('gt').tBodies[0].rows,function(tr){var v=tr.querySelectorAll('input');a.push([v[0].value,v[1].value,v[2].value])});return a}
+function storeRows(){P.rows=readRows();save()}
+$('gAdd').addEventListener('click',function(){var rs=readRows(),l=rs[rs.length-1],nr=['','',''];
+  if(l){var a=parseF(l[0]),b=parseF(l[1]);if(a&&b){var w=sub(b,a);nr=[l[1],plain(add(b,w),6),'']}}rs.push(nr);renderRows(rs);storeRows();
+  var ins=$('gt').querySelectorAll('tbody tr:last-child input');if(ins.length)ins[2].focus()});
+$('gClear').addEventListener('click',function(){if(!confirm('Xoá hết các nhóm trong bảng?'))return;renderRows([['','',''],['','',''],['','','']]);storeRows();$('gOut').innerHTML='';$('gErr').innerHTML=''});
+$('qMake').addEventListener('click',function(){var a=parseF($('qStart').value),w=parseF($('qW').value),fs=$('qF').value.trim().split(/[\s;,]+/).filter(Boolean);
+  var e='';if(!a)e='Nhập số bắt đầu của nhóm đầu.';else if(!w||cmp(w,F(0))<=0)e='Nhập độ dài nhóm (lớn hơn 0).';else if(!fs.length)e='Nhập các tần số, ví dụ: 5 9 12 8 6';else if(fs.length>30)e='Tối đa 30 nhóm.';
+  else if(fs.some(function(x){return!/^\d+$/.test(x)}))e='Tần số phải là số nguyên không âm (0, 1, 2…).';
+  if(e){$('gErr').innerHTML='<div class="err">'+esc(e)+'</div>';return}$('gErr').innerHTML='';
+  var rs=fs.map(function(f,i){return[plain(add(a,mul(w,F(i))),6),plain(add(a,mul(w,F(i+1))),6),f]});renderRows(rs);storeRows();calcGroup(true)});
+$('gCalc').addEventListener('click',function(){calcGroup(true)});
+
+// ================= bảng ghép nhóm: tính =================
+// rows: [[a,b,m]] chuỗi → {ok, G:{a[],b[],m[],n,adj,gap}} hoặc {err}
+function buildGroups(rows){rows=rows.filter(function(r){return(r[0]+r[1]+r[2]).trim()!==''});
+  if(rows.length<1)return{err:'Bảng chưa có nhóm nào.'};if(rows.length>30)return{err:'Tối đa 30 nhóm.'};
+  var A=[],B=[],M=[],i;
+  for(i=0;i<rows.length;i++){var a=parseF(rows[i][0]),b=parseF(rows[i][1]),ms=String(rows[i][2]).trim();
+    if(!a||!b)return{err:'Nhóm thứ '+(i+1)+': thiếu hoặc sai số ở ô "Từ"/"Đến".'};
+    if(cmp(a,b)>=0)return{err:'Nhóm thứ '+(i+1)+': số "Đến" phải lớn hơn số "Từ".'};
+    if(!/^\d+$/.test(ms))return{err:'Nhóm thứ '+(i+1)+': tần số phải là số nguyên không âm.'};
+    if(ms.length>7)return{err:'Nhóm thứ '+(i+1)+': tần số quá lớn.'};
+    A.push(a);B.push(b);M.push(+ms)}
+  var gap=null;
+  for(i=1;i<A.length;i++){var g=sub(A[i],B[i-1]);if(cmp(g,F(0))<0)return{err:'Nhóm thứ '+(i+1)+' chồng lên nhóm trước (bắt đầu nhỏ hơn chỗ kết thúc của nhóm trước).'};
+    if(gap===null)gap=g;else if(cmp(g,gap)!==0)return{err:'Các nhóm phải nối tiếp nhau: nhóm thứ '+(i+1)+' không liền với nhóm trước.'}}
+  var adj=false;
+  if(gap&&!isZ(gap)){adj=true;var h=div(gap,F(2));A=A.map(function(x){return sub(x,h)});B=B.map(function(x){return add(x,h)})}
+  var n=M.reduce(function(s,x){return s+x},0);if(n<=0)return{err:'Tổng tần số đang bằng 0 – nhập tần số các nhóm.'};
+  var w0=sub(B[0],A[0]),eq=A.every(function(x,k){return cmp(sub(B[k],A[k]),w0)===0});
+  return{ok:1,a:A,b:B,m:M,n:n,adj:adj,gap:gap,orig:rows,eqw:eq}}
+function cumul(M){var c=[],s=0;M.forEach(function(x){s+=x;c.push(s)});return c}
+function quantG(G,t){// t: Frac vị trí (n/4, n/2, 3n/4)
+  var cf=cumul(G.m),k=0;while(k<cf.length&&cmp(F(cf[k]),t)<0)k++;if(k>=cf.length)k=cf.length-1;
+  var C=k?cf[k-1]:0,h=sub(G.b[k],G.a[k]),v=add(G.a[k],mul(div(sub(t,F(C)),F(G.m[k])),h));return{k:k,C:C,v:v,h:h,cf:cf}}
+function iv(G,k){return'['+plain(G.a[k],4)+'; '+plain(G.b[k],4)+')'}
+function statsG(G){var n=G.n,i,k=G.a.length,c=[],S=F(0),S2=F(0);
+  for(i=0;i<k;i++){c.push(div(add(G.a[i],G.b[i]),F(2)));S=add(S,mul(F(G.m[i]),c[i]))}
+  var mean=div(S,F(n));for(i=0;i<k;i++){var d=sub(c[i],mean);S2=add(S2,mul(F(G.m[i]),mul(d,d)))}var vr=div(S2,F(n));
+  var me=quantG(G,div(F(n),F(2))),q1=quantG(G,div(F(n),F(4))),q3=quantG(G,div(F(3*n),F(4)));
+  var mx=Math.max.apply(null,G.m),modes=[];for(i=0;i<k;i++)if(G.m[i]===mx){var mp=i?G.m[i-1]:0,mn=i<k-1?G.m[i+1]:0,den=(mx-mp)+(mx-mn),h=sub(G.b[i],G.a[i]);
+    modes.push({k:i,mp:mp,mn:mn,den:den,v:den?add(G.a[i],mul(F(mx-mp,den),h)):null})}
+  var fst=0,lst=k-1;while(G.m[fst]===0)fst++;while(G.m[lst]===0)lst--;
+  return{c:c,S:S,mean:mean,vr:vr,me:me,q1:q1,q3:q3,modes:modes,R:sub(G.b[lst],G.a[fst]),fst:fst,lst:lst,dq:sub(q3.v,q1.v)}}
+function stepsG(G,T){var n=G.n,k=G.a.length,i,st=[],L;
+  L=[];if(G.adj){L.push('Các nhóm có dạng số nguyên rời nhau (vd '+esc(G.orig[0][0])+'–'+esc(G.orig[0][1])+'), nên hiệu chỉnh: lùi đầu mút trái và tiến đầu mút phải mỗi bên '+plain(div(G.gap,F(2)),4)+' đơn vị.')}
+  L.push('Cỡ mẫu: n = '+G.m.join(' + ')+' = <b>'+grp(String(n))+'</b>');
+  if(!G.eqw)L.push('<i>Lưu ý: các nhóm không cùng độ dài – vẫn tính được, mỗi công thức dùng độ dài của chính nhóm đó.</i>');
+  st.push({id:'n',t:'Cỡ mẫu',L:L});
+  L=['Giá trị đại diện mỗi nhóm là trung điểm: c = (đầu + cuối) : 2 → '+T.c.map(function(x){return plain(x,4)}).join('; '),
+     'x̄ = ('+G.m.map(function(m,i){return m+'·'+plain(T.c[i],4)}).join(' + ')+') : '+n,
+     '<b>x̄ '+eqs(T.mean)+'</b>'];st.push({id:'mean',t:'Số trung bình',L:L});
+  function qSteps(id,title,sym,q,tx){var cfs=q.cf.map(function(x,j){return x}).join('; ');
+    return{id:id,t:title,L:['Vị trí: '+tx+' = '+plain(id==='me'?div(F(n),F(2)):id==='q1'?div(F(n),F(4)):div(F(3*n),F(4)),4)+'. Tần số tích luỹ: '+cfs,
+      'Nhóm chứa '+sym+' là nhóm đầu tiên có tần số tích luỹ ≥ '+tx+': <b>'+iv(G,q.k)+'</b> (tần số '+G.m[q.k]+', tích luỹ trước nó '+q.C+', độ dài '+plain(q.h,4)+')',
+      sym+' = '+plain(G.a[q.k],4)+' + ('+tx+' − '+q.C+') : '+G.m[q.k]+' · '+plain(q.h,4),
+      '<b>'+sym+' '+eqs(q.v)+'</b>']}}
+  st.push(qSteps('me','Trung vị (tứ phân vị thứ hai)','Me',T.me,'n/2'));
+  st.push(qSteps('q1','Tứ phân vị thứ nhất','Q₁',T.q1,'n/4'));
+  st.push(qSteps('q3','Tứ phân vị thứ ba','Q₃',T.q3,'3n/4'));
+  L=[];if(T.modes.length>1)L.push('Có '+T.modes.length+' nhóm cùng tần số lớn nhất ('+G.m[T.modes[0].k]+') nên mẫu có '+T.modes.length+' mốt.');
+  T.modes.forEach(function(md){var h=sub(G.b[md.k],G.a[md.k]);L.push('Nhóm có tần số lớn nhất: <b>'+iv(G,md.k)+'</b> với tần số '+G.m[md.k]+'; nhóm liền trước có tần số '+md.mp+(md.k===0?' (không có nhóm trước → lấy 0)':'')+', nhóm liền sau '+md.mn+(md.k===k-1?' (không có nhóm sau → lấy 0)':''));
+    if(md.v)L.push('M₀ = '+plain(G.a[md.k],4)+' + ('+G.m[md.k]+' − '+md.mp+') : [('+G.m[md.k]+' − '+md.mp+') + ('+G.m[md.k]+' − '+md.mn+')] · '+plain(h,4),'<b>M₀ '+eqs(md.v)+'</b>');
+    else L.push('Hai nhóm kề bên có cùng tần số với nhóm này nên công thức không dùng được (chia cho 0).')});
+  st.push({id:'mo',t:'Mốt',L:L});
+  st.push({id:'r',t:'Khoảng biến thiên và khoảng tứ phân vị',L:['R = (đầu mút phải nhóm cuối có dữ liệu) − (đầu mút trái nhóm đầu có dữ liệu) = '+plain(G.b[T.lst],4)+' − '+plain(G.a[T.fst],4)+' <b>'+eqs(T.R)+'</b>',
+    'Δ<sub>Q</sub> = Q₃ − Q₁ = '+plain(T.q3.v,4)+' − '+plain(T.q1.v,4)+' <b>'+eqs(T.dq)+'</b>']});
+  st.push({id:'s',t:'Phương sai và độ lệch chuẩn',L:['s² = [Σ tần số · (c − x̄)²] : n = ['+G.m.map(function(m,i){return m+'·('+plain(T.c[i],4)+' − '+plain(T.mean,3)+')²'}).join(' + ')+'] : '+n,
+    '<b>s² '+eqs(T.vr)+'</b>','Độ lệch chuẩn: s = √s² <b>≈ '+sqrtStr(T.vr)+'</b>']});
+  return st}
+function cardsG(T){var m=T.modes.filter(function(x){return x.v}).map(function(x){return show(x.v)}).join(' và ')||'—';
+  return[['mean','Số trung bình x̄',show(T.mean)],['me','Trung vị Me',show(T.me.v)],['q1','Tứ phân vị Q₁',show(T.q1.v)],['q3','Tứ phân vị Q₃',show(T.q3.v)],['mo','Mốt M₀',m],['r','Khoảng tứ phân vị',show(T.dq)],['s','Phương sai s²',show(T.vr)],['s','Độ lệch chuẩn s','≈ '+sqrtStr(T.vr)]]}
+function chartG(G,T){var k=G.a.length,mx=Math.max.apply(null,G.m)||1,W=340,H=170,l=26,b=30,bw=(W-l-6)/k,s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Biểu đồ tần số">';
+  for(var g=0;g<=4;g++){var y=H-b-(H-b-12)*g/4;s+='<line x1="'+l+'" x2="'+(W-4)+'" y1="'+y+'" y2="'+y+'" stroke="#eef0fa"/>';s+='<text x="'+(l-4)+'" y="'+(y+4)+'" font-size="10" text-anchor="end" fill="#8890b0">'+Math.round(mx*g/4)+'</text>'}
+  var lo=num(G.a[0]),hi=num(G.b[k-1]),X=function(v){return l+(v-lo)/(hi-lo)*(W-l-6)};
+  for(var i=0;i<k;i++){var x0=X(num(G.a[i])),x1=X(num(G.b[i])),h=(H-b-12)*G.m[i]/mx;s+='<rect x="'+(x0+1)+'" y="'+(H-b-h)+'" width="'+Math.max(1,x1-x0-2)+'" height="'+h+'" rx="3" fill="'+(T.modes.some(function(md){return md.k===i})?'#748ffc':'#bac8ff')+'"/>';
+    if(G.m[i]&&h>14)s+='<text x="'+((x0+x1)/2)+'" y="'+(H-b-h+13)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#1c2340">'+G.m[i]+'</text>';
+    if(k<=10||i%2===0)s+='<text x="'+x0+'" y="'+(H-b+13)+'" font-size="9.5" text-anchor="middle" fill="#5f6787">'+plain(G.a[i],2)+'</text>'}
+  s+='<text x="'+X(hi)+'" y="'+(H-b+13)+'" font-size="9.5" text-anchor="end" fill="#5f6787">'+plain(G.b[k-1],2)+'</text>';
+  function vl(v,c,t,dy){var x=X(num(v));if(x<l||x>W)return'';return'<line x1="'+x+'" x2="'+x+'" y1="8" y2="'+(H-b)+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="4 3"/><text x="'+x+'" y="'+(H-4-dy)+'" font-size="10.5" font-weight="800" text-anchor="middle" fill="'+c+'">'+t+'</text>'}
+  s+=vl(T.mean,'#e8590c','x̄',0)+vl(T.me.v,'#2b8a3e','Me',10);return s+'</svg><div class="mute" style="text-align:center">Cột đậm: nhóm có tần số lớn nhất · cam: số trung bình · xanh lá: trung vị</div>'}
+function tableG(G,T){var cf=cumul(G.m),h='<table class="tf"><tr><th>Nhóm</th><th>Giá trị đại diện</th><th>Tần số</th><th>Tần số tích luỹ</th></tr>';
+  for(var i=0;i<G.a.length;i++)h+='<tr'+(i===T.me.k?' class="hl"':'')+'><td>'+iv(G,i)+'</td><td>'+plain(T.c[i],4)+'</td><td>'+G.m[i]+'</td><td>'+cf[i]+'</td></tr>';
+  return h+'<tr><td colspan="2"><b>Tổng</b></td><td><b>'+G.n+'</b></td><td></td></tr></table><div class="mute">Dòng tô vàng: nhóm chứa trung vị.</div>'}
+function renderSteps(st){return st.map(function(s){return'<div class="step" id="st-'+s.id+'"><h3>'+s.t+'</h3>'+s.L.map(function(l,i){return'<p'+(i===s.L.length-1&&/<b>/.test(l)?' class="k"':'')+'>'+l+'</p>'}).join('')+'</div>'}).join('')}
+function plainSteps(st){return st.map(function(s){return'▸ '+s.t+'\n'+s.L.map(function(l){return l.replace(/<sub>Q<\/sub>/g,'Q').replace(/<[^>]+>/g,'')}).join('\n')}).join('\n\n')}
+var lastG=null;
+function calcGroup(scroll){var rows=readRows(),G=buildGroups(rows);if(G.err){$('gErr').innerHTML='<div class="err">'+esc(G.err)+'</div>';$('gOut').innerHTML='';return}
+  $('gErr').innerHTML='';storeRows();var T=statsG(G),st=stepsG(G,T);lastG={G:G,T:T,st:st,rows:rows};
+  var h='<div class="card"><h2>Kết quả <span class="pill">n = '+grp(String(G.n))+'</span></h2><div class="res">'+cardsG(T).map(function(c){return'<button data-go="'+c[0]+'"><span>'+c[1]+'</span><b>'+esc(c[2])+'</b></button>'}).join('')+'</div><div class="mute" style="margin-top:6px">Chạm một ô để xem lời giải của ô đó. Kết quả làm tròn 2 chữ số thập phân (dấu ≈).</div></div>';
+  if(G.adj)h+='<div class="note">Đã hiệu chỉnh nhóm thành '+G.a.map(function(x,i){return iv(G,i)}).slice(0,3).join(', ')+'… để các nhóm liền nhau.</div>';
+  h+='<div class="card"><h2>Biểu đồ tần số</h2>'+chartG(G,T)+'</div>';
+  h+='<div class="card"><h2>Bảng tính</h2>'+tableG(G,T)+'</div>';
+  h+='<div class="card"><h2>Lời giải chi tiết</h2>'+renderSteps(st)+'</div>';
+  h+='<div class="card"><div class="row"><button class="btn" id="gSave">💾 Lưu bảng</button><button class="btn o" id="gShare">📤 Gửi lời giải</button></div><button class="btn g" id="gLink">🔗 Gửi link bảng này cho bạn</button></div>';
+  $('gOut').innerHTML=h;wireOut($('gOut'));
+  $('gSave').addEventListener('click',function(){var nm=prompt('Đặt tên cho bảng (vd: Chiều cao HS lớp 11A):','Bảng '+G.n+' số liệu');if(nm===null)return;nm=(nm.trim()||'Bảng '+G.n+' số liệu').slice(0,60);
+    P.saved.unshift({id:Date.now(),k:'g',name:nm,rows:rows,at:Date.now()});if(P.saved.length>40)P.saved.length=40;save();toast('Đã lưu vào “Đã lưu”')});
+  $('gShare').addEventListener('click',function(){shareText('📊 Thống kê bảng ghép nhóm (n = '+G.n+')\n'+G.a.map(function(x,i){return iv(G,i)+': '+G.m[i]}).join('\n')+'\n\n'+plainSteps(st))});
+  $('gLink').addEventListener('click',function(){shareText('📊 Bảng số liệu ghép nhóm – mở link xem lời giải từng bước:\n'+linkFor('g',rows))});
+  if(scroll)$('gOut').scrollIntoView({behavior:'smooth',block:'start'})}
+function wireOut(box){box.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var e=box.querySelector('#st-'+b.dataset.go)||document.getElementById('st-'+b.dataset.go);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')})})}
+function shareText(t){if(window.NTApp&&NTApp.share){NTApp.share(t);return}if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+  try{navigator.clipboard.writeText(t).then(function(){toast('Đã chép – dán vào Zalo nhé')},function(){prompt('Chép đoạn này:',t)})}catch(e){prompt('Chép đoạn này:',t)}}
+function linkFor(k,data){var s=JSON.stringify({k:k,d:data});var b=btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'{{SELF}}#b='+b}
+function readLink(){var m=/#b=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return false;try{var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var o=JSON.parse(decodeURIComponent(escape(atob(s))));
+    if(o.k==='g'&&Array.isArray(o.d)&&o.d.length<=30){var rows=o.d.map(function(r){return[String(r[0]||'').slice(0,12),String(r[1]||'').slice(0,12),String(r[2]||'').slice(0,8)]});renderRows(rows);storeRows();tab('g');calcGroup(false);toast('Đã mở bảng được gửi cho bạn');return true}
+    if(o.k==='r'&&typeof o.d==='string'){$('rIn').value=o.d.slice(0,5000);P.raw=$('rIn').value;save();tab('r');calcRaw(false);toast('Đã mở dãy số được gửi cho bạn');return true}}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return false}
+
+// ================= dãy số liệu =================
+function parseList(s){s=String(s||'').trim();if(!s)return{v:[]};var parts;
+  if(/[\s;]/.test(s)||(s.match(/,/g)||[]).length<2)parts=s.split(/[\s;]+/);else parts=s.split(',');
+  var v=[],bad=[];parts.forEach(function(p){if(!p)return;var f=parseF(p);if(f)v.push(f);else bad.push(p)});return{v:v,bad:bad}}
+function medOf(a){var n=a.length;if(!n)return null;if(n%2)return a[(n-1)/2];return div(add(a[n/2-1],a[n/2]),F(2))}
+function statsR(x){var a=x.slice().sort(cmp),n=a.length,S=F(0),i;a.forEach(function(v){S=add(S,v)});var mean=div(S,F(n)),S2=F(0);a.forEach(function(v){var d=sub(v,mean);S2=add(S2,mul(d,d))});
+  var lowH=n%2?a.slice(0,(n-1)/2):a.slice(0,n/2),upH=n%2?a.slice((n+1)/2):a.slice(n/2);if(n===1){lowH=a;upH=a}
+  var q2=medOf(a),q1=medOf(lowH),q3=medOf(upH),dq=sub(q3,q1),lo=sub(q1,mul(F(3,2),dq)),hi=add(q3,mul(F(3,2),dq));
+  var cnt={},keys=[];a.forEach(function(v){var k=v.n+'/'+v.d;if(!cnt[k]){cnt[k]={v:v,c:0};keys.push(k)}cnt[k].c++});var mx=0;keys.forEach(function(k){if(cnt[k].c>mx)mx=cnt[k].c});
+  var modes=keys.filter(function(k){return cnt[k].c===mx}).map(function(k){return cnt[k].v});var allEq=keys.length>1&&modes.length===keys.length;
+  var out=a.filter(function(v){return cmp(v,lo)<0||cmp(v,hi)>0});
+  return{a:a,n:n,S:S,mean:mean,vr:div(S2,F(n)),vr1:n>1?div(S2,F(n-1)):null,S2:S2,q1:q1,q2:q2,q3:q3,dq:dq,lo:lo,hi:hi,out:out,modes:modes,mx:mx,allEq:allEq,R:sub(a[n-1],a[0]),low:lowH,up:upH,cnt:cnt,keys:keys}}
+function listStr(a,max){max=max||40;var s=a.slice(0,max).map(function(v){return plain(v,4)}).join('; ');return s+(a.length>max?'; … ('+a.length+' số)':'')}
+function stepsR(T){var n=T.n,st=[];
+  st.push({id:'n',t:'Sắp xếp và cỡ mẫu',L:['Sắp xếp tăng dần: '+listStr(T.a),'Cỡ mẫu: <b>n = '+n+'</b>']});
+  st.push({id:'mean',t:'Số trung bình',L:['x̄ = (tổng các số) : n = '+plain(T.S,4)+' : '+n,'<b>x̄ '+eqs(T.mean)+'</b>']});
+  st.push({id:'me',t:'Trung vị (tứ phân vị thứ hai)',L:[n%2?'n = '+n+' lẻ → trung vị là số thứ '+((n+1)/2)+' trong dãy đã sắp xếp.':'n = '+n+' chẵn → trung vị là trung bình cộng số thứ '+(n/2)+' và số thứ '+(n/2+1)+': ('+plain(T.a[n/2-1],4)+' + '+plain(T.a[n/2],4)+') : 2','<b>Me = Q₂ '+eqs(T.q2)+'</b>']});
+  st.push({id:'q1',t:'Tứ phân vị thứ nhất và thứ ba',L:['Q₁ là trung vị của nửa dãy bên trái'+(n%2&&n>1?' (không tính số ở giữa)':'')+': '+listStr(T.low,20),'<b>Q₁ '+eqs(T.q1)+'</b>','Q₃ là trung vị của nửa dãy bên phải: '+listStr(T.up,20),'<b>Q₃ '+eqs(T.q3)+'</b>']});
+  var L=T.allEq?['Mọi giá trị đều xuất hiện '+T.mx+' lần như nhau nên mẫu <b>không có mốt</b>.']:['Giá trị xuất hiện nhiều nhất ('+T.mx+' lần): <b>M₀ = '+T.modes.map(function(v){return plain(v,4)}).join(' và ')+'</b>'+(T.modes.length>1?' (mẫu có '+T.modes.length+' mốt)':'')];
+  st.push({id:'mo',t:'Mốt',L:L});
+  st.push({id:'r',t:'Khoảng biến thiên, khoảng tứ phân vị',L:['R = số lớn nhất − số nhỏ nhất = '+plain(T.a[n-1],4)+' − '+plain(T.a[0],4)+' <b>'+eqs(T.R)+'</b>','Δ<sub>Q</sub> = Q₃ − Q₁ = '+plain(T.q3,4)+' − '+plain(T.q1,4)+' <b>'+eqs(T.dq)+'</b>']});
+  st.push({id:'o',t:'Giá trị ngoại lệ',L:['Giá trị ngoại lệ là số nhỏ hơn Q₁ − 1,5·Δ<sub>Q</sub> = '+plain(T.lo,4)+' hoặc lớn hơn Q₃ + 1,5·Δ<sub>Q</sub> = '+plain(T.hi,4),T.out.length?'<b>Có giá trị ngoại lệ: '+listStr(T.out,20)+'</b>':'<b>Không có giá trị ngoại lệ.</b>']});
+  L=['s² = [Σ (x − x̄)²] : n = '+plain(T.S2,4)+' : '+n,'<b>s² '+eqs(T.vr)+'</b>','Độ lệch chuẩn: s = √s² <b>≈ '+sqrtStr(T.vr)+'</b>'];
+  if(T.vr1)L.push('<i>Nếu đề dùng phương sai hiệu chỉnh (chia cho n − 1 = '+(n-1)+'): ŝ² '+eqs(T.vr1)+', ŝ ≈ '+sqrtStr(T.vr1)+'</i>');
+  st.push({id:'s',t:'Phương sai và độ lệch chuẩn',L:L});return st}
+function freqTable(T){if(T.keys.length>25)return'';var ks=T.keys.slice().sort(function(x,y){return cmp(T.cnt[x].v,T.cnt[y].v)});
+  return'<div class="card"><h2>Bảng tần số</h2><div style="overflow-x:auto"><table class="tf"><tr><th>Giá trị</th>'+ks.map(function(k){return'<td>'+plain(T.cnt[k].v,4)+'</td>'}).join('')+'</tr><tr><th>Tần số</th>'+ks.map(function(k){return'<td><b>'+T.cnt[k].c+'</b></td>'}).join('')+'</tr></table></div></div>'}
+$('rIn').value=P.raw||'';
+$('rIn').addEventListener('input',function(){P.raw=$('rIn').value;save()});
+$('rCalc').addEventListener('click',function(){calcRaw(true)});
+function calcRaw(scroll){var r=parseList($('rIn').value);
+  if(r.bad&&r.bad.length){$('rErr').innerHTML='<div class="err">Không đọc được: '+esc(r.bad.slice(0,5).join(', '))+'. Chỉ nhập số, cách nhau dấu cách.</div>';$('rOut').innerHTML='';return}
+  if(!r.v.length){$('rErr').innerHTML='<div class="err">Nhập ít nhất một số.</div>';$('rOut').innerHTML='';return}
+  if(r.v.length>2000){$('rErr').innerHTML='<div class="err">Tối đa 2000 số.</div>';return}
+  $('rErr').innerHTML='';var T=statsR(r.v),st=stepsR(T);
+  var cards=[['mean','Số trung bình x̄',show(T.mean)],['me','Trung vị Me',show(T.q2)],['q1','Tứ phân vị Q₁',show(T.q1)],['q1','Tứ phân vị Q₃',show(T.q3)],['mo','Mốt M₀',T.allEq?'không có':T.modes.slice(0,3).map(function(v){return plain(v,4)}).join('; ')+(T.modes.length>3?'…':'')],['r','Khoảng biến thiên R',show(T.R)],['s','Phương sai s²',show(T.vr)],['s','Độ lệch chuẩn s','≈ '+sqrtStr(T.vr)]];
+  var h='<div class="card"><h2>Kết quả <span class="pill">n = '+T.n+'</span></h2><div class="res">'+cards.map(function(c){return'<button data-go="'+c[0]+'"><span>'+c[1]+'</span><b>'+esc(c[2])+'</b></button>'}).join('')+'<button class="wide" data-go="o"><span>Giá trị ngoại lệ</span><b style="font-size:17px">'+(T.out.length?esc(listStr(T.out,8)):'Không có')+'</b></button></div><div class="mute" style="margin-top:6px">Đã đọc '+T.n+' số. Chạm một ô để xem lời giải.</div></div>';
+  h+=freqTable(T);h+='<div class="card"><h2>Lời giải chi tiết</h2>'+renderSteps(st)+'</div>';
+  h+='<div class="card"><h2>Ghép nhóm dãy số này</h2><div class="quick"><label class="f">Nhóm đầu từ<input id="rgA" inputmode="decimal"></label><label class="f">Độ dài nhóm<input id="rgW" inputmode="decimal"></label></div><button class="btn g" id="rgGo">Ghép nhóm → sang bảng ghép nhóm</button><div id="rgErr"></div></div>';
+  h+='<div class="card"><div class="row"><button class="btn" id="rSave">💾 Lưu</button><button class="btn o" id="rShare">📤 Gửi lời giải</button></div><button class="btn g" id="rLink">🔗 Gửi link dãy số này</button></div>';
+  $('rOut').innerHTML=h;wireOut($('rOut'));
+  var lo=num(T.a[0]),hi=num(T.a[T.n-1]),span=Math.max(1e-9,hi-lo),raw=span/5,pw=Math.pow(10,Math.floor(Math.log10(raw))),w=[1,2,5,10].map(function(x){return x*pw}).filter(function(x){return x>=raw})[0]||10*pw;
+  $('rgW').value=String(+w.toPrecision(6)).replace('.',',');$('rgA').value=String(+(Math.floor(lo/w)*w).toPrecision(8)).replace('.',',');
+  $('rgGo').addEventListener('click',function(){var a=parseF($('rgA').value),ww=parseF($('rgW').value),e='';if(!a||!ww||cmp(ww,F(0))<=0)e='Nhập số bắt đầu và độ dài nhóm (lớn hơn 0).';else if(cmp(T.a[0],a)<0)e='Số bắt đầu phải nhỏ hơn hoặc bằng số nhỏ nhất ('+plain(T.a[0],4)+').';
+    var k=0;if(!e){k=Math.floor(num(div(sub(T.a[T.n-1],a),ww)))+1;if(k>30)e='Sẽ ra '+k+' nhóm – quá nhiều, hãy tăng độ dài nhóm.'}
+    if(e){$('rgErr').innerHTML='<div class="err">'+esc(e)+'</div>';return}var M=[];for(var i=0;i<k;i++)M.push(0);
+    T.a.forEach(function(v){var j=Math.floor(num(div(sub(v,a),ww)));if(cmp(add(a,mul(ww,F(j+1))),v)<=0)j++;if(cmp(add(a,mul(ww,F(j))),v)>0)j--;M[Math.min(k-1,Math.max(0,j))]++});
+    renderRows(M.map(function(m,i){return[plain(add(a,mul(ww,F(i))),6),plain(add(a,mul(ww,F(i+1))),6),String(m)]}));storeRows();tab('g');calcGroup(true)});
+  $('rSave').addEventListener('click',function(){var nm=prompt('Đặt tên (vd: Điểm KT 15 phút lớp 10A):','Dãy '+T.n+' số');if(nm===null)return;nm=(nm.trim()||'Dãy '+T.n+' số').slice(0,60);P.saved.unshift({id:Date.now(),k:'r',name:nm,raw:$('rIn').value.slice(0,5000),at:Date.now()});if(P.saved.length>40)P.saved.length=40;save();toast('Đã lưu vào “Đã lưu”')});
+  $('rShare').addEventListener('click',function(){shareText('📊 Thống kê dãy '+T.n+' số liệu\n'+plainSteps(st))});
+  $('rLink').addEventListener('click',function(){shareText('📊 Dãy số liệu – mở link xem lời giải từng bước:\n'+linkFor('r',$('rIn').value.slice(0,1500)))});
+  if(scroll)$('rOut').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// ================= đã lưu =================
+function renderSaved(){var b=$('sList');if(!P.saved.length){b.innerHTML='<p class="mute">Chưa lưu bảng nào. Tính xong một bảng, bấm “💾 Lưu” để cất vào đây.</p>';return}
+  b.innerHTML=P.saved.map(function(s,i){var d=new Date(s.at);return'<div class="saved"><div class="n"><b>'+esc(s.name)+'</b><span>'+(s.k==='g'?'Bảng ghép nhóm · '+s.rows.length+' nhóm':'Dãy số liệu')+' · '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</span></div><button data-o="'+i+'">Mở</button><button class="d" data-d="'+i+'" aria-label="Xoá">🗑</button></div>'}).join('');
+  b.querySelectorAll('[data-o]').forEach(function(x){x.addEventListener('click',function(){var s=P.saved[+x.dataset.o];if(s.k==='g'){renderRows(s.rows);storeRows();tab('g');calcGroup(true)}else{$('rIn').value=s.raw;P.raw=s.raw;save();tab('r');calcRaw(true)}})});
+  b.querySelectorAll('[data-d]').forEach(function(x){x.addEventListener('click',function(){var s=P.saved[+x.dataset.d];if(!confirm('Xoá “'+s.name+'”?'))return;P.saved.splice(+x.dataset.d,1);save();renderSaved()})})}
+
+// ================= luyện tập =================
+function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mkR(seed){var s=seed>>>0||7;return function(){s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+var TOPICS=[['Chiều cao học sinh (cm)',140,5],['Cân nặng (kg)',35,5],['Thời gian chạy 100 m (giây)',12,1],['Điểm thi (thang 100)',40,10],['Thời gian dùng điện thoại mỗi ngày (phút)',0,30],['Tuổi khách đến thư viện',10,10],['Số tiền tiết kiệm mỗi tháng (nghìn đồng)',0,200],['Thời gian tự học mỗi tối (phút)',0,20],['Lượng nước uống mỗi ngày (lít)',0.5,0.5],['Năng suất lúa (tạ/ha)',40,5]];
+function makeProblem(seed){var R=mkR(seed);for(var t=0;t<200;t++){var tp=TOPICS[Math.floor(R()*TOPICS.length)],k=5+Math.floor(R()*2),peak=1+Math.floor(R()*(k-2)),M=[];
+  for(var i=0;i<k;i++){var base=Math.max(1,Math.round(14-Math.abs(i-peak)*4.2+R()*5-2));M.push(base)}
+  var mx=Math.max.apply(null,M);if(M.filter(function(x){return x===mx}).length>1)continue;var n=M.reduce(function(a,b){return a+b},0);if(n<20||n>70)continue;
+  var a0=F(Math.round(tp[1]*10),10),w=F(Math.round(tp[2]*10),10),rows=M.map(function(m,i){return[plain(add(a0,mul(w,F(i))),4),plain(add(a0,mul(w,F(i+1))),4),String(m)]});
+  var G=buildGroups(rows);if(G.err)continue;var T=statsG(G);if(!T.modes[0].v)continue;return{tp:tp[0],rows:rows,G:G,T:T}}return null}
+var QS=[['mean','Số trung bình x̄'],['me','Trung vị Me'],['q1','Tứ phân vị thứ nhất Q₁'],['q3','Tứ phân vị thứ ba Q₃'],['mo','Mốt M₀']];
+function ansOf(T,id){return id==='mean'?T.mean:id==='me'?T.me.v:id==='q1'?T.q1.v:id==='q3'?T.q3.v:T.modes[0].v}
+var PR=null;
+function streak(){var s=0,d=new Date();if(!P.prac[dk(d)])d.setDate(d.getDate()-1);while(P.prac[dk(d)]){s++;d.setDate(d.getDate()-1)}return s}
+function renderPrac(extra){var today=dk(),seed=extra?extra:hash('tktb-'+today),pb=makeProblem(seed);if(!pb){$('pOut').innerHTML='<div class="card">Không tạo được bài, thử lại.</div>';return}
+  PR={pb:pb,daily:!extra,seed:seed};var done=!extra&&P.prac[today];
+  var h='<div class="card"><h2>'+(extra?'🎲 Bài luyện thêm':'⭐ Bài luyện hôm nay '+new Date().getDate()+'/'+(new Date().getMonth()+1))+'</h2><p class="mute">'+(extra?'Bài ngẫu nhiên – không tính vào chuỗi ngày.':'Cả lớp mở app hôm nay đều có cùng bài này. Chuỗi ngày luyện: <b>'+streak()+'</b> 🔥')+'</p>';
+  h+='<p style="margin:6px 0;font-weight:700">'+esc(pb.tp)+' của '+pb.G.n+' người được ghi lại như sau:</p><table class="tf"><tr><th>Nhóm</th>'+pb.G.a.map(function(x,i){return'<td>'+iv(pb.G,i)+'</td>'}).join('')+'</tr><tr><th>Tần số</th>'+pb.G.m.map(function(m){return'<td><b>'+m+'</b></td>'}).join('')+'</tr></table>';
+  h+='<p class="mute">Tính rồi nhập đáp số, làm tròn đến hàng phần trăm (vd 52,25). Nhập phân số như 191/4 cũng được.</p>';
+  h+=QS.map(function(q,i){return'<div class="q" id="pq'+i+'"><div class="t">'+(i+1)+'. '+q[1]+' = ?</div><input id="pa'+i+'" inputmode="decimal" autocomplete="off" placeholder="Đáp số"><div class="a" id="pr'+i+'"></div></div>'}).join('');
+  h+='<button class="btn" id="pChk">Chấm bài</button>';
+  if(done)h+='<div class="note">Hôm nay bạn đã làm: <b>'+done.s+'/5</b> câu đúng. Làm lại vẫn được nhưng điểm đầu tiên được giữ.</div>';
+  h+='<button class="btn g" id="pMore">🎲 Bài khác</button>'+(extra?'<button class="btn g" id="pToday">⭐ Về bài hôm nay</button>':'')+'</div><div id="pSol"></div>';
+  $('pOut').innerHTML=h;
+  $('pChk').addEventListener('click',checkPrac);$('pMore').addEventListener('click',function(){renderPrac((Math.random()*4294967295)>>>0||5)});
+  var tb=$('pToday');if(tb)tb.addEventListener('click',function(){renderPrac()})}
+function checkPrac(){var pb=PR.pb,sc=0,blank=0;QS.forEach(function(q,i){var v=$('pa'+i).value,box=$('pq'+i),res=$('pr'+i),f=parseF(v),ans=ansOf(pb.T,q[0]);
+  if(!v.trim()){blank++;box.className='q bad';res.innerHTML='Chưa nhập. Đáp số: <b>'+plain(ans,2)+'</b>';return}
+  var ok=f&&Math.abs(num(f)-num(ans))<=0.0101;if(ok)sc++;box.className='q '+(ok?'ok':'bad');res.innerHTML=ok?'✅ Đúng! ('+show(ans)+')':'❌ Chưa đúng. Đáp số: <b>'+plain(ans,2)+'</b>'});
+  if(blank===5){toast('Nhập đáp số trước khi chấm nhé');QS.forEach(function(q,i){$('pq'+i).className='q';$('pr'+i).innerHTML=''});return}
+  if(PR.daily&&!P.prac[dk()]){P.prac[dk()]={s:sc};save()}
+  var st=stepsG(pb.G,pb.T).filter(function(s){return/mean|me|q1|q3|mo/.test(s.id)});
+  $('pSol').innerHTML='<div class="card" style="text-align:center"><div class="big">'+sc+'/5</div><p class="mute">'+(sc===5?'Tuyệt vời, đúng hết!':sc>=3?'Khá lắm! Xem lời giải các câu sai bên dưới.':'Xem kỹ lời giải bên dưới rồi thử “Bài khác” nhé.')+(PR.daily?' · Chuỗi ngày: '+streak()+' 🔥':'')+'</p>'+(PR.daily?'<button class="btn o" id="pBrag">📤 Khoe kết quả</button>':'')+'</div><div class="card"><h2>Lời giải</h2>'+renderSteps(st)+'</div>';
+  var bg=$('pBrag');if(bg)bg.addEventListener('click',function(){var d=new Date();shareText('📊 Luyện thống kê hôm nay '+d.getDate()+'/'+(d.getMonth()+1)+': '+sc+'/5 câu đúng – chuỗi '+streak()+' ngày 🔥\nCùng một bài cho mọi người, bạn được mấy câu?\n{{SELF}}#luyen')});
+  $('pSol').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// ================= khởi động =================
+renderRows(P.rows&&P.rows.length?P.rows:rowsDefault());
+if(!readLink()){if(location.hash==='#luyen')tab('p');else{tab(P.tab||'g');if(P.tab==='g'||!P.tab)calcGroup(false);if(P.tab==='r'&&P.raw)calcRaw(false)}}
+window.__tk={buildGroups:buildGroups,statsG:statsG,statsR:statsR,parseF:parseF,num:num,parseList:parseList,makeProblem:makeProblem,ansOf:ansOf};
+})();
+</script>
+</body>
+</html>
