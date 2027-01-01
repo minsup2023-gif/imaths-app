@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đếm Chữ Bài Văn</title>
+<meta name="theme-color" content="#5f3dc4">
+<link rel="manifest" href="{{SELF}}manifest.json">
+<link rel="icon" href="{{ASSETS}}icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5f3dc4;--pd:#442c8f;--ac:#f08c00;--ink:#231a3d;--mute:#6b6385;--bg:#f4f1fd;--ok:#2b8a3e;--bad:#e03131;--line:#e2dcf5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px 10px}
+.top{display:flex;align-items:center;gap:8px;padding:10px 2px 6px}
+.top b{font-size:19px;color:var(--pd);flex:1}
+.top a{font-size:13px;color:var(--mute);text-decoration:none}
+.tb{background:#fff;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:700;color:var(--pd);box-shadow:0 1px 0 var(--line)}
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 6px}
+.stats div{background:#fff;border-radius:14px;padding:6px 6px 5px;text-align:center;box-shadow:0 1px 0 var(--line)}
+.stats b{display:block;font-size:22px;line-height:1.15;color:var(--ink)}
+.stats div:first-child{background:var(--p);color:#fff}
+.stats div:first-child b{color:#fff;font-size:27px}
+.stats small{font-size:12px;color:var(--mute);font-weight:600}
+.stats div:first-child small{color:#e5dbff}
+.goal{background:#fff;border-radius:16px;padding:9px 11px;margin:2px 0 8px;box-shadow:0 1px 0 var(--line)}
+.goal .row{display:flex;align-items:center;gap:8px;font-size:14px}
+.goal .row span{flex:1;font-weight:700}
+.goal select{border:1.5px solid var(--line);border-radius:10px;padding:5px 6px;background:#fff;font-size:14px;font-weight:700;color:var(--pd)}
+.gbar{height:12px;background:#eee9fb;border-radius:8px;margin-top:7px;position:relative;overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:8px;background:#845ef7;transition:width .25s}
+.gbar .zone{position:absolute;top:0;bottom:0;background:rgba(43,138,62,.18);border-left:2px solid rgba(43,138,62,.6);border-right:2px solid rgba(43,138,62,.6)}
+.gmsg{font-size:14px;font-weight:700;margin-top:5px}
+.title{width:100%;border:0;background:transparent;font-size:17px;font-weight:800;padding:6px 4px;border-bottom:2px dashed var(--line);outline:none;color:var(--pd)}
+textarea{width:100%;min-height:42vh;border:2px solid var(--line);border-radius:16px;padding:12px;font-size:17px;line-height:1.6;background:#fff;outline:none;resize:vertical;margin-top:8px}
+textarea:focus{border-color:#9775fa}
+.acts{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.acts button{flex:1 1 30%;background:#fff;border-radius:13px;padding:10px 4px;font-size:14px;font-weight:700;box-shadow:0 1px 0 var(--line);color:var(--pd);white-space:nowrap}
+.acts button.pri{background:var(--p);color:#fff}
+.tabs{display:flex;gap:4px;background:#e9e3fb;border-radius:14px;padding:4px;margin:10px 0 8px}
+.tabs button{flex:1;border-radius:11px;padding:9px 2px;font-size:14.5px;font-weight:700;color:var(--mute)}
+.tabs button.on{background:#fff;color:var(--pd);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs em{font-style:normal;display:inline-block;min-width:20px;border-radius:10px;background:var(--bad);color:#fff;font-size:12px;padding:0 5px;margin-left:3px}
+.tabs em.z{background:var(--ok)}
+.it{background:#fff;border-radius:14px;padding:10px 11px;margin-bottom:7px;box-shadow:0 1px 0 var(--line);font-size:14.5px;line-height:1.45}
+.it .h{display:flex;align-items:center;gap:8px;font-weight:700}
+.it .h span{flex:1}
+.it .sn{margin-top:4px;color:#444;background:#faf8ff;border-radius:9px;padding:5px 8px;font-size:14.5px;word-break:break-word}
+.it mark{background:#ffc9c9;color:#c92a2a;border-radius:4px;padding:0 2px;font-weight:700}
+.it .go{background:#f3f0ff;color:var(--pd);border-radius:9px;padding:5px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+.it .tip{color:var(--mute);font-size:13px;margin-top:3px}
+.empty{text-align:center;color:var(--mute);padding:16px 8px;font-size:14.5px}
+.wd{display:flex;flex-wrap:wrap;gap:6px}
+.wd button{background:#fff;border-radius:20px;padding:7px 12px;font-size:15px;font-weight:700;box-shadow:0 1px 0 var(--line)}
+.wd button b{color:var(--bad);margin-left:4px}
+.wd button.on{background:#ffe3e3}
+.pv{background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px;font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 0 var(--line);max-height:46vh;overflow:auto}
+.pv mark{background:#ffec99;border-radius:4px;padding:0 1px}
+.para{display:flex;gap:10px;align-items:center}
+.para .n{width:34px;height:34px;border-radius:11px;background:#f3f0ff;color:var(--pd);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.para .t{flex:1;min-width:0}
+.para .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555;font-size:13.5px}
+.para .c{font-weight:800;text-align:right;font-size:15px;white-space:nowrap}
+.para .c small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;background:#231a3d;color:#fff;border-radius:30px;padding:9px 16px;font-weight:800;font-size:16px;z-index:20;box-shadow:0 6px 16px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center}
+.timer.hide{display:none}
+.timer button{background:rgba(255,255,255,.15);color:#fff;border-radius:16px;padding:4px 10px;font-size:13px}
+.timer.low{background:#c92a2a}
+.mask{position:fixed;inset:0;background:rgba(25,15,50,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.mask.hide{display:none}
+.sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:16px 14px 20px}
+.sheet h3{margin:0 0 8px;font-size:19px;color:var(--pd)}
+.sheet p{color:var(--mute);font-size:14.5px;margin:4px 0 10px;line-height:1.45}
+.big{display:block;width:100%;border-radius:15px;padding:13px;font-size:16.5px;font-weight:800;background:var(--p);color:#fff;margin-top:8px}
+.big.g{background:#f3f0ff;color:var(--pd)}
+.big.r{background:#fff5f5;color:var(--bad)}
+.doc{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#faf8ff;margin-bottom:6px}
+.doc.cur{outline:2px solid #9775fa}
+.doc .t{flex:1;min-width:0;cursor:pointer}
+.doc .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc .t small{color:var(--mute);font-size:12.5px}
+.doc .x{color:var(--bad);font-size:13px;font-weight:700;padding:6px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{background:#f3f0ff;color:var(--pd);border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#231a3d;color:#fff;padding:9px 16px;border-radius:20px;font-size:14.5px;font-weight:700;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.ad-slot{margin:14px 0 0}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 70px;line-height:1.5}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>✍️ Đếm Chữ Bài Văn</b><button class="tb" id="bDocs">📂 Bài của bạn</button></div>
+  <div class="stats">
+    <div><b id="sW">0</b><small>chữ</small></div>
+    <div><b id="sS">0</b><small>câu</small></div>
+    <div><b id="sP">0</b><small>đoạn</small></div>
+    <div><b id="sR">0</b><small id="sRl">giây đọc</small></div>
+  </div>
+  <div class="goal">
+    <div class="row"><span>🎯 Đề yêu cầu</span><select id="gSel"></select></div>
+    <div class="gbar" id="gBar"><div class="zone" id="gZone"></div><i id="gFill"></i></div>
+    <div class="gmsg" id="gMsg"></div>
+  </div>
+  <input class="title" id="tTitle" maxlength="60" placeholder="Tên bài (vd: Đoạn văn về mẹ)">
+  <textarea id="tx" placeholder="Gõ hoặc dán bài văn vào đây…&#10;&#10;App đếm số chữ ngay khi bạn gõ, soát lỗi trình bày (dấu câu, viết hoa, viết tắt) và chỉ ra từ bị lặp nhiều."></textarea>
+  <div class="acts">
+    <button class="pri" id="bFix">🪄 Sửa nhanh</button>
+    <button id="bUndo">↩️ Hoàn tác</button>
+    <button id="bTimer">⏱ Bấm giờ viết</button>
+    <button id="bCopy">📋 Chép bài</button>
+    <button id="bNew">➕ Bài mới</button>
+    <button id="bClear">🧹 Xoá chữ</button>
+  </div>
+  <div class="tabs">
+    <button class="on" data-t="lint">Soát lỗi<em id="nLint" class="z">0</em></button>
+    <button data-t="rep">Từ lặp<em id="nRep" class="z">0</em></button>
+    <button data-t="par">Từng đoạn</button>
+  </div>
+  <div id="panel"></div>
+  <div class="ad-slot"><!--AQ_AD--></div>
+  <div class="foot">Bài viết chỉ lưu trên máy của bạn, không gửi đi đâu. Cách đếm: mỗi tiếng cách nhau bằng dấu cách là một chữ (như cô giáo đếm “đoạn văn khoảng 200 chữ”). <a href="{{HUB}}">← Thêm app</a></div>
+</div>
+<div class="timer hide" id="tm"><span id="tmT">15:00</span><button id="tmStop">Dừng</button></div>
+<div class="mask hide" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var K='dcbv_v1',$=function(id){return document.getElementById(id)};
+var D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.docs||!D.docs.length)D={docs:[{id:nid(),title:'',text:'',goal:200,upd:Date.now()}],cur:0,tm:null};
+if(D.cur==null||!D.docs[D.cur])D.cur=0;
+function nid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('Máy hết chỗ lưu – hãy xoá bớt bài cũ')}}
+function doc(){return D.docs[D.cur]}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2200)}
+var LET=/[\p{L}\p{N}]/u, UP=/\p{Lu}/u, LOW=/\p{Ll}/u;
+// ===== ĐẾM =====
+function words(t){var a=[],re=/\S+/g,m;while((m=re.exec(t))){if(LET.test(m[0]))a.push({w:m[0],i:m.index})}return a}
+function paras(t){var a=[],re=/[^\n]+/g,m;while((m=re.exec(t))){if(LET.test(m[0]))a.push({s:m[0],i:m.index})}return a}
+// câu: kết thúc bằng . ! ? … (có thể kèm ngoặc đóng) rồi tới dấu cách/xuống dòng/hết bài; hoặc hết đoạn
+function sentences(t){var out=[];paras(t).forEach(function(p){var s=p.s,st=0,i=0;
+  while(i<s.length){var c=s[i];
+   if(c==='.'||c==='!'||c==='?'||c==='…'){
+    if(c==='.'&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||'')){i++;continue}
+    var j=i;while(j+1<s.length&&/[.!?…"”’)»\]]/.test(s[j+1]))j++;
+    if(j+1>=s.length||/\s/.test(s[j+1])||(UP.test(s[j+1])&&c!=='…')){var seg=s.slice(st,j+1);if(LET.test(seg))out.push({s:seg,i:p.i+st});st=j+1;i=j+1;continue}
+    i=j+1;continue}
+   i++}
+  var rest=s.slice(st);if(LET.test(rest))out.push({s:rest,i:p.i+st})});
+ // bỏ khoảng trắng đầu câu
+ out.forEach(function(o){var m=o.s.match(/^\s*/)[0].length;o.i+=m;o.s=o.s.slice(m)});return out}
+// ===== SOÁT LỖI =====
+var SHORT={'ko':'không','k':'không','hok':'không','hông':'không','kh':'không','khg':'không','dc':'được','đc':'được','dk':'được','ng':'người','vs':'với','j':'gì','bn':'bạn','mn':'mọi người','mk':'mình','cx':'cũng','ntn':'như thế nào','nhg':'nhưng','trc':'trước','bít':'biết','wá':'quá','z':'vậy','v':'vậy','ak':'à','ok':'được/đồng ý','cj':'chị','a':null,'e':null};
+var FUNC={'là':1,'và':1,'của':1,'thì':1,'mà':1,'những':1,'các':1,'một':1,'được':1,'có':1,'không':1,'đã':1,'sẽ':1,'đang':1,'với':1,'cho':1,'trong':1,'rất':1,'em':0};
+function lint(t){var L=[];function add(i,len,kind,title,tip,fix){L.push({i:i,len:len,k:kind,title:title,tip:tip})}
+ var m,re;
+ re=/[ \t]+([,.;:!?…])/g;while((m=re.exec(t))){add(m.index,m[0].length,'sp','Thừa dấu cách trước dấu “'+m[1]+'”','Dấu câu viết sát chữ đứng trước.')}
+ re=/([,;:!?])(?=[\p{L}\p{N}])/gu;while((m=re.exec(t))){if(m[1]===':'&&/\d/.test(t[m.index-1]||'')&&/\d/.test(t[m.index+1]||''))continue;add(m.index,1,'sp','Thiếu dấu cách sau dấu “'+m[1]+'”','Sau dấu câu cần một dấu cách.')}
+ re=/(\p{Ll})\.(\p{L})/gu;while((m=re.exec(t))){add(m.index+1,1,'sp','Thiếu dấu cách sau dấu chấm','Sau dấu chấm cần một dấu cách rồi viết hoa.')}
+ re=/ {2,}/g;while((m=re.exec(t))){add(m.index,m[0].length,'sp','Hai dấu cách liền nhau','Chỉ cần một dấu cách.')}
+ re=/([,;:!?])\1+|\.{2}(?!\.)|\.{4,}/g;while((m=re.exec(t))){if(m[0]==='..'&&t[m.index-1]==='.')continue;add(m.index,m[0].length,'pu','Dấu câu bị lặp “'+m[0]+'”','Bài văn chỉ dùng một dấu (dấu chấm lửng là ba chấm “...”).')}
+ sentences(t).forEach(function(s){var k=s.s.search(/[\p{L}]/u);if(k<0)return;var ch=s.s[k];
+   if(LOW.test(ch)){var pre=s.s.slice(0,k);if(/\d/.test(pre))return;add(s.i+k,1,'cap','Đầu câu chưa viết hoa “'+ch+'”','Chữ cái đầu câu phải viết hoa: “'+ch.toUpperCase()+'”.')}
+   var n=words(s.s).length;if(n>45)add(s.i,Math.min(s.s.length,40),'long','Câu quá dài ('+n+' chữ)','Nên tách thành 2–3 câu ngắn cho dễ đọc.')});
+ var ws=words(t);ws.forEach(function(o,idx){var w=o.w.replace(/^[("“'‘«\[]+|[)"”'’».,;:!?…\]]+$/g,''),lw=w.toLowerCase();
+   if(SHORT[lw]&&w.length<=4)add(o.i+o.w.indexOf(w),w.length,'ab','Viết tắt “'+w+'”','Bài văn nên viết đủ: “'+SHORT[lw]+'”.');
+   if(idx>0&&FUNC[lw]){var pw=ws[idx-1].w.toLowerCase();if(pw===lw&&t.slice(ws[idx-1].i+ws[idx-1].w.length,o.i).trim()==='')add(o.i,w.length,'dup','Lặp chữ “'+w+' '+w+'”','Hình như gõ thừa một chữ “'+w+'”.')}});
+ paras(t).forEach(function(p){var s=p.s.replace(/\s+$/,'');if(words(s).length>=8&&!/[.!?…:"”)»]$/.test(s))add(p.i+s.length-1,1,'end','Cuối đoạn chưa có dấu chấm','Kết thúc đoạn văn bằng dấu chấm (hoặc chấm than, chấm hỏi).')});
+ var op=(t.match(/\(/g)||[]).length,cp=(t.match(/\)/g)||[]).length;if(op!==cp){var ix=op>cp?t.lastIndexOf('('):t.lastIndexOf(')');add(ix,1,'br','Ngoặc đơn chưa đủ cặp','Có '+op+' dấu “(” nhưng '+cp+' dấu “)”.')}
+ var oq=(t.match(/“/g)||[]).length,cq=(t.match(/”/g)||[]).length,sq=(t.match(/"/g)||[]).length;
+ if(oq!==cq){add(t.lastIndexOf(oq>cq?'“':'”'),1,'br','Ngoặc kép chưa đủ cặp','Có '+oq+' dấu mở “ nhưng '+cq+' dấu đóng ”.')}
+ else if(sq%2===1){add(t.lastIndexOf('"'),1,'br','Ngoặc kép chưa đủ cặp','Số dấu " là số lẻ – còn thiếu một dấu đóng/mở.')}
+ L.sort(function(a,b){return a.i-b.i});
+ // bỏ trùng vị trí
+ var out=[],seen={};L.forEach(function(x){var key=x.i+'|'+x.k;if(!seen[key]){seen[key]=1;out.push(x)}});return out}
+function fixAll(t){var o=t;
+ o=o.replace(/[ \t]+([,.;:!?…])/g,'$1');
+ o=o.replace(/ {2,}/g,' ');
+ o=o.replace(/([,;!?])(?=[\p{L}])/gu,'$1 ');
+ o=o.replace(/:(?=[\p{L}])/gu,': ');
+ o=o.replace(/(\p{Ll})\.(\p{L})/gu,'$1. $2');
+ o=o.replace(/([,;:!?])\1+/g,'$1');
+ o=o.split('\n').map(function(l){return l.replace(/^[ \t]+|[ \t]+$/g,'')}).join('\n');
+ // viết hoa đầu câu
+ var ss=sentences(o),arr=o.split('');ss.forEach(function(s){var k=s.s.search(/[\p{L}]/u);if(k<0)return;if(/\d/.test(s.s.slice(0,k)))return;var p=s.i+k;if(LOW.test(arr[p]))arr[p]=arr[p].toUpperCase()});
+ return arr.join('')}
+// ===== TỪ LẶP =====
+var STOP=('và là của thì mà những các một được có không đã sẽ đang với cho trong này đó kia cũng như rất lại ra vào lên xuống khi nào gì ai ở tại từ đến tới để vì nên nhưng hay hoặc thế vậy nhiều ít còn đều chỉ bị do về theo trên dưới sau trước lúc nó họ ta tôi em anh chị mình bạn người cái con chiếc việc điều sự thật quá hơn nhất cả mỗi mọi ấy đây đâu nữa luôn vẫn càng chưa hãy đi tự').split(' ');
+var STOPS={};STOP.forEach(function(w){STOPS[w]=1});
+function clean(w){return w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'').toLowerCase()}
+function repeats(t){var ws=words(t).map(function(o){return clean(o.w)}),c1={},c2={};
+ ws.forEach(function(w,i){if(w&&!STOPS[w]&&w.length>1&&!/^\d+$/.test(w))c1[w]=(c1[w]||0)+1;
+   if(i>0&&w&&ws[i-1]&&!(STOPS[w]&&STOPS[ws[i-1]])){var b=ws[i-1]+' '+w;c2[b]=(c2[b]||0)+1}});
+ var n=ws.length,min=n<120?3:n<300?4:5,a=[];
+ for(var b in c2)if(c2[b]>=Math.max(3,min-1)&&!(STOPS[b.split(' ')[0]]||STOPS[b.split(' ')[1]]))a.push({w:b,c:c2[b],two:1});
+ for(var w in c1)if(c1[w]>=min){var inB=a.some(function(x){return x.w.split(' ').indexOf(w)>=0&&x.c>=c1[w]-1});if(!inB)a.push({w:w,c:c1[w]})}
+ a.sort(function(x,y){return y.c-x.c||(y.two||0)-(x.two||0)});return a.slice(0,12)}
+// ===== GIAO DIỆN =====
+var tx=$('tx'),tab='lint',selW=null,undo=null;
+var GOALS=[0,100,150,200,250,300,400,500,600,800,1000];
+function fillGoal(){var g=doc().goal||0,h='';var list=GOALS.slice();if(list.indexOf(g)<0){list.push(g);list.sort(function(a,b){return a-b})}
+ list.forEach(function(v){h+='<option value="'+v+'"'+(v===g?' selected':'')+'>'+(v?'khoảng '+fmt(v)+' chữ':'không giới hạn')+'</option>'});h+='<option value="-1">Số khác…</option>';$('gSel').innerHTML=h}
+$('gSel').addEventListener('change',function(){var v=+this.value;if(v<0){var s=prompt('Đề yêu cầu khoảng bao nhiêu chữ?',doc().goal||200);var n=parseInt(String(s||'').replace(/\D/g,''),10);if(n>0&&n<=20000)doc().goal=n}else doc().goal=v;save();fillGoal();render()});
+function render(){var t=tx.value,ws=words(t),ss=sentences(t),ps=paras(t),n=ws.length,d=doc();
+ $('sW').textContent=fmt(n);$('sS').textContent=fmt(ss.length);$('sP').textContent=fmt(ps.length);
+ var sec=Math.round(n/150*60);if(sec<60){$('sR').textContent=sec;$('sRl').textContent='giây đọc'}else{$('sR').textContent=(Math.round(sec/6)/10).toString().replace('.',',');$('sRl').textContent='phút đọc'}
+ var g=d.goal||0;if(g){$('gBar').style.display='';var lo=Math.round(g*0.9),hi=Math.round(g*1.1),mx=hi*1.15;$('gFill').style.width=Math.min(100,n/mx*100)+'%';$('gZone').style.left=lo/mx*100+'%';$('gZone').style.width=(hi-lo)/mx*100+'%';
+   var m,c;if(n<lo){m='Còn thiếu khoảng '+fmt(g-n)+' chữ nữa ('+fmt(lo)+'–'+fmt(hi)+' chữ là vừa)';c='#e67700';$('gFill').style.background='#845ef7'}
+   else if(n<=hi){m='✅ Vừa đủ độ dài ('+fmt(lo)+'–'+fmt(hi)+' chữ)';c='#2b8a3e';$('gFill').style.background='#2b8a3e'}
+   else{m='Dư '+fmt(n-g)+' chữ – nên viết gọn lại cho đúng yêu cầu';c='#e03131';$('gFill').style.background='#e03131'}
+   $('gMsg').textContent=m;$('gMsg').style.color=c}
+ else{$('gBar').style.display='none';$('gMsg').textContent='Bài dài '+fmt(n)+' chữ, '+fmt(t.replace(/\s/g,'').length)+' ký tự (không tính dấu cách).';$('gMsg').style.color='#6b6385'}
+ var L=lint(t),R=repeats(t);$('nLint').textContent=L.length;$('nLint').className=L.length?'':'z';$('nRep').textContent=R.length;$('nRep').className=R.length?'':'z';
+ var h='';
+ if(tab==='lint'){if(!n)h='<div class="empty">Gõ hoặc dán bài văn vào ô ở trên, app sẽ soát lỗi trình bày ở đây.</div>';
+   else if(!L.length)h='<div class="empty">🎉 Chưa thấy lỗi trình bày nào (dấu câu, viết hoa, viết tắt).<br><small>App không soát chính tả và ý văn – bạn nhớ đọc lại nhé.</small></div>';
+   else{h+='<div class="empty" style="padding:2px 0 8px;text-align:left">Có <b>'+L.length+'</b> chỗ cần xem lại. Bấm <b>🪄 Sửa nhanh</b> để tự sửa dấu cách, dấu lặp và viết hoa đầu câu.</div>';
+     L.slice(0,60).forEach(function(x,k){var a=Math.max(0,x.i-22),b=Math.min(t.length,x.i+x.len+22);var sn=(a>0?'…':'')+esc(t.slice(a,x.i))+'<mark>'+(esc(t.slice(x.i,x.i+x.len)).replace(/ /g,'␣')||'␣')+'</mark>'+esc(t.slice(x.i+x.len,b))+(b<t.length?'…':'');
+       h+='<div class="it"><div class="h"><span>'+esc(x.title)+'</span><button class="go" data-go="'+x.i+','+x.len+'">Tới chỗ này</button></div><div class="sn">'+sn.replace(/\n/g,' ⏎ ')+'</div><div class="tip">'+esc(x.tip)+'</div></div>'})}}
+ else if(tab==='rep'){if(!R.length)h='<div class="empty">'+(n?'Không có từ nào lặp lại quá nhiều. Tốt lắm!':'Chưa có chữ nào.')+'</div>';
+   else{h+='<div class="empty" style="padding:2px 0 8px;text-align:left">Những từ dùng nhiều lần – chạm vào để thấy chúng nằm ở đâu, rồi thử thay bằng từ cùng nghĩa hoặc bỏ bớt.</div><div class="wd">';
+     R.forEach(function(r){h+='<button data-w="'+esc(r.w)+'" class="'+(selW===r.w?'on':'')+'">'+esc(r.w)+'<b>×'+r.c+'</b></button>'});h+='</div>';
+     if(selW)h+='<div class="pv">'+markWord(t,selW)+'</div>'}}
+ else{if(!ps.length)h='<div class="empty">Chưa có đoạn nào.</div>';else{var av=n/ps.length;
+   ps.forEach(function(p,k){var pw=words(p.s).length,pc=sentences(p.s).length;var warn=ps.length>1&&pw<av*0.4?' style="color:#e67700"':'';
+     h+='<div class="it para"><div class="n">'+(k+1)+'</div><div class="t"><div>'+esc(p.s.slice(0,80))+'</div></div><div class="c"'+warn+'>'+fmt(pw)+' chữ<small>'+pc+' câu</small></div></div>'});
+   if(ps.length>1)h+='<div class="empty" style="text-align:left;padding:4px 2px">Trung bình '+fmt(Math.round(av))+' chữ/đoạn. Đoạn tô cam ngắn hơn hẳn các đoạn khác.</div>'}}
+ $('panel').innerHTML=h}
+function markWord(t,w){var parts=w.split(' '),ws=words(t),ranges=[];for(var i=0;i<ws.length;i++){var ok=true;for(var k=0;k<parts.length;k++){if(!ws[i+k]||clean(ws[i+k].w)!==parts[k]){ok=false;break}}
+  if(ok){var a=ws[i].i+ws[i].w.search(/[\p{L}\p{N}]/u),last=ws[i+parts.length-1],lw=last.w,e=last.i+lw.length-(lw.length-lw.replace(/[^\p{L}\p{N}]+$/u,'').length);ranges.push([a,e])}}
+ var o='',p=0;ranges.forEach(function(r){o+=esc(t.slice(p,r[0]))+'<mark>'+esc(t.slice(r[0],r[1]))+'</mark>';p=r[1]});return o+esc(t.slice(p))}
+$('panel').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){var a=b.dataset.go.split(',');var i=+a[0],l=+a[1];tx.focus();try{tx.setSelectionRange(i,i+l)}catch(_){}
+   var before=tx.value.slice(0,i).split('\n').length;tx.scrollTop=Math.max(0,(before-3)*27);tx.scrollIntoView({block:'center',behavior:'smooth'});return}
+ var w=e.target.closest('[data-w]');if(w){selW=selW===w.dataset.w?null:w.dataset.w;render()}});
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});render()})});
+var st;tx.addEventListener('input',function(){doc().text=tx.value;doc().upd=Date.now();clearTimeout(st);st=setTimeout(save,300);render()});
+$('tTitle').addEventListener('input',function(){doc().title=this.value.slice(0,60);doc().upd=Date.now();save()});
+$('bFix').addEventListener('click',function(){var t=tx.value,f=fixAll(t);if(f===t){toast('Không có gì để sửa nhanh');return}var n=lint(t).length-lint(f).length;undo=t;tx.value=f;doc().text=f;save();render();toast('Đã sửa '+Math.max(1,n)+' chỗ · bấm Hoàn tác nếu muốn')});
+$('bUndo').addEventListener('click',function(){if(undo==null){toast('Chưa có gì để hoàn tác');return}var c=tx.value;tx.value=undo;undo=c;doc().text=tx.value;save();render();toast('Đã hoàn tác')});
+$('bCopy').addEventListener('click',function(){var t=tx.value;if(!t.trim()){toast('Bài đang trống');return}
+ function ok(){toast('Đã chép bài – dán vào Zalo, Word… được rồi')}
+ try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(e){fb()}
+ function fb(){tx.select();try{document.execCommand('copy');ok()}catch(e){toast('Máy không cho chép – hãy giữ tay vào ô chữ để chép')}}});
+$('bClear').addEventListener('click',function(){if(!tx.value)return;if(!confirm('Xoá hết chữ trong bài này? (Có thể bấm Hoàn tác để lấy lại)'))return;undo=tx.value;tx.value='';doc().text='';save();render()});
+$('bNew').addEventListener('click',newDoc);
+function newDoc(){var cur=doc();if(!cur.text.trim()&&!cur.title.trim()){tx.focus();toast('Bài này đang trống – cứ gõ vào nhé');return}
+ D.docs.unshift({id:nid(),title:'',text:'',goal:cur.goal||200,upd:Date.now()});D.cur=0;if(D.docs.length>60)D.docs.length=60;save();load();closeSheet();toast('Đã mở bài mới');tx.focus()}
+function load(){var d=doc();tx.value=d.text||'';$('tTitle').value=d.title||'';undo=null;selW=null;fillGoal();render()}
+// ===== danh sách bài =====
+function openSheet(h){$('sheet').innerHTML=h;$('mask').classList.remove('hide')}
+function closeSheet(){$('mask').classList.add('hide')}
+$('mask').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+function ago(t){var s=(Date.now()-t)/1000;if(s<60)return'vừa xong';if(s<3600)return Math.floor(s/60)+' phút trước';if(s<86400)return Math.floor(s/3600)+' giờ trước';var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function docName(d){return d.title.trim()||(d.text.trim().split('\n')[0].slice(0,40))||'(Bài trống)'}
+$('bDocs').addEventListener('click',showDocs);
+function showDocs(){var h='<h3>📂 Bài của bạn ('+D.docs.length+')</h3>';
+ D.docs.forEach(function(d,i){h+='<div class="doc'+(i===D.cur?' cur':'')+'"><div class="t" data-o="'+i+'"><b>'+esc(docName(d))+'</b><small>'+fmt(words(d.text).length)+' chữ · '+ago(d.upd)+'</small></div><button class="x" data-del="'+i+'">Xoá</button></div>'});
+ h+='<button class="big" id="sNew">➕ Viết bài mới</button><button class="big g" id="sCl">Đóng</button>';openSheet(h);
+ $('sNew').addEventListener('click',newDoc);$('sCl').addEventListener('click',closeSheet);
+ $('sheet').querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){D.cur=+b.dataset.o;save();load();closeSheet()})});
+ $('sheet').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.del;if(!confirm('Xoá bài “'+docName(D.docs[i])+'”? Không lấy lại được.'))return;D.docs.splice(i,1);if(!D.docs.length)D.docs.push({id:nid(),title:'',text:'',goal:200,upd:Date.now()});if(D.cur>=i&&D.cur>0)D.cur--;if(D.cur>=D.docs.length)D.cur=0;save();load();showDocs()})})}
+// ===== bấm giờ viết =====
+var AC=null;function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.2,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.3);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.32)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+$('bTimer').addEventListener('click',function(){if(D.tm){toast('Đang bấm giờ rồi');return}
+ var h='<h3>⏱ Bấm giờ viết</h3><p>Luyện viết như lúc làm bài kiểm tra: chọn thời gian, app đếm ngược và cho biết bạn viết được bao nhiêu chữ, nhanh cỡ nào.</p><div class="chips">';
+ [5,10,15,20,30,45,60,90].forEach(function(m){h+='<button data-m="'+m+'">'+m+' phút</button>'});h+='</div><button class="big g" id="sCl">Đóng</button>';openSheet(h);$('sCl').addEventListener('click',closeSheet);
+ $('sheet').querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){var m=+b.dataset.m;D.tm={end:Date.now()+m*60000,min:m,w0:words(tx.value).length,doc:doc().id};save();closeSheet();tick();toast('Bắt đầu! Viết thôi ✍️');tx.focus()})})});
+$('tmStop').addEventListener('click',function(){if(!D.tm)return;if(!confirm('Dừng bấm giờ?'))return;finishTimer(true)});
+function tick(){if(!D.tm){$('tm').classList.add('hide');return}var left=D.tm.end-Date.now();if(left<=0){finishTimer(false);return}
+ var s=Math.ceil(left/1000);$('tmT').textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);$('tm').classList.remove('hide');$('tm').classList.toggle('low',s<=60)}
+function finishTimer(stopped){var T=D.tm;D.tm=null;save();$('tm').classList.add('hide');if(!T)return;
+ var used=Math.max(1,Math.min(T.min*60000,Date.now()-(T.end-T.min*60000)));var d=D.docs.filter(function(x){return x.id===T.doc})[0]||doc();var n=Math.max(0,words(d.text).length-T.w0);
+ if(!stopped)beep();var sp=n/(used/60000);
+ openSheet('<h3>'+(stopped?'⏹ Đã dừng':'⏰ Hết giờ!')+'</h3><p>Trong '+fmtDur(used)+' bạn viết thêm được:</p><div style="font-size:44px;font-weight:800;color:#5f3dc4;text-align:center">'+fmt(n)+' chữ</div><p style="text-align:center">Tốc độ khoảng <b>'+(Math.round(sp*10)/10).toString().replace('.',',')+' chữ/phút</b>'+(d.goal?' · đề yêu cầu khoảng '+fmt(d.goal)+' chữ':'')+'</p><p>Mẹo: dành 3–5 phút cuối để đọc lại và bấm 🪄 Sửa nhanh.</p><button class="big" id="sCl">Xong</button>');$('sCl').addEventListener('click',closeSheet)}
+function fmtDur(ms){var s=Math.round(ms/1000),m=Math.floor(s/60);return m?m+' phút'+(s%60?' '+s%60+' giây':''):s+' giây'}
+setInterval(tick,1000);
+load();tick();
+window.__dc={words:words,sentences:sentences,paras:paras,lint:lint,fixAll:fixAll,repeats:repeats};
+})();
+</script>
+</body>
+</html>
